@@ -1,0 +1,48 @@
+[
+  {
+    "created_at": "2026-11-30T15:55:34.684412Z",
+    "display_name": "GPT Image 2",
+    "id": "35d9d88f-1d38-470e-ad61-ce8add8c11b1",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155534_35d9d88f-1d38-470e-ad61-ce8add8c11b1_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "61dcdd6e-8237-4893-99f2-7d80f9099434",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/61dcdd6e-8237-4893-99f2-7d80f9099434_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "e7a51401-b7d5-402c-a225-f993e5afbd50",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/e7a51401-b7d5-402c-a225-f993e5afbd50_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "eea0ecd2-baea-4e7f-9296-aa77f150813d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/eea0ecd2-baea-4e7f-9296-aa77f150813d_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Exterior, a dirt street of colonial Corrientes around 1811, overcast: a plain wooden coffin carried away by four men in the middle distance; behind it walk the widow in full black mourning and mantilla (reference), her 7-year-old son (reference) beside her not crying, and the three small girls (reference). Seen from behind and to the side. A small colonial church bell tower far away.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155534_35d9d88f-1d38-470e-ad61-ce8add8c11b1.png",
+    "status": "completed"
+  }
+]

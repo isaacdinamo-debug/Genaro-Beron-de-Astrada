@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T20:33:25.335211Z",
+    "display_name": "GPT Image 2",
+    "id": "e3bd5516-19b2-46a9-a730-6be4047c16a0",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_203325_e3bd5516-19b2-46a9-a730-6be4047c16a0_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "9cc19a29-fba1-4194-b668-665986792aa3",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/9cc19a29-fba1-4194-b668-665986792aa3_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. The same wooden bollard as in the reference image, now with exactly THREE turns of hemp rope wound around it, the rope frayed and fraying, fibres bursting. No people. Overcast.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_203325_e3bd5516-19b2-46a9-a730-6be4047c16a0.png",
+    "status": "completed"
+  }
+]

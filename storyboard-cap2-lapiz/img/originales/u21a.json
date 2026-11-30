@@ -1,0 +1,48 @@
+[
+  {
+    "created_at": "2026-11-30T19:13:36.902165Z",
+    "display_name": "GPT Image 2",
+    "id": "6e845602-ab7c-4a0b-b54e-c0dbb6040bd7",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191336_6e845602-ab7c-4a0b-b54e-c0dbb6040bd7_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "e302a5fd-2aba-4399-87ec-f842af61143c",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/e302a5fd-2aba-4399-87ec-f842af61143c_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "423e547e-75b0-45eb-ba86-83f132f3bb99",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/423e547e-75b0-45eb-ba86-83f132f3bb99_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "a88d8645-fd05-40e1-9a48-74f5f7d702bb",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/a88d8645-fd05-40e1-9a48-74f5f7d702bb_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Three-shot in the government office, all three standing, nobody speaks: Genaro (reference: worn dark frock coat, waistcoat, small black cravat, long sideburns, very light pale eyes) by the table, Pedro Ferré (reference) by the window, the elderly deputy (reference) near the door, each in his own place, the folded letter on the table between them. Long silent tension. No chairs in the frame.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191336_6e845602-ab7c-4a0b-b54e-c0dbb6040bd7.png",
+    "status": "completed"
+  }
+]

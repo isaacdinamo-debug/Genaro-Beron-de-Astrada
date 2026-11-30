@@ -1,0 +1,170 @@
+[
+{
+"f": "u02_0",
+"who": "NARRADOR",
+"txt": "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u05_0",
+"who": "CAPITÁN",
+"txt": "Si paso por Buenos Aires, se me va la ganancia en el camino.",
+"vid": "ca12fd00-218c-5198-b10c-7d36e768c12c",
+"rate": 0
+},
+{
+"f": "u06_0",
+"who": "COMERCIANTE",
+"txt": "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?",
+"vid": "30fc8796-ceb6-4a66-b3a7-4a145ef7f346",
+"rate": 0
+},
+{
+"f": "u07_0",
+"who": "GENARO",
+"txt": "Primero voy a pedir. Todavía hay un camino para pedir.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u08_0",
+"who": "NARRADOR",
+"txt": "Meses antes, ante Rosas, había elegido la cautela.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u09_0",
+"who": "NARRADOR",
+"txt": "En junio, Corrientes habilitó pasos de comercio hacia Brasil y el Mocoretá. El problema del río siguió.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u10_0",
+"who": "NARRADOR",
+"txt": "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u11_0",
+"who": "LEIVA",
+"txt": "Cullen quiere saber si todavía hay una salida entre provincias.",
+"vid": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+"rate": 0
+},
+{
+"f": "u12_0",
+"who": "GENARO",
+"txt": "Un congreso. Que las provincias acuerden una constitución.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u13_0",
+"who": "LEIVA",
+"txt": "¿Y si Buenos Aires no acepta?",
+"vid": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+"rate": 0
+},
+{
+"f": "u13_1",
+"who": "GENARO",
+"txt": "Entonces sabremos qué nos dejan hacer.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u15_0",
+"who": "NARRADOR",
+"txt": "La correspondencia fue interceptada. El encargo atribuye la intercepción a Pascual Echagüe.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u16_0",
+"who": "VOZ LECTORA",
+"txt": "Rosas consideró que convocar un congreso podía desatar una guerra civil.",
+"vid": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+"rate": 0
+},
+{
+"f": "u18_0",
+"who": "NARRADOR",
+"txt": "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u19_0",
+"who": "FERRÉ",
+"txt": "Podemos esperar otra respuesta.",
+"vid": "3c9d6053-6334-592c-8997-4e325286af3f",
+"rate": 0
+},
+{
+"f": "u19_1",
+"who": "GENARO",
+"txt": "Ya vimos qué pasó con la primera.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u20_0",
+"who": "DIPUTADO",
+"txt": "Una carta privada se puede negar. Una respuesta de la Legislatura, no.",
+"vid": "d9d5c263-f84e-4752-97b5-3750fcc6fd2f",
+"rate": 0
+},
+{
+"f": "u20_1",
+"who": "GENARO",
+"txt": "Lo sé.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u22_0",
+"who": "GENARO",
+"txt": "Si callamos para protegernos, esto queda igual.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u23_0",
+"who": "GENARO",
+"txt": "Que responda la Legislatura. Pedimos un congreso y una constitución.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+},
+{
+"f": "u28_0",
+"who": "NARRADOR",
+"txt": "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u29_0",
+"who": "VOZ LECTORA",
+"txt": "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución.",
+"vid": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+"rate": 0
+},
+{
+"f": "u30_0",
+"who": "NARRADOR",
+"txt": "1 de diciembre de 1838. La Legislatura respondió a Rosas.",
+"vid": "3c7d32be-0182-5c5e-aa6a-663409bfbb26",
+"rate": -5
+},
+{
+"f": "u32_0",
+"who": "GENARO",
+"txt": "Ahora le toca contestar.",
+"vid": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+"rate": -10
+}
+]

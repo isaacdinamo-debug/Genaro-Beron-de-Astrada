@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-30T19:10:39.067492Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "ae661c3a-831a-4c1c-bd42-06336696a9bb",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Podemos esperar otra respuesta.",
+      "sample_rate": 44100,
+      "speaker": "S_TJiivc342",
+      "speech_rate": 0,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "male",
+        "id": "3c9d6053-6334-592c-8997-4e325286af3f",
+        "name": "Holden",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/3c9d6053-6334-592c-8997-4e325286af3f/preview-bddba899f043d6a8.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/3c9d6053-6334-592c-8997-4e325286af3f/thumbnail-eeb285f536da7fea.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/d2004a96-cb1f-46af-90a2-d8d77e917b60.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "3c9d6053-6334-592c-8997-4e325286af3f",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191039_ae661c3a-831a-4c1c-bd42-06336696a9bb.mp3",
+    "status": "completed"
+  }
+]

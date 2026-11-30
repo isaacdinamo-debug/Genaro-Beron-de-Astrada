@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T22:05:24.34356Z",
+    "display_name": "GPT Image 2",
+    "id": "fb2d3535-79fb-4940-a0b6-6b2e3d9a9def",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_220524_fb2d3535-79fb-4940-a0b6-6b2e3d9a9def_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "1df6b688-2701-4e87-84f5-2b76d3a65478",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/1df6b688-2701-4e87-84f5-2b76d3a65478_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Night, the same luxurious Palermo salon as the reference, end of a slow forward dolly: close foreground of the polished mahogany writing desk, an open unfolded letter with a broken red wax seal lying flat on it, lit warmly by the firelight; behind it, out of focus, the carved white marble fireplace with a roaring fire a few steps away and the glints of candelabra. No person visible in the frame. The letter's handwriting is only faint illegible scribbled marks: no legible letters or words anywhere. Rich deep graphite blacks, strong chiaroscuro.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_220524_fb2d3535-79fb-4940-a0b6-6b2e3d9a9def.png",
+    "status": "completed"
+  }
+]

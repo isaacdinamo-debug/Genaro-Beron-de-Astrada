@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashback · capítulo 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: expediente de producción. Portada con el estado, luego hallazgos, guion por unidades con columna de evidencia y un tablero de decisiones que se guardan */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#15211f; --muted:#56635f; --line:#d3dcd9;
+  --river:#1f5a57; --river-soft:#dcebe8; --celeste:#3b7fb0;
+  --doc:#2d7048; --doc-bg:#e2f1e6; --cit:#4d4b9c; --cit-bg:#e8e7f7;
+  --rec:#8a5d00; --rec-bg:#f7edd3; --fic:#a0384a; --fic-bg:#f7e2e6; --int:#55606b; --int-bg:#e7ebef;
+  --display:"IM Fell English",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:56px}
+a{color:var(--river)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h3{font:700 17px/1.35 var(--body);margin:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--river)}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:8px}
+
+/* Portada */
+header.hero{padding-block:44px 0;display:grid;gap:22px}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02}
+.hero h1 i{color:var(--river)}
+.ribbon{height:8px;max-width:220px;background:linear-gradient(90deg,var(--celeste) 0 33%,var(--surface) 33% 66%,var(--celeste) 66%);border:1px solid var(--line);border-radius:2px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.status div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
+.status b{font:500 13px var(--mono);color:var(--river);font-variant-numeric:tabular-nums}
+.status span{font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--river);background:var(--river);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--river)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+
+/* Hallazgos */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.card ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.card li{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Evidencia */
+.pill{display:inline-block;font:600 11.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.e-doc{color:var(--doc);background:var(--doc-bg)} .e-cit{color:var(--cit);background:var(--cit-bg)}
+.e-rec{color:var(--rec);background:var(--rec-bg)} .e-fic{color:var(--fic);background:var(--fic-bg)} .e-int{color:var(--int);background:var(--int-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Guion */
+.taken{display:flex;flex-wrap:wrap;gap:8px}
+.taken span{font-size:14px;border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.taken b{color:var(--river)}
+.units{display:grid;gap:0;border-top:1px solid var(--line)}
+.unit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tc{font:500 13px/1.5 var(--mono);color:var(--river);font-variant-numeric:tabular-nums;display:grid;gap:6px;align-content:start}
+.tc .n{font-size:22px;color:var(--ink);font-family:var(--display)}
+.ubody{display:grid;gap:10px;min-width:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.row .k{font:600 12px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.voice{font-size:16.5px}
+.voice .who{font:600 12.5px var(--mono);letter-spacing:.04em;color:var(--river);margin-right:6px}
+.voice p{margin:0 0 6px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;background:var(--bg);border-radius:4px;padding:8px 10px;font-size:14px}
+.ev .src{color:var(--muted)}
+.unit.title .ubody{font-family:var(--display);font-size:24px}
+
+/* Decisiones */
+.dec{display:grid;gap:14px}
+.d{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.d.done{border-color:var(--river)}
+.dtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.dstate{font:500 12px var(--mono);color:var(--muted)}
+.d.done .dstate{color:var(--river)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:15px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.opt b{font-weight:600}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt[aria-pressed="true"]{border-color:var(--river);background:var(--river-soft);box-shadow:inset 3px 0 0 var(--river)}
+.opt:disabled{cursor:default;opacity:.85}
+.rec{font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--river);margin-left:6px}
+textarea{width:100%;min-height:64px;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;resize:vertical}
+.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nrow button{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.saved{font-size:13.5px;color:var(--muted)}
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.banner[data-kind="warn"]{border-color:var(--rec);background:var(--rec-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.panel{display:grid;gap:18px}
+.prose{display:grid;gap:12px;max-width:78ch;min-width:0}
+.prose h2{font-size:26px}.prose h3{font-size:18px;margin-top:10px}.prose h4{font-size:16px}
+.prose p,.prose ul,.prose ol{margin:0}.prose ul,.prose ol{padding-left:20px;display:grid;gap:6px}
+.prose code{font:13px var(--mono);background:var(--bg);padding:1px 4px;border-radius:3px}
+.tbl{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tbl table{border-collapse:collapse;min-width:640px;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl th{font:600 12.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.wide{max-width:none}
+.note{border-left:3px solid var(--rec);background:var(--rec-bg);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;max-width:78ch}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:620px){
+  .unit{grid-template-columns:1fr;gap:8px}
+  .tc{display:flex;gap:12px;align-items:baseline}
+  .row{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.act{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);margin-top:18px}
+.rhyme{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.rhyme span{font-size:15px}.rhyme b.arrow{font-family:var(--display);font-size:26px;color:var(--river)}
+@media (max-width:620px){.rhyme{grid-template-columns:1fr}.rhyme b.arrow{transform:rotate(90deg);justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Serie General · versión en flashback · propuesta del 30/11/2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>El hijo de la viuda,<br><i>capítulo 1</i></h1>
+  <p class="lede">El capítulo abre en Pago Largo, en el último minuto de Genaro, y salta sin aviso a su infancia: un chico de siete años que pierde a su padre y crece como «el hijo de la viuda». Es una escaleta para discutir, no un guion cerrado. Las decisiones del final definen cómo sigue. Lo que marques queda guardado en este navegador y lo podés copiar para pegármelo en el chat.</p>
+  <div class="status">
+    <div><b>ESTRUCTURA</b><span>Prólogo en Pago Largo y flashback a hacia 1811</span></div>
+    <div><b>DURACIÓN</b><span>14 momentos · 8:00</span></div>
+    <div><b>FUENTES</b><span>Solo los dos tomos, como está vigente</span></div>
+    <div><b>DECISIONES</b><span id="deccount">11 pendientes</span></div>
+  </div>
+  <div class="jump"><a class="btn" href="#decisiones">Tomar decisiones</a><a class="btn ghost" href="#escaleta">Leer la escaleta</a></div>
+</header>
+
+<section>
+  <div class="sechead"><div class="eyebrow">La idea</div><h2>Empezar por el final para entender el principio</h2></div>
+  <div class="split">
+    <div class="card"><h3>Qué cambia</h3><ul>
+      <li>El público ve morir a Genaro en el primer minuto. La pregunta deja de ser «qué le pasará» y pasa a ser <b>«cómo llegó un chico así hasta ese campo»</b>.</li>
+      <li>El capítulo 1 ya no trata de la política de 1838. Trata de la pérdida, la deuda y una madre que pelea por lo poco que le queda.</li>
+      <li>Corrientes entra como comunidad: los acreedores, el alcalde, los vecinos que ven pasar a la viuda con sus cosas.</li>
+    </ul></div>
+    <div class="card"><h3>Qué sostienen los tomos</h3><ul>
+      <li>El tomo 1 (cap. 3) dice que Genaro tenía <b>7 años</b> cuando murió su padre, de una enfermedad, tan de repente que no llegó a testar ni a recibir los sacramentos.</li>
+      <li>En una nota, el tomo 1 transcribe la carta de la madre al alcalde: «…mis pobres criaturas huérfanas, en mi compañía, han estado careciendo de un todo».</li>
+      <li>Al reclamo se sumó un <b>hijastro</b> de la madre, que rechazó el arreglo y la demandó. El pleito duró dos años y medio. Saldadas las deudas, a la viuda le entregaron <b>un nicho con tres imágenes (Santa Ana, San Sebastián y San Lorenzo), ropas y algunos muebles</b>.</li>
+      <li>El tomo 2 (cap. 7) cuenta Pago Largo: Silva le ofrece un caballo fresco, Genaro se niega, cae del caballo, recibe dieciocho lanzazos y mira el cielo.</li>
+    </ul></div>
+    <div class="card"><h3>Lo que hay que marcar como incierto</h3><ul>
+      <li>No hay fecha documentada de la muerte del padre. «Hacia 1811» sale de la edad que da el tomo 1, contando desde 1804.</li>
+      <li>La escena de los caballos para Belgrano está solo en el tomo 1. Ninguna fuente consultada la confirma.</li>
+      <li>El tomo 2 da el diálogo con Silva como «hecho real documentado», pero sin fuente que se pueda ver: es una cita sin cotejar.</li>
+      <li>El tomo 2 dice que el caballo era «oscuro». La investigación de vestuario encontró que era <b>bayo</b> (Mantilla, citado por la Legislatura), pero esa fuente está fuera de los tomos.</li>
+    </ul></div>
+  </div>
+  <div class="eyebrow" style="margin-top:8px">Rimas visuales entre el prólogo y la infancia</div>
+  <div class="dec">
+    <div class="rhyme"><span>Genaro cae y, antes de morir, mira el cielo que se abre entre las nubes (tomo 2).</span><b class="arrow">→</b><span>Los ojos claros de un chico de siete años miran el mismo cielo, en la chacra.</span></div>
+    <div class="rhyme"><span>Las lanzas que se cierran sobre él en Pago Largo.</span><b class="arrow">→</b><span>San Sebastián, el mártir atravesado por flechas, en el nicho que la viuda recupera. Es una rima creada para el capítulo, no un dato.</span></div>
+    <div class="rhyme"><span>El caballo exhausto que dobla las rodillas.</span><b class="arrow">→</b><span>Los caballos que el padre cuida en la chacra (tomo 1).</span></div>
+  </div>
+</section>
+
+<section id="escaleta">
+  <div class="sechead"><div class="eyebrow">Escaleta · borrador 1</div><h2>Capítulo 1 · El hijo de la viuda</h2>
+  <p class="lede">Catorce momentos en 8 minutos. Se mantienen las reglas de producción con IA: planos breves, pocos personajes, ningún texto legible generado y las fechas como placas en edición.</p></div>
+  <div class="legend"><span class="pill e-doc">Documentado</span><span class="pill e-cit">Citado sin cotejar</span><span class="pill e-int">Interpretación</span><span class="pill e-rec">Recreación</span><span class="pill e-fic">Personaje ficticio</span></div>
+  <div class="units" id="units"></div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Impacto en la serie</div><h2>Qué pasa con los capítulos 2 y 3</h2>
+  <p class="lede">Si el capítulo 1 es la infancia, la decisión política de 1838 (el guion 2.1 y el storyboard) tiene que ir a otro lugar. La pregunta 9 lo define. Esta es la opción que recomiendo:</p></div>
+  <div class="split">
+    <div class="card"><h3>1 · El hijo de la viuda</h3><p class="small muted">Pago Largo, la muerte del padre, la deuda, el pleito y el nicho. Hacia 1811 a 1814.</p></div>
+    <div class="card"><h3>2 · Lo que se reclama</h3><p class="small muted">El salto al adulto con la levita gastada del juramento, seguido de casi todo el guion 2.1: Leiva, la intercepción, la soledad de Genaro y la respuesta del 1/12/1838.</p></div>
+    <div class="card"><h3>3 · El precio</h3><p class="small muted">Del pronunciamiento a la marcha y Pago Largo otra vez. El círculo se cierra en el mismo plano con que empezó la serie, ahora entendido.</p></div>
+  </div>
+  <p class="small muted">Nada del trabajo anterior se pierde: la versión 2.1 y su storyboard pasan casi completos al capítulo 2.</p>
+</section>
+
+<section id="decisiones">
+  <div class="sechead"><div class="eyebrow">Para vos</div><h2>Decisiones</h2>
+  <p class="lede">Tocá una opción y agregá una nota si querés. Se guarda en este navegador. Al terminar, copiá tus decisiones y pegámelas en el chat.</p></div>
+  <div class="banner">Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> <span id="copied" class="muted"></span></div>
+  <textarea id="fallback" hidden readonly style="min-height:160px"></textarea>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>Base: tomo 1, caps. 1 a 3 (infancia, muerte del padre, pleito) y tomo 2, cap. 7 (Pago Largo), con sus notas y referencias. Las notas sobre fuentes externas salen del dossier y de la investigación de vestuario y se usarán solo si autorizás ampliar las fuentes.</footer>
+</div>
+
+<script>
+const EV={doc:"Documentado",cit:"Citado sin cotejar",int:"Interpretación",rec:"Recreación",fic:"Personaje ficticio"};
+const U=[
+ {act:"Prólogo · Pago Largo, 31 de marzo de 1839"},
+ {t:"0:00–0:15",plano:"Negro. Después, espinillos y humo bajo un cielo gris.",acc:"Placa en edición: «31 de marzo de 1839. Pago Largo».",voz:[],son:"Cascos lejanos, gritos ahogados, viento entre los espinillos.",tr:"Corte",ev:[["cit","Fecha y lugar de la batalla, en el tomo 2, cap. 7."]]},
+ {t:"0:15–0:40",plano:"Plano medio: Genaro, cubierto de polvo, sobre un caballo exhausto. Entra Silva con un caballo fresco tirado de la rienda.",acc:"Silva le tiende la rienda. Genaro la mira y no la toma. Golpea el anca del caballo de Silva para que se vaya.",voz:[["SILVA","¡Suba! La provincia lo necesita vivo."],["GENARO","No, Silva. Alguien tiene que contarlo."]],son:"El caballo de Silva que se aleja al galope.",tr:"Corte",ev:[["cit","El tomo 2 da la escena con Silva como «hecho real documentado», sin fuente visible."],["rec","Diálogo abreviado del tomo."]]},
+ {t:"0:40–1:05",plano:"El caballo dobla las rodillas. Genaro, a pie. Las lanzas con banderolas punzó entran al cuadro desde los bordes, desenfocadas.",acc:"No se muestra el impacto. Genaro retrocede un paso y alza la vista.",voz:[],son:"Se apaga todo salvo su respiración.",tr:"Corte a contraplano",ev:[["cit","Muerte a lanzazos y caída del caballo, según el tomo 2, cap. 7. Cuánto se muestra depende de la decisión 2."]]},
+ {t:"1:05–1:15",plano:"Contraplano: las nubes se abren y aparece un claro de cielo. Primerísimo plano de los ojos claros de Genaro.",acc:"Sus ojos quedan fijos en la luz.",voz:[],son:"Silencio total.",tr:"Corte por raccord de mirada",ev:[["rec","El cielo y la mirada final son la imagen del propio tomo 2."]]},
+ {act:"Infancia · Corrientes, hacia 1811"},
+ {t:"1:15–1:30",plano:"Los mismos ojos claros, ahora de un chico de siete años, mirando un cielo limpio de mañana.",acc:"Placa en edición: «Corrientes, hacia 1811». Un caballo resopla cerca.",voz:[],son:"Pájaros, viento suave, un caballo.",tr:"Corte",ev:[["int","El año se deduce de la edad que da el tomo 1. No hay fecha documentada."],["rec","El raccord de mirada es una invención de montaje."]]},
+ {t:"1:30–2:10",plano:"La chacra. Juan Vicente cepilla un caballo. El chico lo sigue de cerca.",acc:"El padre lo deja tocar la crin. El chico apoya la frente en el cuello del animal.",voz:[["GENARO NIÑO","¿Son para el general?"],["JUAN VICENTE","Para que otros puedan ser libres."]],son:"Cepillo sobre el pelo del caballo, cascos sobre la tierra.",tr:"Fundido",ev:[["rec","La donación de caballos al ejército de Belgrano está solo en el tomo 1, caps. 1 y 2. Va marcada como recreación (decisión 4)."]]},
+ {t:"2:10–3:05",plano:"Interior, al atardecer. Juan Vicente en cama, enfermo. María Paula y las hermanas, en segundo plano.",acc:"El chico se acerca despacio y le toma la mano. El padre aprieta la suya.",voz:[["JUAN VICENTE","Sé valiente, Genaro."],["GENARO NIÑO","Voy a cuidar a mamá."]],son:"Respiración pesada, una vela que chisporrotea.",tr:"Corte a negro breve",ev:[["cit","Enfermedad, muerte repentina sin testar ni recibir sacramentos, y edad de 7 años: tomo 1, cap. 3."],["rec","Diálogo abreviado del tomo."]]},
+ {t:"3:05–3:30",plano:"Exterior. La madre de luto y los chicos detrás de un ataúd sencillo que se aleja.",acc:"El chico camina al lado de la madre y no llora.",voz:[["NARRADOR","Murió sin testar. Dejó deudas."]],son:"Una campana lejana, pasos sobre la tierra.",tr:"Corte",ev:[["cit","Las deudas, en el tomo 1, cap. 3."],["rec","El entierro no se describe en el tomo."]]},
+ {t:"3:30–4:20",plano:"La casa. Dos hombres sacan una mesa y una silla por la puerta. Un tercero, más joven y de levita, mira desde el umbral: es el hijastro.",acc:"La madre le habla al hijastro. Él no la escucha y se va. El chico mira la marca de la mesa en el piso.",voz:[["MARÍA PAULA","Podemos arreglarlo entre nosotros."]],son:"Muebles arrastrados, una puerta que golpea.",tr:"Corte",ev:[["cit","El hijastro que rechaza el arreglo y entabla la demanda: nota del tomo 1, cap. 3."],["fic","Los hombres que se llevan los muebles."],["rec","La frase de la madre resume el «pedido de conciliación» que menciona el tomo."]]},
+ {t:"4:20–5:10",plano:"Noche. La madre escribe a la luz de una vela. El chico la mira desde la puerta, a contraluz. No se ve ninguna letra.",acc:"Ella se detiene, se seca los ojos y sigue escribiendo.",voz:[["VOZ DE MARÍA PAULA","…mis pobres criaturas huérfanas, en mi compañía, han estado careciendo de un todo."]],son:"Pluma, vela, grillos.",tr:"Corte",ev:[["cit","Cita de su carta al alcalde, transcrita en la nota del tomo 1, cap. 3. Hay que cotejarla con el expediente antes de grabarla como literal."]]},
+ {t:"5:10–6:00",plano:"Misma noche. Ella lo descubre en la puerta y lo llama. Plano a dos, sentados.",acc:"Él la abraza. Ella le toma la cara con las dos manos y después le acaricia el pelo.",voz:[["GENARO NIÑO","Yo te voy a ayudar."],["MARÍA PAULA","Sos un niño. Estudiá. Eso nos va a salvar."]],son:"La vela, el río a lo lejos.",tr:"Elipsis: fundido largo",ev:[["rec","Escena del tomo 1, cap. 3, abreviada."],["int","La caricia en el pelo prepara el motivo del rizo para el final de la serie."]]},
+ {t:"6:00–6:50",plano:"Dos años y medio después. Un funcionario entrega a la viuda un nicho de madera con tres imágenes, un atado de ropa y unos pocos muebles.",acc:"La familia carga las cosas por la calle. Los vecinos se asoman. Un vecino se quita el sombrero.",voz:[["NARRADOR","Dos años y medio de pleito. Esto fue lo que quedó."]],son:"Carro, pasos, murmullo de vecinos.",tr:"Corte",ev:[["cit","Duración del pleito y lo que se entregó: nicho con Santa Ana, San Sebastián y San Lorenzo, ropas y muebles (nota del tomo 1, cap. 3)."],["rec","El gesto del vecino incorpora a la comunidad que pide la Brújula."]]},
+ {t:"6:50–7:40",plano:"Interior. La madre coloca el nicho. El chico, ahora de unos nueve o diez años, enciende una vela delante de San Sebastián, atravesado por flechas.",acc:"Se queda mirando la imagen del mártir. Primer plano de sus ojos claros, iluminados por la vela.",voz:[],son:"La llama de la vela. Muy de lejos, un eco de cascos.",tr:"Corte a negro",ev:[["cit","Las tres imágenes, en el tomo 1."],["int","La rima entre San Sebastián y los lanzazos de Pago Largo es una creación del capítulo, no un dato."]]},
+ {t:"7:40–8:00",plano:"Negro. Placa en edición.",acc:"«El hijo de la viuda». Continuará.",voz:[["NARRADOR","En el barrio le decían el hijo de la viuda."]],son:"Silencio, una sola nota que queda sonando.",tr:"Fin",ev:[["rec","El apodo es una invención del capítulo. Ver la decisión 10 sobre su doble sentido."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pills=ev=>ev.map(([k,s])=>`<div class="ev"><span class="pill e-${k}">${EV[k]}</span><span class="src">${esc(s)}</span></div>`).join("");
+let n=0;
+document.getElementById("units").innerHTML=U.map(u=>{if(u.act)return `<div class="act">${esc(u.act)}</div>`;n++;return `<article class="unit"><div class="tc"><span class="n">${n}</span>${u.t}</div><div class="ubody">
+ <div class="row"><span class="k">Plano</span><span>${esc(u.plano)}</span></div>
+ <div class="row"><span class="k">Acción</span><span>${esc(u.acc)}</span></div>
+ <div class="row"><span class="k">Voz</span><div class="voice">${u.voz.length?u.voz.map(([w,l])=>`<p><span class="who">${esc(w)}</span>«${esc(l)}»</p>`).join(""):'<p class="muted">Silencio</p>'}</div></div>
+ <div class="row"><span class="k">Sonido</span><span class="muted">${esc(u.son)}</span></div>
+ <div class="row"><span class="k">Transición</span><span class="muted">${esc(u.tr)}</span></div>${pills(u.ev)}</div></article>`}).join("");
+
+const D=[
+ {id:"puente",q:"¿Cómo pasamos de Pago Largo al chico?",o:[
+  ["cielo","Por la mirada: sus ojos fijos en el cielo y los mismos ojos de niño","Es la imagen final del propio tomo 2 y es fácil de producir con IA.",true],
+  ["caballo","Por el caballo: el que cae en Pago Largo y el que cuida el padre","Es un buen motivo, pero el raccord es menos inmediato."],
+  ["pelo","Por el pelo: las hermanas le cortan un mechón y la madre acaricia al chico","Es muy emotivo, pero exige sumar al prólogo el rescate del cuerpo y alarga el capítulo."]]},
+ {id:"crudeza",q:"¿Cuánto mostramos de la muerte en Pago Largo?",o:[
+  ["fuera","Fuera de campo: lanzas que entran al cuadro, sin impacto","Así lo propone la escaleta. Sirve para público general.",true],
+  ["sugerida","Sugerida con sombras, sonido y un único impacto","Más dura, pero sigue siendo apta para adolescentes."],
+  ["explicita","Como en el tomo 2: los dieciocho lanzazos","Necesita una clasificación para adultos y rompe el tono del resto del capítulo."]]},
+ {id:"prologo",q:"¿Cuánto dura el prólogo de Pago Largo?",o:[
+  ["75","1 minuto y 15 segundos","Alcanza para Silva, la caída y el cielo.",true],
+  ["40","40 segundos","Solo la caída y el cielo, sin Silva."],
+  ["120","2 minutos","Suma la carga correntina y la marea punzó antes de la caída."]]},
+ {id:"belgrano",q:"¿Incluimos la escena de los caballos para Belgrano, que está solo en el tomo 1?",o:[
+  ["corta","Sí, corta y marcada como recreación","Presenta al padre y el motivo del caballo en 40 segundos.",true],
+  ["no","No, el padre aparece directamente enfermo","El capítulo queda más concentrado, pero el padre llega sin presentación."],
+  ["larga","Sí, más larga, con la madre (caps. 1 y 2 del tomo)","Más calidez antes de la pérdida, pero quita tiempo al pleito."]]},
+ {id:"cierre",q:"¿Cómo termina el capítulo 1?",o:[
+  ["sebastian","El chico enciende una vela ante San Sebastián","Rima con las lanzas sin explicarlo.",true],
+  ["comercio","Con el chico entrando a trabajar en el comercio (tomo 1, cap. 4)","Adelanta su crecimiento, pero el final queda menos simbólico."],
+  ["vuelta","Con un regreso de un segundo a Pago Largo","Muy impactante, pero puede sentirse como un truco."]]},
+ {id:"edad",q:"¿Qué edad tiene Genaro cuando muere su padre?",o:[
+  ["7","7 años, como dice el tomo 1","Coincide con su relato.",true],
+  ["6","6 años","El tomo lo usa para las escenas de la chacra, antes de la enfermedad."],
+  ["sin","Sin decir la edad","El chico se ve chico y nadie la nombra."]]},
+ {id:"hijastro",q:"¿Cómo aparece el hijastro que demanda a la madre?",o:[
+  ["umbral","En persona, en el umbral, sin nombre y casi sin hablar","Pone cuerpo al conflicto familiar.",true],
+  ["off","Solo como un nombre en la voz del narrador","Más sobrio, pero se pierde tensión."],
+  ["no","No aparece; solo los acreedores","Se simplifica la historia familiar."]]},
+ {id:"narrador",q:"¿Quién narra esta versión?",o:[
+  ["neutro","El narrador adulto neutral, con muy pocas líneas","Es lo que se decidió para la serie.",true],
+  ["margarita","Margarita, ya anciana (en 1903 tenía 92 años)","Le da un marco de memoria. Nació hacia 1811, así que cuenta lo que le contaron, no lo que vio."],
+  ["ninguno","Sin narrador: solo placas y diálogo","Muy cinematográfico; el contexto queda en las placas."]]},
+ {id:"serie",q:"Si el capítulo 1 es la infancia, ¿cómo se reorganiza la serie?",o:[
+  ["tres","1 Infancia · 2 Lo que se reclama (guion 2.1) · 3 El precio, hasta volver a Pago Largo","Se aprovecha todo lo hecho y el círculo se cierra.",true],
+  ["cuatro","Pasar a 4 capítulos y sumar uno de juventud y carrera militar","Más completo, pero aumenta la producción."],
+  ["dos","Comprimir 1838 y la guerra en un solo capítulo 2","Más corto, pero la decisión política pierde peso."]]},
+ {id:"viuda",q:"«El hijo de la viuda» es también como se llama a sí mismo un masón. ¿Usamos ese doble sentido?",o:[
+  ["eco","Sí, como eco: vuelve cuando Genaro funda la logia Constante Unión","Le da al título una segunda lectura sin explicarla.",true],
+  ["literal","No, solo en sentido literal","Más simple y no depende de la logia, que es tradición masónica sin documentos."],
+  ["titulo","Usarlo de título sin poner el apodo en boca de nadie","El narrador no lo dice."]]},
+ {id:"v21",q:"¿Qué hacemos con la versión 2.1 cronológica y su storyboard?",o:[
+  ["cap2","Pasarlos al capítulo 2","No se pierde nada.",true],
+  ["alt","Guardarlos como versión alternativa del capítulo 1","Así se pueden comparar las dos versiones."],
+  ["revisar","Revisarlos antes de decidir","Prefiero verlos de nuevo con esta versión al lado."]]}
+];
+const KEY="beron-flashback-v1";const state={};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const decEl=document.getElementById("dec");
+function renderDec(){
+ decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;return `<article class="d${done?" done":""}" data-id="${d.id}">
+ <div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div>
+ <div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" id="o-${d.id}-${v}" data-v="${v}" aria-pressed="${s.opcion===v}"><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div>
+ <label class="small muted" for="n-${d.id}">Nota (opcional)</label>
+ <textarea id="n-${d.id}" placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea>
+ <div class="nrow"><button type="button" data-save="${d.id}">Guardar nota</button><span class="saved" id="s-${d.id}"></span></div></article>`}).join("");
+ const c=D.filter(d=>state[d.id]&&state[d.id].opcion).length;
+ document.getElementById("deccount").textContent=c?`${c} de ${D.length} decididas`:`${D.length} pendientes`;
+}
+function save(id,patch){state[id]=Object.assign({},state[id],patch);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar"}
+decEl.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;save(id,{opcion:o.dataset.v,nota:document.getElementById("n-"+id).value});return}
+ const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value})}});
+function resumen(){return "Decisiones · versión flashback, cap. 1\n\n"+D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado. Pegalo en el chat."}catch(e){const f=document.getElementById("fallback");f.value=t;f.hidden=false;f.select();c.textContent="Copiá el texto de abajo."}});
+renderDec();
+</script>
+</body>
+</html>

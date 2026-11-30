@@ -1,0 +1,2 @@
+Error: Invalid types: voice_id should be string|null, got number; speech_rate should be integer, got string
+Hint: Run: hf model get seed_audio

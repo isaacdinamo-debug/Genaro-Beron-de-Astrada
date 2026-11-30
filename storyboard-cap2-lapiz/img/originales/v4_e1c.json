@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T20:55:25.019188Z",
+    "display_name": "GPT Image 2",
+    "id": "9d84c36e-6bfb-43af-b595-72a4bbef53c9",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205525_9d84c36e-6bfb-43af-b595-72a4bbef53c9_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Exterior, the plain whitewashed colonial facade of the Government House of Corrientes with its wooden door: a single poor soldier in a worn faded uniform jacket and a cap without badge waits by the door, holding his cap, to claim his pay. Few people, no crowd.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205525_9d84c36e-6bfb-43af-b595-72a4bbef53c9.png",
+    "status": "completed"
+  }
+]

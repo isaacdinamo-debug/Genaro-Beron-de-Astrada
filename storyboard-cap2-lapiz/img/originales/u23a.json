@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T19:06:13.062793Z",
+    "display_name": "GPT Image 2",
+    "id": "e1d710d5-0777-4254-8a88-d80e05d8701b",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190613_e1d710d5-0777-4254-8a88-d80e05d8701b_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "5b235b6c-b328-4b74-9f3b-2ad0d58e68c9",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/5b235b6c-b328-4b74-9f3b-2ad0d58e68c9_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Close-up: Genaro (reference: worn dark frock coat, waistcoat, small black cravat, long sideburns, very light pale eyes)'s hand pushes the folded paper (no writing visible) across the table towards the hands of the elderly deputy.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190613_e1d710d5-0777-4254-8a88-d80e05d8701b.png",
+    "status": "completed"
+  }
+]

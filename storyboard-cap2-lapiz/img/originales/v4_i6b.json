@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T20:56:51.133257Z",
+    "display_name": "GPT Image 2",
+    "id": "e0fb0dfd-2429-4943-9c0e-8ee90ba897ee",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205651_e0fb0dfd-2429-4943-9c0e-8ee90ba897ee_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "d8326e3e-53a5-4bce-a7c6-58a88f13f9a7",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/d8326e3e-53a5-4bce-a7c6-58a88f13f9a7_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Genaro (reference: worn dark frock coat, waistcoat, small black cravat, long sideburns, very light pale eyes) sitting at his desk has broken the seal and reads the official document, and suddenly stops, frozen, the paper held up so only its blank back faces the camera; the pile of petitions beside him. All papers are blank or seen at an angle: no legible writing anywhere.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205651_e0fb0dfd-2429-4943-9c0e-8ee90ba897ee.png",
+    "status": "completed"
+  }
+]

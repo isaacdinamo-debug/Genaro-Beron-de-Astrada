@@ -1,0 +1,54 @@
+u01a
+u01b
+u02a
+u02b img/originales/f_comerciante.jpg
+u04r ../storyboard-flashback/img/originales/u13a.jpg
+u05a img/originales/f_capitan.jpg
+u05b img/originales/f_genaro.jpg
+u06a img/originales/f_comerciante.jpg
+u06b img/originales/f_genaro.jpg
+u07a img/originales/f_genaro.jpg
+u07b
+u08a
+u08b img/originales/f_genaro.jpg
+u09a
+u09b
+u10a
+u10b img/originales/f_leiva.jpg
+u11a img/originales/f_leiva.jpg
+u11b img/originales/f_genaro.jpg
+u12a img/originales/f_genaro.jpg
+u12b
+u13a img/originales/f_leiva.jpg
+u13b img/originales/f_genaro.jpg
+u14a
+u14b
+u15a
+u15b
+u16a
+u16b
+u17a img/originales/f_genaro.jpg
+u17b
+u18a
+u18b
+u20a img/originales/f_diputado.jpg
+u20b img/originales/f_genaro.jpg
+u22a
+u22b img/originales/f_genaro.jpg
+u23a img/originales/f_genaro.jpg
+u23b img/originales/f_genaro.jpg
+u25a img/originales/f_genaro.jpg
+u25b img/originales/f_genaro.jpg
+u26a img/originales/f_genaro.jpg
+u27a img/originales/f_secretario.jpg
+u27b img/originales/f_genaro.jpg
+u28a img/originales/f_genaro.jpg
+u28b
+u29a img/originales/f_secretario.jpg
+u29b
+u30a
+u30b img/originales/f_genaro.jpg
+u31a img/originales/f_mensajero.jpg
+u31b
+u32a img/originales/f_genaro.jpg
+u32b

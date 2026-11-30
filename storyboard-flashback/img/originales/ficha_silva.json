@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T15:33:28.259571Z",
+    "display_name": "GPT Image 2",
+    "id": "b7a46ee4-4172-409c-a1d9-6431a5e87c6a",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153328_b7a46ee4-4172-409c-a1d9-6431a5e87c6a_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Ensign Justino Silva, a young Argentine cavalry ensign of about 20 in 1839: slim, alert face, dark short hair, small moustache or clean-shaven, dusty short cavalry jacket, white shirt, neckerchief, poncho rolled across the saddle-belt, riding boots, sabre. Earnest loyal expression.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153328_b7a46ee4-4172-409c-a1d9-6431a5e87c6a.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-11-30T15:51:02.022661Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "acdd9988-f709-4dff-a296-b8f5196e4a47",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "¡Suba! La provincia lo necesita vivo.",
+      "sample_rate": 44100,
+      "speaker": "S_psZIXzEZ1",
+      "speech_rate": 0,
+      "voice": {
+        "age": "young",
+        "gender": "male",
+        "id": "f1e8226e-2248-4d5f-b43c-0a79e9949dbf",
+        "name": "Andre",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/4fd581a5-5349-447a-842d-1b1ab92bafd9.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/19b15331-5564-48a3-8517-413d54a5740f.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/11d3c9a1-0dc4-405a-a827-1f2bf2802b0c.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "f1e8226e-2248-4d5f-b43c-0a79e9949dbf",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155102_acdd9988-f709-4dff-a296-b8f5196e4a47.mp3",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T20:56:33.441908Z",
+    "display_name": "GPT Image 2",
+    "id": "77bb0e68-76a1-409d-b2bc-45bb3cf3d163",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205633_77bb0e68-76a1-409d-b2bc-45bb3cf3d163_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Genaro's desk beside the pile of petitions: an anonymous hand sets down an official folded document from Buenos Aires closed with a large wax seal. All papers are blank or seen at an angle: no legible writing anywhere.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205633_77bb0e68-76a1-409d-b2bc-45bb3cf3d163.png",
+    "status": "completed"
+  }
+]

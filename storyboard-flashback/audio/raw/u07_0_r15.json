@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-11-30T18:48:35.019618Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "3feabafb-7d97-40e3-b8a1-01fad82e6a71",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Sé valiente, Genaro.",
+      "sample_rate": 44100,
+      "speaker": "S_VW4sXzEZ1",
+      "speech_rate": -15,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "male",
+        "id": "1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5",
+        "name": "Gideon",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/07a76edf-11cb-45dc-b00d-d6deb5fe6901.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/cee614d7-4513-4d9d-903b-c906f74b1858.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/d635193e-6850-49e4-a908-07a6debe33c8.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184835_3feabafb-7d97-40e3-b8a1-01fad82e6a71.mp3",
+    "status": "completed"
+  }
+]

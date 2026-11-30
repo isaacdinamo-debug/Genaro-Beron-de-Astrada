@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T15:33:34.875995Z",
+    "display_name": "GPT Image 2",
+    "id": "a32bff44-7db5-40fd-9588-dd331578996c",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153334_a32bff44-7db5-40fd-9588-dd331578996c_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Three little sisters of Corrientes around 1811, standing together: the oldest girl about 9, a middle girl about 4, and a toddler girl about 2 held by the hand. Dark hair in simple braids or caps. Simple high-waisted Empire-line girls' dresses of around 1811, ankle length, plain cotton, small shawls. Serious, shy faces.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153334_a32bff44-7db5-40fd-9588-dd331578996c.png",
+    "status": "completed"
+  }
+]

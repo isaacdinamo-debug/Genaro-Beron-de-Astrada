@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T19:13:12.770403Z",
+    "display_name": "GPT Image 2",
+    "id": "87ea43da-3ecc-4dd0-98b5-fa3353f42094",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191312_87ea43da-3ecc-4dd0-98b5-fa3353f42094_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Insert shot on a desk: a brass hand seal stamped onto a blob of fresh sealing wax on a folded document, a hand holding the seal's wooden handle.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191312_87ea43da-3ecc-4dd0-98b5-fa3353f42094.png",
+    "status": "completed"
+  }
+]

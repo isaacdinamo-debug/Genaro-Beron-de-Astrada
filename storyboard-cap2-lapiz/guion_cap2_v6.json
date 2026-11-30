@@ -1,0 +1,1045 @@
+[
+ {
+  "t": "0:00–0:14",
+  "plano": "Placa en edición: «1838». Dos planos: el chasque al galope con la alforja cruzada; cruza un arroyo correntino en una balsa empujada a la cincha.",
+  "acc": "El chasque no mira atrás.",
+  "voz": [],
+  "son": "Cascos sobre tierra, agua del arroyo contra la balsa, el pulso grave sigue.",
+  "tr": "Corte al recodo del camino.",
+  "ev": [
+   [
+    "rec",
+    "Ruta, balsa y paisaje inventados; los tomos no describen el viaje de la carta."
+   ],
+   [
+    "rec",
+    "Apertura en medio de la acción (estructura en mini flashback, como el capítulo 1): orden de montaje inventado."
+   ]
+  ]
+ },
+ {
+  "t": "0:14–0:26",
+  "plano": "En un recodo junto a una posta espera una partida federal: tres jinetes con chiripá, poncho, sombrero con cinta, divisa en el pecho y lanzas con banderola; los rostros quedan en sombra. El chasque se acerca.",
+  "acc": "Nadie se mueve. El chasque los ve demasiado tarde.",
+  "voz": [],
+  "son": "El galope se corta en seco. Respiración de caballos, cuero de la alforja. El pulso se detiene.",
+  "tr": "Corte a la cadena de manos.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ],
+   [
+    "rec",
+    "Partida, posta, rienda y alforja escenificadas; partida federal anónima, sin atribuirla a nadie."
+   ],
+   [
+    "rec",
+    "Apertura en medio de la acción (estructura en mini flashback, como el capítulo 1): orden de montaje inventado."
+   ]
+  ]
+ },
+ {
+  "t": "0:26–0:36",
+  "plano": "Un jinete le sujeta la rienda al caballo del chasque.",
+  "acc": "Lo detienen sin golpes.",
+  "voz": [],
+  "son": "El galope se corta en seco. Respiración de caballos.",
+  "tr": "Corte a la cadena de manos.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ],
+   [
+    "rec",
+    "Partida, posta, rienda y alforja escenificadas; partida federal anónima, sin atribuirla a nadie."
+   ]
+  ]
+ },
+ {
+  "t": "0:36–0:48",
+  "plano": "Una mano abre la alforja y saca la carta lacrada; primer plano: la mano la sostiene en alto con el pulgar sobre el lacre intacto. Corte a negro antes de que se rompa.",
+  "acc": "Punto de máxima tensión. El lacre sigue entero. Negro.",
+  "voz": [],
+  "son": "Cuero de la alforja; el pulso grave sube y se corta de golpe con el negro.",
+  "tr": "Corte a negro y título.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ],
+   [
+    "rec",
+    "Partida, posta, rienda y alforja escenificadas; partida federal anónima, sin atribuirla a nadie."
+   ],
+   [
+    "rec",
+    "Apertura en medio de la acción (estructura en mini flashback, como el capítulo 1): orden de montaje inventado."
+   ],
+   [
+    "rec",
+    "Plano de corte inventado: la mano con la carta lacrada."
+   ]
+  ]
+ },
+ {
+  "title": true,
+  "t": "0:48–0:56",
+  "txt": "2 · LO QUE SE RECLAMA",
+  "ev": [
+   [
+    "rec",
+    "Placa tipográfica hecha en posproducción. Renumerada como capítulo 2 de la estructura en flashback."
+   ]
+  ]
+ },
+ {
+  "title": true,
+  "t": "0:56–1:00",
+  "txt": "MESES ANTES",
+  "ev": [
+   [
+    "rec",
+    "Placa tipográfica hecha en el HTML: marca el salto atrás del mini flashback."
+   ]
+  ]
+ },
+ {
+  "t": "1:00–1:16",
+  "plano": "Dos clips de 8 s: el cabo da una sola vuelta, tensa, alrededor de un bolardo; agua del Paraná quieta detrás de una barcaza amarrada (primer estado de la barcaza: entera, con el mástil en pie). (La línea del narrador viene del plano de los cueros de la versión 4, que se recortó.)",
+  "acc": "Una mano prueba el cabo. No cede. Es la primera vuelta de la soga.",
+  "voz": [
+   [
+    "NARRADOR",
+    "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje."
+   ]
+  ],
+  "son": "Agua mínima, madera que golpea; sin música.",
+  "tr": "Corte por sonido del cabo.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152 sobre navegación y comercio."
+   ],
+   [
+    "rec",
+    "Bolardo, barcaza y mano son construcción visual."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152: el bloqueo como una boa curiyú que aprieta «anillo por anillo»."
+   ],
+   [
+    "int",
+    "La soga que suma vueltas rima con el «anillo de hierro» de lanzas que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), que es el prólogo del capítulo 1. Es una lectura visual, no un hecho."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: «mástiles desnudos de barcos que llevaban meses amarrados, pudriéndose al sol»."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2, referencias a Gómez p. 152; alcance exacto sin cotejar."
+   ]
+  ]
+ },
+ {
+  "t": "1:16–1:32",
+  "plano": "Dos clips de 8 s: un puesto del mercado; una mujer ofrece un atado de yerba en lugar de monedas. El vendedor lo pesa en una balanza de platillos y le sirve menos sal de la que pidió.",
+  "acc": "La mujer mira la sal que cae en su pañuelo. El vendedor niega con la cabeza y cierra la bolsa.",
+  "voz": [
+   [
+    "VENDEDOR",
+    "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?"
+   ],
+   [
+    "NARRADOR",
+    "En junio se abrieron pasos por tierra. El río siguió cerrado."
+   ]
+  ],
+  "son": "Mercado apagado, balanza que oscila, sal que cae.",
+  "tr": "Corte a la ventana de Genaro.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 2: «en un mes no habrá moneda ni para comprar sal»."
+   ],
+   [
+    "rec",
+    "Escena nueva con personajes compuestos (la mujer y el vendedor); el trueque de yerba por sal es recreación."
+   ],
+   [
+    "fic",
+    "La mujer y el vendedor son ficticios. La pregunta era del comerciante en la versión 2.1."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2, referencia sin cotejar a Gómez p. 160 y a la Ley 454 del 20/6/1838 sobre los pasos hacia Brasil y el Mocoretá. La línea del narrador resume la antigua unidad 9."
+   ]
+  ]
+ },
+ {
+  "t": "1:32–1:44",
+  "plano": "Raccord con el capítulo 1 (ahora dentro del salto atrás) y dos clips: la mano del chico que enciende la vela ante San Sebastián se convierte en la mano de Genaro adulto que abrocha un botón de la levita gastada; Genaro se pone la levita de espaldas, sin espejo (la levita cuelga de una percha de pared, no de una silla).",
+  "acc": "Raccord de mano: vela → botón. Se detiene al abrochar un botón. Oye golpes en la puerta.",
+  "voz": [],
+  "son": "Tela, dos golpes secos; entra el ruido del puerto.",
+  "tr": "Corte a la puerta.",
+  "ev": [
+   [
+    "rec",
+    "Raccord de montaje inventado para unir el final del capítulo 1 con este capítulo; no cambia la duración."
+   ],
+   [
+    "rec",
+    "Levita, botón y acción son recreación inspirada en tomo 1, cap. 12; no prueban pobreza ni aspecto real."
+   ]
+  ]
+ },
+ {
+  "t": "1:44–2:00",
+  "plano": "Dos clips de 8 s: Genaro y el tesorero abren un cofre de madera con herrajes en la Tesorería; plano cenital del fondo del cofre, con unas pocas monedas.",
+  "acc": "Genaro toma una moneda, la mira y la deja caer. Suena sola contra la madera de la caja casi vacía.",
+  "voz": [
+   [
+    "NARRADOR",
+    "Meses antes, ante Rosas, había elegido la cautela. La caja de la provincia no daba para otra cosa."
+   ]
+  ],
+  "son": "Bisagra del cofre, una moneda que cae y rebota; silencio.",
+  "tr": "Corte por sonido de la moneda a la balanza del mercado.",
+  "ev": [
+   [
+    "rec",
+    "Escena nueva: el cofre, el tesorero y la moneda son invención. Los tomos no dan cifras de la Tesorería."
+   ],
+   [
+    "fic",
+    "Tesorero compuesto, sin nombre."
+   ],
+   [
+    "int",
+    "Rima con el capítulo 1: el chico que vio salir los muebles de su casa por las deudas de la viuda (tomo 1, cap. 3) ahora gobierna una provincia sin dinero."
+   ],
+   [
+    "cit",
+    "Tomo 1, cap. 16, reproduce una respuesta prudente a Rosas fechada en junio de 1838; sin cotejo del original. La línea del narrador resume la antigua unidad 8."
+   ]
+  ]
+ },
+ {
+  "t": "2:00–2:16",
+  "plano": "Dos clips de 8 s: Genaro abre una ventana hacia el río; un barco amarrado al mismo bolardo. Sobre su escritorio, una primera pila corta de papeles sin texto legible (reclamos, cuentas, sueldos).",
+  "acc": "Genaro no responde enseguida. Vuelve a cerrar apenas la hoja de la ventana.",
+  "voz": [
+   [
+    "GENARO",
+    "Primero voy a pedir. Todavía hay un camino para pedir."
+   ]
+  ],
+  "son": "Bisagra, corriente leve, respiración.",
+  "tr": "Corte al papel en mesa.",
+  "ev": [
+   [
+    "rec",
+    "Frase, silencio y ventana inventados."
+   ],
+   [
+    "int",
+    "La prudencia inicial se inspira en la respuesta cautelosa de junio de 1838 incluida en tomo 1, cap. 16; texto sin cotejar."
+   ],
+   [
+    "rec",
+    "La pila de pedidos sobre el escritorio es recreación; crece en cada escena del despacho."
+   ]
+  ]
+ },
+ {
+  "t": "2:16–2:22",
+  "plano": "Tres planos breves: en la barraca, los cueros sin vender apilados más alto que un hombre; en la caja de la provincia, tres monedas; en la puerta de la Casa de Gobierno, un soldado que espera su paga.",
+  "acc": "Nadie se mueve. La pila sube; la caja baja.",
+  "voz": [],
+  "son": "Sin narrador. Moscas sobre los cueros, una moneda que gira y se detiene, murmullo bajo en la puerta.",
+  "tr": "Corte seco.",
+  "ev": [
+   [
+    "rec",
+    "Inserto de escasez inventado: los cueros, las monedas, la fila y los vecinos son recreación. Personajes compuestos."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: cueros apilados que no se venden y «en un mes no habrá moneda ni para comprar sal»; cita sin cotejar."
+   ],
+   [
+    "int",
+    "Los dos montones opuestos muestran la riqueza que no circula; la fila creciente es la presión sobre Genaro."
+   ]
+  ]
+ },
+ {
+  "t": "2:22–2:38",
+  "plano": "Dos clips de 8 s: botas húmedas de un recién llegado; Leiva, solo, se quita el sombrero en un cuarto sobrio.",
+  "acc": "Genaro oye una voz desde fuera de campo y se vuelve.",
+  "voz": [
+   [
+    "NARRADOR",
+    "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen."
+   ]
+  ],
+  "son": "Pasos, goteo de abrigo; nada de trueno.",
+  "tr": "Corte a Genaro.",
+  "ev": [
+   [
+    "rec",
+    "Llegada de Leiva escenificada según tomo 2, cap. 1; la misión carece de fuente original en los tomos."
+   ],
+   [
+    "rec",
+    "Botas húmedas, habitación y movimiento inventados."
+   ]
+  ]
+ },
+ {
+  "t": "2:38–2:42",
+  "plano": "Un clip de 4 s: el bolardo del comienzo; la vuelta de la soga cede un poco y queda floja.",
+  "acc": "La soga se afloja apenas. Nadie la toca.",
+  "voz": [],
+  "son": "Crujido de cáñamo; agua.",
+  "tr": "Corte a Leiva.",
+  "ev": [
+   [
+    "rec",
+    "Inserto simbólico: la esperanza que trae Leiva."
+   ],
+   [
+    "int",
+    "La soga que suma vueltas rima con el «anillo de hierro» de lanzas que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), que es el prólogo del capítulo 1. Es una lectura visual, no un hecho."
+   ]
+  ]
+ },
+ {
+  "t": "2:42–2:58",
+  "plano": "Dos clips de 8 s: Leiva en primer plano; Genaro en contraplano, sin compartir plano.",
+  "acc": "Leiva deja un pliego cerrado, sin texto visible. Genaro no lo toca.",
+  "voz": [
+   [
+    "LEIVA",
+    "Cullen quiere saber si todavía hay una salida entre provincias."
+   ]
+  ],
+  "son": "Papel deslizándose; patio casi mudo.",
+  "tr": "Corte al pliego.",
+  "ev": [
+   [
+    "rec",
+    "Diálogo y gesto inventados; tomo 2, cap. 1, es la cantera narrativa, no transcripción de una entrevista."
+   ]
+  ]
+ },
+ {
+  "t": "2:58–3:14",
+  "plano": "Dos clips de 8 s: Genaro abre el pliego sin que se lean letras; agua del río se mueve apenas con el viento.",
+  "acc": "Se decide a contestar, pero habla mirando a Leiva, no al papel.",
+  "voz": [
+   [
+    "GENARO",
+    "Un congreso. Que las provincias acuerden una constitución."
+   ]
+  ],
+  "son": "Papel, primer soplo de viento.",
+  "tr": "Corte al río.",
+  "ev": [
+   [
+    "rec",
+    "Palabras inventadas como paráfrasis del planteo constitucional narrado en tomo 2, cap. 1."
+   ],
+   [
+    "int",
+    "La constitución como salida política es eje del tomo, no cita literal comprobada."
+   ]
+  ]
+ },
+ {
+  "t": "3:14–3:30",
+  "plano": "Dos clips de 8 s: Leiva sostiene el pliego cerrado; Genaro permanece en umbral, pequeño en cuadro.",
+  "acc": "Leiva pregunta sin levantar la voz. Genaro tarda en responder.",
+  "voz": [
+   [
+    "LEIVA",
+    "¿Y si Buenos Aires no acepta?"
+   ],
+   [
+    "GENARO",
+    "Entonces sabremos qué nos dejan hacer."
+   ]
+  ],
+  "son": "Viento contra persiana, pausa larga.",
+  "tr": "Corte al lacre.",
+  "ev": [
+   [
+    "rec",
+    "Diálogo, encuadre y pausa inventados."
+   ],
+   [
+    "int",
+    "La pregunta explicita el margen de negociación, coherente con el conflicto de los tomos."
+   ]
+  ]
+ },
+ {
+  "t": "3:30–3:36",
+  "plano": "Dos planos: de noche, Genaro trabaja en su escritorio con dos velas y una pila de pedidos más alta; apaga una con los dedos y sigue escribiendo con la otra.",
+  "acc": "Apaga una vela para ahorrar. Sigue trabajando.",
+  "voz": [],
+  "son": "Pabilo que se apaga, pluma sobre papel.",
+  "tr": "Corte a otra noche, otro escritorio.",
+  "ev": [
+   [
+    "rec",
+    "Gesto de austeridad inventado; no está en los tomos."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: cueros apilados que no se venden y «en un mes no habrá moneda ni para comprar sal»; cita sin cotejar."
+   ]
+  ]
+ },
+ {
+  "t": "3:36–3:44",
+  "plano": "Tres planos: de noche, Leiva escribe la carta a la luz de una vela, sin texto legible; el lacre cae sobre ella; la alforja se cierra.",
+  "acc": "Leiva escribe y sella la carta que lleva la propuesta de Genaro.",
+  "voz": [],
+  "son": "Lacre que chisporrotea, hebilla. Empieza un pulso grave, como un corazón.",
+  "tr": "Corte por sonido de la hebilla al galope.",
+  "ev": [
+   [
+    "rec",
+    "Carta, lacre y alforja concretos inventados a partir de la correspondencia narrada en el tomo 2, cap. 1."
+   ]
+  ]
+ },
+ {
+  "t": "3:44–3:50",
+  "plano": "Dos planos: al amanecer, Leiva le entrega la alforja al chasque, ya montado; el chasque sale al galope (el mismo plano de la apertura).",
+  "acc": "Rima exacta con la apertura: el público ahora sabe qué lleva la alforja.",
+  "voz": [],
+  "son": "Cascos; vuelve el pulso grave de la apertura.",
+  "tr": "Corte a la mano con la carta lacrada.",
+  "ev": [
+   [
+    "rec",
+    "Entrega y salida inventadas; el último plano repite el de la apertura."
+   ]
+  ]
+ },
+ {
+  "t": "3:50–3:54",
+  "plano": "El mismo plano de la apertura: la mano de la partida sostiene la carta lacrada. Esta vez el montaje sigue.",
+  "acc": "El pulgar sobre el lacre. La carta pasa a otra mano.",
+  "voz": [],
+  "son": "El mismo pulso grave de la apertura, que retoma donde se cortó.",
+  "tr": "Corte a la cadena de manos.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ],
+   [
+    "rec",
+    "Plano repetido de la apertura como bisagra del mini flashback."
+   ]
+  ]
+ },
+ {
+  "t": "3:54–4:04",
+  "plano": "Dos planos: la carta pasa de la mano de un jinete a la de un hombre en la posta; después viaja en manos de un remero en una embarcación río abajo. Nunca se ve un rostro de autoridad.",
+  "acc": "La carta cambia de manos y se aleja por el río.",
+  "voz": [],
+  "son": "Cascos, una puerta, remos. Vuelve el pulso, más rápido.",
+  "tr": "Montaje paralelo.",
+  "ev": [
+   [
+    "rec",
+    "Cadena de manos inventada; los tomos no dan el recorrido."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ]
+  ]
+ },
+ {
+  "t": "4:04–4:13",
+  "plano": "Dos planos en Palermo, de noche: unas manos sin rostro rompen el lacre de la carta interceptada; en cenital, sobre una mesa de caoba, una palma alisa la carta abierta, «como si quisiera aplastar las ideas», y el índice se detiene en una palabra. La palabra «Constitución» se sobreimprime en edición (no está en la imagen).",
+  "acc": "Rosas lee sin gritos ni golpes. La palma aplasta la carta; el dedo se detiene en «Constitución».",
+  "voz": [],
+  "son": "El crujido del lacre; la palma que se arrastra sobre el papel. Nadie habla.",
+  "tr": "Corte por el sonido al sello de Genaro.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: Rosas alisa la carta con la palma «como si quisiera aplastar las ideas que contenía» y se detiene en «Constitución», «organización nacional» y «remedio único». Escena narrativa del tomo, no documento."
+   ],
+   [
+    "rec",
+    "Encuadre cenital y sobreimpresión de la palabra: recreación. Rosas solo como manos, sin rostro."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ]
+  ]
+ },
+ {
+  "t": "4:13–4:17",
+  "plano": "Montaje paralelo: en Corrientes, de día, Genaro aprieta su sello sobre otra carta, con la pila de pedidos más alta a su lado, sin saber nada.",
+  "acc": "El sello cae justo sobre el eco del lacre roto: los dos suenan como un solo golpe.",
+  "voz": [],
+  "son": "El crujido del lacre roto y el golpe del sello suenan juntos, como un solo sonido. Silencio.",
+  "tr": "Corte a Palermo: el salón.",
+  "ev": [
+   [
+    "rec",
+    "Montaje paralelo inventado: Genaro no sabe nada de lo que pasa en Palermo."
+   ]
+  ]
+ },
+ {
+  "t": "4:17–4:29",
+  "plano": "Un plano con travelling lento hacia adelante. Plano general de un salón de Palermo muy lujoso, en penumbra: cortinas de terciopelo, caoba, alfombra, candelabros con muchas velas, biblioteca, espejo dorado y una chimenea de mármol encendida. Al fondo, Rosas de pie y de espaldas frente al fuego: una silueta negra llena contra el blanco del fuego, sin perfil y sin rostro. Los edecanes, en los bordes, contra la pared e inmóviles. La cámara avanza, la silueta sale del cuadro y el plano termina en la carta abierta sobre el escritorio, en primer término, iluminada por el fuego, a pasos de la chimenea. No se quema.",
+  "acc": "«Esta carta no se quema. Se guarda.» No se dice: se ve. La carta queda a pasos del fuego y sobrevive. Será la prueba.",
+  "voz": [],
+  "son": "El fuego crepita; la cera; un silencio denso. Ningún golpe. Sin narración.",
+  "tr": "Corte por contraste: del fuego y los candelabros a la única vela de Genaro.",
+  "ev": [
+   [
+    "cit",
+    "Tomo 2, cap. 3: «Se detuvo frente al fuego de la chimenea, dándole la espalda a sus hombres» y «Esta carta no se quema. Se guarda». Escena narrativa del tomo, no documento."
+   ],
+   [
+    "rec",
+    "Recreación de encuadre y movimiento: el salón, su lujo, el travelling y la carta junto al fuego. Rosas aparece una sola vez, de espaldas, sin voz (decisión del dueño, nivel 3)."
+   ],
+   [
+    "rec",
+    "Sin cofre ni llave: la secuencia termina en la carta (decisión del dueño)."
+   ]
+  ]
+ },
+ {
+  "t": "4:29–4:45",
+  "plano": "Tres planos: días después, corte por contraste a la única vela de Genaro sobre su escritorio austero, junto a la caja y la pila de pedidos; una mano deja allí una nota oficial de Buenos Aires, sin texto legible; Genaro rompe el sello, la lee y se detiene, entre la pila de pedidos; primer plano: el momento en que entiende.",
+  "acc": "Reconoce sus propias palabras, que solo estaban en la carta privada. No dice nada.",
+  "voz": [
+   [
+    "VOZ LECTORA",
+    "La convocación del Congreso al presente sería el toque de generala en toda la República para la guerra civil más sangrienta."
+   ],
+   [
+    "NARRADOR",
+    "La carta privada había llegado a Rosas."
+   ]
+  ],
+  "son": "Papel, el sello que se quiebra. Cuando lee, todo el sonido se va; solo queda el puerto lejos.",
+  "tr": "Corte al bolardo: la soga suma la segunda vuelta.",
+  "ev": [
+   [
+    "cit",
+    "Cita literal tal como la da el tomo 2, cap. 3 (nota 2): carta de Rosas a Echagüe del 23/9/1838. Citada en el tomo, sin cotejar con archivo."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 3: la carta fue interceptada y llegó a Rosas. El tomo la atribuye a gente de Juan Pablo López; la cronología verificada (fuera de los tomos) a Echagüe. Para no contradecir a ninguna, la partida no se identifica."
+   ],
+   [
+    "rec",
+    "La nota oficial, su llegada y la reacción de Genaro son recreación; el lacre de esa nota es el que guarda después en la caja (unidad del bolardo con viento)."
+   ]
+  ]
+ },
+ {
+  "t": "4:45–4:53",
+  "plano": "Dos clips de 4 s: el bolardo con dos vueltas de soga, más tensas; la barcaza, con verdín en el casco y la vela recogida (segundo estado).",
+  "acc": "La soga suma una vuelta después de la intercepción.",
+  "voz": [],
+  "son": "Cáñamo que se tensa; agua estancada.",
+  "tr": "Corte al mapa.",
+  "ev": [
+   [
+    "rec",
+    "Inserto simbólico."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152: el bloqueo como una boa curiyú que aprieta «anillo por anillo»."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: «mástiles desnudos de barcos que llevaban meses amarrados, pudriéndose al sol»."
+   ],
+   [
+    "int",
+    "La soga que suma vueltas rima con el «anillo de hierro» de lanzas que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), que es el prólogo del capítulo 1. Es una lectura visual, no un hecho."
+   ]
+  ]
+ },
+ {
+  "t": "4:53–4:59",
+  "plano": "Un clip de 6 s: mapa del litoral dibujado a lápiz, sin ningún texto; Corrientes entre el Paraná y el Uruguay. Una mano oscurece con carbonilla un camino hacia el sur.",
+  "acc": "Los ríos se engrosan con el trazo hasta parecer muros.",
+  "voz": [],
+  "son": "Carbonilla sobre papel.",
+  "tr": "Corte a la huida.",
+  "ev": [
+   [
+    "doc",
+    "Corrientes está entre los ríos Paraná y Uruguay (geografía)."
+   ],
+   [
+    "int",
+    "Los caminos que se cierran son una lectura visual de las pérdidas políticas; el mapa no reproduce ninguno histórico."
+   ],
+   [
+    "rec",
+    "Mapa y mano inventados, sin texto."
+   ]
+  ]
+ },
+ {
+  "t": "4:59–5:15",
+  "plano": "Dos clips de 8 s: un jinete de espaldas sale de Santa Fe; en un cuarto, una puerta queda abierta y una capa olvidada sobre la mesa.",
+  "acc": "No se identifica al jinete como Cullen con rostro o vestuario fijo.",
+  "voz": [
+   [
+    "NARRADOR",
+    "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo."
+   ]
+  ],
+  "son": "Cascos que se alejan, puerta que queda abierta.",
+  "tr": "Corte a Genaro.",
+  "ev": [
+   [
+    "int",
+    "La huida con Cullen vivo es dato exigido por el encargo, no demostrado por los dos tomos consultados; tomo 2, caps. 3–4, confunde su destino."
+   ],
+   [
+    "rec",
+    "Jinete, puerta, capa y noticia recibida por Genaro son recreación."
+   ],
+   [
+    "int",
+    "«Perdía un apoyo» interpreta la relación política narrada en tomo 2, cap. 1."
+   ]
+  ]
+ },
+ {
+  "t": "5:15–5:23",
+  "plano": "Dos clips de 4 s: el bolardo con tres vueltas de soga, ya deshilachada; la barcaza con la soga podrida y el mástil desnudo (tercer estado).",
+  "acc": "La soga suma la tercera vuelta después de la huida de Cullen.",
+  "voz": [],
+  "son": "Fibras que se rompen; un golpe sordo de madera.",
+  "tr": "Corte al mapa.",
+  "ev": [
+   [
+    "rec",
+    "Inserto simbólico."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152: el bloqueo como una boa curiyú que aprieta «anillo por anillo»."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: «mástiles desnudos de barcos que llevaban meses amarrados, pudriéndose al sol»."
+   ],
+   [
+    "int",
+    "La soga que suma vueltas rima con el «anillo de hierro» de lanzas que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), que es el prólogo del capítulo 1. Es una lectura visual, no un hecho."
+   ]
+  ]
+ },
+ {
+  "t": "5:23–5:29",
+  "plano": "Un clip de 6 s: el mismo mapa a lápiz; la mano oscurece el camino del oeste, hacia Santa Fe. Corrientes queda encerrada entre dos ríos que parecen muros.",
+  "acc": "Solo queda abierto el trazo del río.",
+  "voz": [],
+  "son": "Carbonilla; silencio.",
+  "tr": "Corte al despacho.",
+  "ev": [
+   [
+    "doc",
+    "Corrientes entre los ríos Paraná y Uruguay."
+   ],
+   [
+    "int",
+    "Lectura visual del aislamiento después de la caída de Cullen."
+   ],
+   [
+    "rec",
+    "Mapa y mano inventados, sin texto."
+   ]
+  ]
+ },
+ {
+  "t": "5:29–5:34",
+  "plano": "Tres planos breves: los cueros desbordan la barraca y uno cae de la pila; en la caja queda una sola moneda; en la puerta esperan el soldado, la viuda y un peón.",
+  "acc": "La riqueza sigue quieta. La fila es más larga.",
+  "voz": [],
+  "son": "Sin narrador. Un cuero que cae de la pila, una sola moneda, la fila en silencio.",
+  "tr": "Corte seco.",
+  "ev": [
+   [
+    "rec",
+    "Inserto de escasez inventado: los cueros, las monedas, la fila y los vecinos son recreación. Personajes compuestos."
+   ],
+   [
+    "cit",
+    "Tomo 2, cap. 2: cueros apilados que no se venden y «en un mes no habrá moneda ni para comprar sal»; cita sin cotejar."
+   ],
+   [
+    "int",
+    "Los dos montones opuestos muestran la riqueza que no circula; la fila creciente es la presión sobre Genaro."
+   ]
+  ]
+ },
+ {
+  "t": "5:34–5:50",
+  "plano": "Un clip de 8 s y otro de 8 s: despacho de tarde. Ferré, solo en cuadro, mira el pliego sobre la mesa; contraplano de Genaro, quieto. Detrás de Genaro, la pared de cal ocupa un tercio del cuadro; en la mesa, el sable envainado junto al pliego.",
+  "acc": "Ferré no toca el pliego. Genaro tarda en contestar.",
+  "voz": [
+   [
+    "FERRÉ",
+    "Podemos esperar otra respuesta."
+   ],
+   [
+    "GENARO",
+    "Ya vimos qué pasó con la primera."
+   ]
+  ],
+  "son": "Silencio de sala; el río casi inaudible.",
+  "tr": "Corte al diputado.",
+  "ev": [
+   [
+    "rec",
+    "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática. Que Ferré estuviera en esta reunión no está probado por los tomos."
+   ],
+   [
+    "int",
+    "La intercepción motiva el cambio de Genaro."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "5:50–6:06",
+  "plano": "Un clip de 8 s y otro de 8 s: el diputado se acerca a la mesa; primer plano de Genaro. El primer plano de Genaro se cierra: la pared ocupa la mitad del cuadro.",
+  "acc": "El diputado se detiene a un paso del pliego.",
+  "voz": [
+   [
+    "DIPUTADO",
+    "Una carta privada se puede negar. Una respuesta de la Legislatura, no."
+   ],
+   [
+    "GENARO",
+    "Lo sé."
+   ]
+  ],
+  "son": "Pasos sobre madera, una respiración.",
+  "tr": "Corte a silencio.",
+  "ev": [
+   [
+    "fic",
+    "Diputado compuesto sin nombre."
+   ],
+   [
+    "rec",
+    "Diálogo inventado: distinción dramática entre correspondencia privada y acto público."
+   ],
+   [
+    "int",
+    "El costo político de hacer público el reclamo es interpretación."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "6:06–6:14",
+  "plano": "Un clip de 8 s: plano a tres, cada uno en su lugar, nadie habla. Genaro, de espaldas a la pared, con el sable y el pliego en la mesa entre los tres.",
+  "acc": "Nadie se mueve.",
+  "voz": [],
+  "son": "Desde el puerto llega un golpe de madera contra el muelle.",
+  "tr": "Corte al fardo.",
+  "ev": [
+   [
+    "rec",
+    "Silencio y sonido del puerto como recordatorio de la comunidad."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "6:14–6:26",
+  "plano": "Un clip de 8 s y uno de 4 s: el fardo a medio atar en un rincón del despacho; Genaro lo mira. Genaro está más cerca de la pared que en el plano anterior.",
+  "acc": "Genaro mira la soga floja del fardo.",
+  "voz": [
+   [
+    "GENARO",
+    "Si callamos para protegernos, esto queda igual."
+   ]
+  ],
+  "son": "Soga floja; el río apenas.",
+  "tr": "Corte al pliego.",
+  "ev": [
+   [
+    "rec",
+    "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."
+   ],
+   [
+    "int",
+    "Condensa la presión económica de tomo 2, caps. 1 y 2."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "6:26–6:38",
+  "plano": "Un clip de 8 s y uno de 4 s: la mano de Genaro empuja el pliego hacia el diputado; rostro de Genaro. El sable envainado queda en cuadro junto al pliego; la pared llena dos tercios detrás de Genaro. La pila de pedidos ya es tan alta que Genaro tiene que correrla para apoyar el pliego.",
+  "acc": "Acerca el pliego al diputado, sin escribir ni mostrar texto.",
+  "voz": [
+   [
+    "GENARO",
+    "Que responda la Legislatura. Pedimos un congreso y una constitución."
+   ]
+  ],
+  "son": "Papel que se desliza sobre la mesa.",
+  "tr": "Corte a la puerta.",
+  "ev": [
+   [
+    "rec",
+    "Diálogo y gesto inventados; no es texto de acta."
+   ],
+   [
+    "int",
+    "Reclamo constitucional tomado del eje de tomo 2, caps. 1 y 4."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ],
+   [
+    "rec",
+    "La pila de pedidos es recreación (tomo 2, cap. 2, como base)."
+   ]
+  ]
+ },
+ {
+  "t": "6:38–6:50",
+  "plano": "Un clip de 8 s y uno de 4 s: el diputado recoge el papel y sale; Ferré lo sigue y en el umbral se vuelve un instante hacia Genaro. Genaro ya está contra la pared.",
+  "acc": "Ferré mira a Genaro sin decir nada. Después sale.",
+  "voz": [],
+  "son": "Puerta que se abre; pasos de dos hombres.",
+  "tr": "La cámara se queda.",
+  "ev": [
+   [
+    "rec",
+    "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "6:50–7:02",
+  "plano": "Un clip de 8 s y uno de 4 s, cámara fija: Genaro de pie junto a la mesa, solo en el despacho. Plano más cerrado: casi todo es pared de cal; el sable y la mesa, en el borde inferior.",
+  "acc": "Parece a punto de decir algo más, pero no habla.",
+  "voz": [],
+  "son": "Los pasos se alejan por el corredor hasta desaparecer.",
+  "tr": "Sin corte; entra el sonido de la ventana.",
+  "ev": [
+   [
+    "rec",
+    "La soledad se expresa con la permanencia de la cámara, los pasos que se alejan y el silencio de Genaro."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "7:02–7:10",
+  "plano": "Un clip de 8 s: Genaro de perfil frente a la ventana abierta; afuera, el puerto. La ventana es un hueco chico en una pared enorme.",
+  "acc": "Genaro escucha. Después se dirige hacia la puerta.",
+  "voz": [],
+  "son": "Voces del puerto, el crujido de una embarcación, el agua.",
+  "tr": "Corte al umbral de la sala.",
+  "ev": [
+   [
+    "rec",
+    "La vida del puerto sigue sonando y recuerda a la comunidad por la que decide."
+   ],
+   [
+    "rec",
+    "Composición: la pared de cal ocupa cada vez más cuadro detrás de Genaro; el sable envainado y el pliego, sobre la mesa. No cambia ningún diálogo."
+   ]
+  ]
+ },
+ {
+  "t": "7:10–7:26",
+  "plano": "Dos clips de 8 s: umbral de sala institucional sin multitud; tres manos depositan pliegos sin texto legible.",
+  "acc": "Una silla se mueve fuera de cuadro. Genaro espera afuera, solo en un clip separado.",
+  "voz": [],
+  "son": "Sillas y pasos, sin música; corte de ambiente.",
+  "tr": "Corte por sonido de una silla.",
+  "ev": [
+   [
+    "rec",
+    "Proceso legislativo visualizado de manera no literal; sala, manos y espera son recreación."
+   ]
+  ]
+ },
+ {
+  "t": "7:26–7:42",
+  "plano": "Dos clips de 8 s: Genaro junto al bolardo del comienzo, ahora bajo viento; en su palma, el lacre roto de la nota de Buenos Aires.",
+  "acc": "Deja caer el lacre en una caja, no en el río.",
+  "voz": [
+   [
+    "NARRADOR",
+    "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería."
+   ]
+  ],
+  "son": "Viento, agua más fuerte, caja cerrándose.",
+  "tr": "Corte a la sala.",
+  "ev": [
+   [
+    "int",
+    "La pregunta es lectura dramática, no frase histórica."
+   ],
+   [
+    "rec",
+    "Bolardo, caja y gesto inventados."
+   ]
+  ]
+ },
+ {
+  "t": "7:42–7:58",
+  "plano": "Dos clips de 8 s: papel terminado mostrado por el reverso; manos de dos representantes lo pasan hacia una mesa.",
+  "acc": "Se oye lectura de una síntesis, sin mostrar boca ni letras.",
+  "voz": [
+   [
+    "VOZ LECTORA",
+    "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución."
+   ]
+  ],
+  "son": "Papel, sala quieta; música tenue de tensión.",
+  "tr": "Corte al sello.",
+  "ev": [
+   [
+    "int",
+    "Paráfrasis del sentido requerido por el encargo; los tomos no contienen el texto de la respuesta del 1/12/1838."
+   ],
+   [
+    "rec",
+    "Lectura, manos y circulación del pliego inventadas; no se imita un documento original."
+   ]
+  ]
+ },
+ {
+  "t": "7:58–8:14",
+  "plano": "Dos clips de 8 s: sello cae sobre lacre nuevo; Genaro espera al otro lado del umbral, sin entrar.",
+  "acc": "El ruido del sello lo hace alzar la vista. No sonríe.",
+  "voz": [
+   [
+    "NARRADOR",
+    "1 de diciembre de 1838. La Legislatura respondió a Rosas."
+   ]
+  ],
+  "son": "Golpe del sello; se apaga la música.",
+  "tr": "Corte al pliego cerrado.",
+  "ev": [
+   [
+    "int",
+    "Fecha y destinatario dados por el encargo; no constan en los capítulos consultados de los dos tomos."
+   ],
+   [
+    "rec",
+    "Sello, posición de Genaro y reacción inventados."
+   ]
+  ]
+ },
+ {
+  "t": "8:14–8:30",
+  "plano": "Dos clips de 8 s: pliego cerrado en manos de un mensajero visto solo de espaldas; el mismo cabo del inicio se suelta del bolardo.",
+  "acc": "Las tres vueltas se sueltan y el nudo se libera. La barcaza se separa apenas del muelle; no se afirma que lleve efectivamente la respuesta.",
+  "voz": [],
+  "son": "Cabo que corre, madera que se libera, agua más presente.",
+  "tr": "Corte al rostro de Genaro.",
+  "ev": [
+   [
+    "rec",
+    "Mensajero, cabo y barcaza son montaje simbólico; el medio real de envío no está respaldado por los tomos."
+   ],
+   [
+    "int",
+    "El río pasa de bloqueo a posibilidad y riesgo."
+   ],
+   [
+    "int",
+    "La soga de tres vueltas se libera cuando sale el pliego sellado. No se afirma que la barcaza lleve la respuesta."
+   ],
+   [
+    "int",
+    "La soga que suma vueltas rima con el «anillo de hierro» de lanzas que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), que es el prólogo del capítulo 1. Es una lectura visual, no un hecho."
+   ]
+  ]
+ },
+ {
+  "t": "8:30–8:46",
+  "plano": "Dos clips de 8 s: Genaro solo en primer plano, luz natural menguante; por la ventana, el puerto que sigue trabajando.",
+  "acc": "Oye cascos alejándose. Abre la mano: no queda lacre. Corte a negro antes de conocer respuesta.",
+  "voz": [
+   [
+    "GENARO",
+    "Ahora le toca contestar."
+   ]
+  ],
+  "son": "Cascos que se pierden; voces lejanas del puerto y el agua; negro en silencio.",
+  "tr": "Negro directo.",
+  "ev": [
+   [
+    "rec",
+    "Frase, gesto y espera inventados."
+   ],
+   [
+    "int",
+    "El cierre conserva abierta la respuesta de Rosas después del acto legislativo exigido."
+   ]
+  ]
+ },
+ {
+  "title": true,
+  "t": "8:46–8:54",
+  "txt": "CONTINUARÁ · 3 · EL PRECIO",
+  "ev": [
+   [
+    "rec",
+    "Placa tipográfica hecha en posproducción."
+   ]
+  ]
+ }
+]

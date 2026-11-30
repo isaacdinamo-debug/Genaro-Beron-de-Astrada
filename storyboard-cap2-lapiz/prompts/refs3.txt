@@ -1,0 +1,17 @@
+v3_u05a img/originales/f_genaro.jpg img/originales/f_tesorero.jpg
+v3_u05b
+v3_u06a img/originales/f_mujer.jpg img/originales/f_vendedor.jpg
+v3_u06b img/originales/f_mujer.jpg img/originales/f_vendedor.jpg
+v3_u09a img/originales/v3_u01a.jpg
+v3_u17a img/originales/v3_u01a.jpg
+v3_u20a img/originales/v3_u01a.jpg
+v3_u21a img/originales/v3_u18a.jpg
+v3_s22b img/originales/f_genaro.jpg
+v3_s23b img/originales/f_genaro.jpg
+v3_s24a img/originales/f_genaro.jpg img/originales/f_ferre.jpg img/originales/f_diputado.jpg
+v3_s25b img/originales/f_genaro.jpg img/originales/u22a.jpg
+v3_s26a img/originales/f_genaro.jpg img/originales/f_diputado.jpg
+v3_s26b img/originales/f_genaro.jpg
+v3_s28a img/originales/f_genaro.jpg
+v3_s28b img/originales/f_genaro.jpg
+v3_s29a img/originales/f_genaro.jpg

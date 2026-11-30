@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T19:06:54.173943Z",
+    "display_name": "GPT Image 2",
+    "id": "b3aca035-f3f9-4030-9241-5be704a5a0ad",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190654_b3aca035-f3f9-4030-9241-5be704a5a0ad_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "23d30921-9fb0-44bb-a649-cd8a0de1b661",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/23d30921-9fb0-44bb-a649-cd8a0de1b661_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Genaro (reference: worn dark frock coat, waistcoat, small black cravat, long sideburns, very light pale eyes) in profile in front of an open window; outside, the river port with boats and porters at work. He is listening.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190654_b3aca035-f3f9-4030-9241-5be704a5a0ad.png",
+    "status": "completed"
+  }
+]

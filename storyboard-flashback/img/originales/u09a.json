@@ -1,0 +1,40 @@
+[
+  {
+    "created_at": "2026-11-30T15:55:53.189065Z",
+    "display_name": "GPT Image 2",
+    "id": "0ed0c116-1470-466e-8b13-e5a55397086a",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155553_0ed0c116-1470-466e-8b13-e5a55397086a_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "12031e5e-6e81-4326-8530-1fd89dc6c2f0",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/12031e5e-6e81-4326-8530-1fd89dc6c2f0_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "bec0be51-9625-4e49-afa2-15ad14963ea5",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/bec0be51-9625-4e49-afa2-15ad14963ea5_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Interior-exterior at the doorway of a modest colonial house, Corrientes around 1811: two working men carry a wooden table and a chair out through the open door. A third, younger man in a dark tailcoat (the stepson, reference) stands in the doorway, cold and aloof. The widow in black (reference) speaks to him with an open pleading hand; he does not look at her. Few figures.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155553_0ed0c116-1470-466e-8b13-e5a55397086a.png",
+    "status": "completed"
+  }
+]

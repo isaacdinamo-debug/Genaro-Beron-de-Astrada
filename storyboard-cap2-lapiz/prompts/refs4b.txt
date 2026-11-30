@@ -1,0 +1,3 @@
+v4_e2a img/originales/v4_e1a.jpg
+v4_e2b img/originales/v4_e1b.jpg
+v4_e2c img/originales/v4_e1c.jpg

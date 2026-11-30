@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T15:31:16.277882Z",
+    "display_name": "Nano Banana Pro",
+    "id": "94b27913-ee56-477e-9873-f04d88b90ab2",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153116_94b27913-ee56-477e-9873-f04d88b90ab2_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "height": 1536,
+      "input_image": null,
+      "input_images": [],
+      "prompt": "Hand-drawn film storyboard frame, black graphite pencil on white drawing paper. Loose confident pencil sketch lines, construction lines visible, cross-hatching and smudged graphite shading, visible paper grain texture, white paper margins showing. Strictly black and white monochrome, no color, no sepia, not a photograph, no text, no letters. Scene: Argentina 1839, a tired dusty gaucho-soldier of 34 with long sideburns, clean-shaven, light-colored eyes, light brown hair, poncho and worn campaign clothes, sitting on an exhausted horse among thorny espinillo trees and drifting smoke under an overcast sky. Medium shot, cinematic 16:9 composition.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2752
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153116_94b27913-ee56-477e-9873-f04d88b90ab2.png",
+    "status": "completed"
+  }
+]

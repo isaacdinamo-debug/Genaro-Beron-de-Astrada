@@ -1,0 +1,56 @@
+[
+  {
+    "created_at": "2026-11-30T18:48:52.425201Z",
+    "display_name": "GPT Image 2",
+    "id": "06f30084-164d-419b-8c77-71ff312f3522",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184852_06f30084-164d-419b-8c77-71ff312f3522_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "531d15a3-5c01-4fd3-981a-ab0440c0b7ea",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/531d15a3-5c01-4fd3-981a-ab0440c0b7ea.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "63e2483c-eecd-43ee-9760-8434e46c9735",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/63e2483c-eecd-43ee-9760-8434e46c9735.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "a7b718e6-906c-4c89-ad76-ad3f942f7965",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/a7b718e6-906c-4c89-ad76-ad3f942f7965_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "aaf950bc-1439-4981-9b01-5638e4a39f5b",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/aaf950bc-1439-4981-9b01-5638e4a39f5b.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Exterior, a dirt street of colonial Corrientes: the poor family walks carrying their few belongings — the widow in black (reference) carries the wooden niche with three saint figures, the boy (reference) carries a chair, the sisters from the reference, two and a half years older: Bernarda, about 11, carries a bundle and leads by the hand Margarita, a toddler of about 2 and a half; Bárbara, about 6, carries a small bundle. Neighbors watch from doorways; an old neighbor (reference) takes his hat off and holds it to his chest in respect. Few figures.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184852_06f30084-164d-419b-8c77-71ff312f3522.png",
+    "status": "completed"
+  }
+]

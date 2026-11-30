@@ -1,0 +1,40 @@
+[
+  {
+    "created_at": "2026-11-30T16:02:23.149845Z",
+    "display_name": "GPT Image 2",
+    "id": "40b0acce-a4b2-4d87-935d-de3450de40a8",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_160223_40b0acce-a4b2-4d87-935d-de3450de40a8_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "030c8e6b-7628-4a2c-9c61-547e623dfd5e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/030c8e6b-7628-4a2c-9c61-547e623dfd5e_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "b9dab95b-4bf6-47fa-b81d-a3b00b9b1cc9",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/b9dab95b-4bf6-47fa-b81d-a3b00b9b1cc9_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition. Close-up at a bedside by candlelight: on a rough wool blanket, the large weathered hand of a sick man (the father in the reference) tightly squeezes the SMALL hand of a 7-year-old boy; the boy's thin child forearm and white linen sleeve enter from the left, the man's sleeve from the right. The size difference between the child's small hand and the man's big hand is obvious. A candle in the dark background.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_160223_40b0acce-a4b2-4d87-935d-de3450de40a8.png",
+    "status": "completed"
+  }
+]

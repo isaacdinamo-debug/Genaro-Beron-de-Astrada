@@ -1,0 +1,11 @@
+{"modelo":"seed_audio (Seed Audio 1.0), voice_type preset, mp3 44.1 kHz",
+ "NARRADOR":"Emmett 3c7d32be-0182-5c5e-aa6a-663409bfbb26 (como en el cap. 1 a lápiz; speech_rate -5)",
+ "GENARO":"Caspian ef70cc83-3015-4bad-9359-0ea968c43ec0 (como en el cap. 1 a lápiz; speech_rate -10)",
+ "FERRÉ":"Holden 3c9d6053-6334-592c-8997-4e325286af3f (de storyboard-cap1)",
+ "LEIVA":"Vlad e5666b9c-99a2-4fac-8b4e-abee078b186d (de storyboard-cap1)",
+ "DIPUTADO":"Alistair d9d5c263-f84e-4752-97b5-3750fcc6fd2f (de storyboard-cap1)",
+ "CAPITÁN":"Bob ca12fd00-218c-5198-b10c-7d36e768c12c (de storyboard-cap1)",
+ "COMERCIANTE":"Arthur 30fc8796-ceb6-4a66-b3a7-4a145ef7f346 (de storyboard-cap1)",
+ "VOZ LECTORA":"Elena ca83ca7f-c186-493d-bd69-0d765fa861b2 (de storyboard-cap1)",
+ "imagen":"gpt_image_2, quality medium, 2k, 16:9 (fichas 3:4), mismo prefijo de estilo que storyboard-flashback (prompts/_style.txt); web en escala de grises 1600 px; originales en img/originales",
+ "VENDEDOR":"Desmond 563f728c-e249-5a85-97ab-8461e8c09da6 (ronda 2; dice la línea que antes era del comerciante)"}

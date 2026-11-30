@@ -1,0 +1,40 @@
+[
+  {
+    "created_at": "2026-11-30T22:16:04.737671Z",
+    "display_name": "GPT Image 2",
+    "id": "84f28840-f536-4fa9-af7e-447be866960e",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221604_84f28840-f536-4fa9-af7e-447be866960e_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "c3c30829-a643-4c09-9fc2-e4cd544cd6a5",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/c3c30829-a643-4c09-9fc2-e4cd544cd6a5_resize.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "be20fc5c-a88e-4093-b3fe-e7f0bd0b35ad",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/be20fc5c-a88e-4093-b3fe-e7f0bd0b35ad.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838, dusk, the same austere office as in the reference images. Extreme close-up: the same man as in the portrait reference, Genaro (light-colored hair, very light eyes, long sideburns, clean-shaven, worn dark frock coat), only the lower half of his face and his hands in frame; he slowly takes out from the inside pocket of his worn frock coat a long narrow pale (light-colored, almost white) fabric ribbon, letting it unroll. The ribbon has a faint embroidered band whose marks are completely illegible: no letters, no words. Window light from the side. Intimate, decisive, silent.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221604_84f28840-f536-4fa9-af7e-447be866960e.png",
+    "status": "completed"
+  }
+]

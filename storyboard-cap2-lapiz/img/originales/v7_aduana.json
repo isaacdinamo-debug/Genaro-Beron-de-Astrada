@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T22:14:49.957162Z",
+    "display_name": "GPT Image 2",
+    "id": "c4afd61e-1674-4b2a-ae43-6045eb569b0b",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221449_c4afd61e-1674-4b2a-ae43-6045eb569b0b_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Buenos Aires, 1838, the customs house (Aduana) by the port, daytime. Close shot of a long heavy wooden counting table completely covered with tall neat stacks of silver and gold coins, coin bags spilling, a brass balance scale. Several anonymous hands of clerks in dark sleeves and white cuffs stack more coins onto the full piles, busy and routine. No faces, only hands and sleeves; through a window behind, ship masts in the port. Abundance shown as an orderly system, not a feast. Account books are closed or only show faint illegible scribbles: no legible letters, no numbers.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221449_c4afd61e-1674-4b2a-ae43-6045eb569b0b.png",
+    "status": "completed"
+  }
+]

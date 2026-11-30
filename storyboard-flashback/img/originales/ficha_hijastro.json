@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T15:34:59.542778Z",
+    "display_name": "GPT Image 2",
+    "id": "4dbcf88b-0ca0-4e1a-aa95-f342e5f24fa3",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153459_4dbcf88b-0ca0-4e1a-aa95-f342e5f24fa3_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. The stepson, a young man of about 24 in Corrientes around 1811: thin, cold proud face, dark hair, clean-shaven, a closed and stubborn expression. Dressed well in the fashion of 1811: dark tailcoat (frac / levita) with high collar, white cravat, light waistcoat, tight breeches tucked into tall boots, a top hat in his hand.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153459_4dbcf88b-0ca0-4e1a-aa95-f342e5f24fa3.png",
+    "status": "completed"
+  }
+]

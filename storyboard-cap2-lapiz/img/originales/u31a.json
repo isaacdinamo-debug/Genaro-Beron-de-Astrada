@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T19:08:01.434652Z",
+    "display_name": "GPT Image 2",
+    "id": "1243e3a1-57b0-4944-ae29-a373c014e1cb",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190801_1243e3a1-57b0-4944-ae29-a373c014e1cb_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "4736f9fa-fa8d-4f2e-9744-672577688b0f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/4736f9fa-fa8d-4f2e-9744-672577688b0f_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. The rural courier (reference) seen only from behind, walking down the pier holding a closed sealed folded document, towards a river barge.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190801_1243e3a1-57b0-4944-ae29-a373c014e1cb.png",
+    "status": "completed"
+  }
+]

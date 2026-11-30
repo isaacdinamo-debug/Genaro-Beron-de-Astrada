@@ -1,0 +1,13 @@
+Nuevo encargo, independiente del anterior: el storyboard del CAPÍTULO 2 con el mismo estilo a lápiz que el dueño aprobó.
+
+- Carpeta nueva: /Users/isaac/.orca/bots/genaro-bero-n-de-astrada/artifacts/storyboard-cap2-lapiz/ (no toques storyboard-flashback ni storyboard-cap1).
+- Guion: /Users/isaac/.orca/bots/genaro-bero-n-de-astrada/artifacts/codex/guion_cap1_v2_1.json (versión 2.1, 33 unidades, 8:00). En la estructura en flashback, ese guion pasa a ser el capítulo 2, «Lo que se reclama» (Corrientes, 1838). Cambiá el título de la placa a «2 · Lo que se reclama» y el «continuará» final a «3 · El precio».
+- Puente desde el capítulo 1: la unidad de la levita (0:40–0:56) empieza con un raccord: la mano del chico que enciende la vela ante San Sebastián (final del capítulo 1) se convierte en la mano de Genaro adulto abrochando un botón de la levita gastada. Marcalo como recreación de montaje. No cambies la duración total.
+- Estilo idéntico al del capítulo 1: grafito negro sobre papel blanco, en blanco y negro, con el mismo modelo y el mismo prompt de estilo que elegiste. Reutilizá la ficha de Genaro adulto de storyboard-flashback, pero vestido de civil (levita oscura gastada, chaleco y corbatín; sin ropa de campaña). Hacé fichas nuevas a lápiz para Ferré (50 años), Leiva, el diputado mayor, el capitán, el comerciante, el secretario y el mensajero. Tomá la ropa de 1838 de memory/vestuario-fisonomia.md.
+- Mismas reglas de siempre: nada de texto legible, Rosas y Echagüe solo como manos sin rostro y ninguna silla vacía (la escena de la soledad de Genaro, unidades 19 a 26, ya la reemplazó).
+- Voces: reutilizá las que ya existen para NARRADOR y GENARO adulto, y las de storyboard-cap1/voces.json para los demás personajes que coincidan, para mantener la continuidad. Hacé un audio por línea.
+- Mismo HTML que el del capítulo 1 a lápiz: animatic, tablero, fichas, notas en localStorage y «Copiar mis cambios». Imágenes comprimidas para el HTML y originales aparte.
+- Tope: 300 créditos.
+- Al terminar, abrí el HTML con open e informá en 8 líneas: cantidad de imágenes y audios, créditos gastados y cuadros flojos.
+
+Contexto: el storyboard a lápiz del capítulo 1 ya está hecho en /Users/isaac/.orca/bots/genaro-bero-n-de-astrada/artifacts/storyboard-flashback/ (index.html, img/, audio/, voces y su SPEC.md con el estilo). Partí de ese index.html y copiá su prompt de estilo y su modelo (GPT Image 2 en Higgsfield; la CLI higgsfield tiene la sesión iniciada; usá --wait y calculá el costo antes de cada tanda). Escribí en español rioplatense neutro y no modifiques nada fuera de la carpeta nueva.
