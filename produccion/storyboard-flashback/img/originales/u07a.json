@@ -1,0 +1,56 @@
+[
+  {
+    "created_at": "2026-11-30T18:48:51.2508Z",
+    "display_name": "GPT Image 2",
+    "id": "aed01bd2-db0e-497b-98fa-a55b0423cb5b",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184851_aed01bd2-db0e-497b-98fa-a55b0423cb5b_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "cf36ed54-c5cb-4d37-a408-2fd081566398",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/cf36ed54-c5cb-4d37-a408-2fd081566398.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "d9526e40-4b66-404e-863f-14c02b6191c5",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/d9526e40-4b66-404e-863f-14c02b6191c5.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "5ca528e9-c507-4147-9061-85be6066a9b3",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/5ca528e9-c507-4147-9061-85be6066a9b3.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "68aacea6-10a1-45ea-96a4-54881ca7d0aa",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/68aacea6-10a1-45ea-96a4-54881ca7d0aa_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Interior of a modest colonial room at dusk, Corrientes around 1811, lit by a single candle: Juan Vicente (reference), pale and ill, lies in a wooden bed under a blanket. The 7-year-old boy (reference) approaches the bedside slowly. In the soft background, the mother (reference, in a dark high-waisted dress) holds the newborn baby Margarita wrapped in a shawl in her arms; beside her stand the two other sisters from the reference — Bernarda, a girl of about 8, and Bárbara, a small girl of about 3. Long shadows, whitewashed walls.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184851_aed01bd2-db0e-497b-98fa-a55b0423cb5b.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T19:00:08.185724Z",
+    "display_name": "GPT Image 2",
+    "id": "40a216c4-09bb-4d2c-a287-3c516c002a88",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190008_40a216c4-09bb-4d2c-a287-3c516c002a88_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "205129c8-081d-46ed-a469-d05c890fe4ee",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/205129c8-081d-46ed-a469-d05c890fe4ee_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. The old merchant (reference) stands alone beside a bale of hides, his hands tying its rope but leaving the knot half made, looking at it with worry. Medium shot, warehouse interior.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_190008_40a216c4-09bb-4d2c-a287-3c516c002a88.png",
+    "status": "completed"
+  }
+]

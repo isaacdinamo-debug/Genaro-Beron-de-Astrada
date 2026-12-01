@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-30T15:38:41.777311Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "5ee03818-05ac-4856-9d76-1d2bac264f26",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Para que otros puedan ser libres.",
+      "sample_rate": 44100,
+      "speaker": "S_d4S9z0V32",
+      "speech_rate": 0,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "male",
+        "id": "563f728c-e249-5a85-97ab-8461e8c09da6",
+        "name": "Desmond",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/563f728c-e249-5a85-97ab-8461e8c09da6/preview-df657d3e601522e1.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/563f728c-e249-5a85-97ab-8461e8c09da6/thumbnail-6ee653bc14872f4d.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/81cc90a7-db80-40c9-8efb-61c5d14e073a.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "563f728c-e249-5a85-97ab-8461e8c09da6",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153841_5ee03818-05ac-4856-9d76-1d2bac264f26.mp3",
+    "status": "completed"
+  }
+]

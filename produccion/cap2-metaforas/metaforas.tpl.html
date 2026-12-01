@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El cerco · capítulo 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+@@CSS@@
+<style>
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.m{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.m h4{margin:0;font:700 16px var(--body)}
+.m .see{font-size:15px}
+.m .where{font:500 12.5px var(--mono);color:var(--river)}
+.m.weak{opacity:.8;border-style:dashed}
+.theme{display:grid;gap:12px;margin-top:10px}
+.theme > h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
+.turns{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.turn{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;display:grid;gap:4px}
+.turn b{font:500 12px var(--mono);color:var(--river)}
+.turn .k{font-size:22px;font-family:var(--display)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Capítulo 2 · «Lo que se reclama» · propuesta del 30/11/2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>El cerco,<br><i>capítulo 2</i></h1>
+  <p class="lede">Cómo mostrar con imágenes, sin cambiar la historia, la carencia de una provincia sin moneda y el laberinto en el que Genaro se va metiendo hasta quedar entre la espada y la pared. Son propuestas para que elijas, no un guion reescrito. Lo que marques queda guardado en este navegador.</p>
+  <div class="status">
+    <div><b>BASE</b><span>Storyboard a lápiz del capítulo 2 (versión 2.1)</span></div>
+    <div><b>FUENTES</b><span>Solo los dos tomos, como está vigente</span></div>
+    <div><b>PROPUESTAS</b><span>12 imágenes en 3 metáforas</span></div>
+    <div><b>DECISIONES</b><span id="deccount">8 pendientes</span></div>
+  </div>
+  <div class="jump"><a class="btn" href="#decisiones">Tomar decisiones</a><a class="btn ghost" href="#metaforas">Ver las propuestas</a></div>
+</header>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Diagnóstico</div><h2>Qué falta hoy en el capítulo 2</h2></div>
+  <div class="split" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+    <div class="card"><h3>La carencia se dice, no se ve</h3><p class="small">La falta de moneda aparece en una frase del narrador (unidad 2) y en dos líneas del capitán y del comerciante (unidades 5 y 6). En imagen hay cueros quietos, pero nadie a quien le falte algo.</p></div>
+    <div class="card"><h3>El laberinto no tiene forma</h3><p class="small">Hay golpes (la intercepción, la fuga de Cullen, la carta de Rosas), pero el espacio no se cierra alrededor de Genaro. Cada golpe se cuenta como un hecho aislado y no como un anillo más que se ajusta.</p></div>
+    <div class="card"><h3>La espada y la pared, solo en el diálogo</h3><p class="small">En la escena de la soledad, el diputado formula el dilema con palabras («una carta privada se puede negar…»). La puesta en escena todavía no encierra a Genaro.</p></div>
+  </div>
+  <div class="note">Los tomos ya traen las imágenes. El tomo 2, en el capítulo 2, dice: «en un mes no habrá moneda ni para comprar sal», habla de mástiles desnudos de barcos «pudriéndose al sol» y del bloqueo como «un candado para su propia caja fuerte», y usa la boa curiyú que aprieta «anillo por anillo» (la metáfora es de Hernán F. Gómez, p. 152, citada sin cotejar). En el capítulo 7, el mismo tomo describe las lanzas que se cierran sobre Genaro «en un anillo de hierro». La propuesta es usar esas imágenes y hacerlas visibles.</div>
+</section>
+
+<section id="metaforas">
+  <div class="sechead"><div class="eyebrow">Propuestas</div><h2>Tres metáforas, doce imágenes</h2>
+  <p class="lede">Cada propuesta dice qué se ve, dónde entra y qué la sostiene. Ninguna agrega hechos: son formas de mostrar lo que ya está en la historia.</p></div>
+  <div class="legend"><span class="pill e-cit">Citado sin cotejar</span><span class="pill e-int">Interpretación</span><span class="pill e-rec">Recreación</span><span class="pill e-doc">Documentado</span></div>
+
+  <div class="theme"><h3>1 · La carencia: una provincia sin moneda</h3><div class="mgrid" id="g-car"></div></div>
+  <div class="theme"><h3>2 · El laberinto: el cerco que se ajusta</h3><div class="mgrid" id="g-lab"></div></div>
+  <div class="theme"><h3>3 · Entre la espada y la pared</h3><div class="mgrid" id="g-esp"></div></div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">Cómo se arma</div><h2>La soga como columna vertebral</h2>
+  <p class="lede">La soga del bolardo ya es el motivo principal del capítulo. La propuesta es que cada golpe le sume una vuelta, como la boa que aprieta anillo por anillo, y que al final se suelte. Así el laberinto se ve sin que nadie lo explique.</p></div>
+  <div class="turns">
+    <div class="turn"><b>APERTURA</b><span class="k">1 vuelta</span><span class="small muted">La barcaza amarrada; en el mercado no hay moneda ni para la sal.</span></div>
+    <div class="turn"><b>ESPERANZA</b><span class="k">la vuelta afloja</span><span class="small muted">Llega Leiva y se abre una puerta. La soga cede un poco.</span></div>
+    <div class="turn"><b>INTERCEPCIÓN</b><span class="k">2 vueltas</span><span class="small muted">Se rompe el lacre. El mapa se cierra por el sur.</span></div>
+    <div class="turn"><b>CULLEN HUYE</b><span class="k">3 vueltas</span><span class="small muted">El mapa se cierra por el oeste. Queda solo el río.</span></div>
+    <div class="turn"><b>DILEMA</b><span class="k">la pared</span><span class="small muted">Genaro, encuadrado contra el muro. El fardo y la soga, en el despacho.</span></div>
+    <div class="turn"><b>DECISIÓN</b><span class="k">se suelta</span><span class="small muted">Sale el pliego sellado. El nudo se libera.</span></div>
+  </div>
+  <p class="small muted">Para seguir en 8:00, las unidades 6, 8 y 9 (pasos de junio y cautela con Rosas) se resumen en la escena del mercado y la de la caja. La escena de la soledad de Genaro no se toca.</p>
+</section>
+
+<section id="decisiones">
+  <div class="sechead"><div class="eyebrow">Para vos</div><h2>Decisiones</h2>
+  <p class="lede">Tocá una opción y agregá una nota si querés. Al terminar, copiá tus decisiones y pegámelas en el chat. Con eso rehago el guion y el storyboard a lápiz del capítulo 2.</p></div>
+  <div class="banner">Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> <span id="copied" class="muted"></span></div>
+  <textarea id="fallback" hidden readonly style="min-height:160px"></textarea>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>Base: tomo 2, caps. 2 y 3 (comercio, bloqueo y la boa citada de Gómez), cap. 7 («anillo de hierro»), y tomo 1, cap. 3 (deudas de la viuda). La geografía de Corrientes entre los ríos Paraná y Uruguay no depende de ninguna fuente discutida.</footer>
+</div>
+<script>
+const EV={doc:"Documentado",cit:"Citado sin cotejar",int:"Interpretación",rec:"Recreación"};
+const M={car:[
+ {t:"Sal sin moneda",see:"Un puesto del mercado. Una mujer quiere sal y no tiene monedas: ofrece un atado de yerba. El vendedor lo pesa en la balanza, niega con la cabeza y le da menos sal de la que pidió.",where:"Reemplaza la apertura del comerciante (unidades 5 y 6)",ev:[["rec","Escena nueva, con personajes compuestos"],["cit","La frase del tomo 2, cap. 2: «en un mes no habrá moneda ni para comprar sal»"]],rec:true},
+ {t:"La caja de la provincia",see:"Genaro y un tesorero abren el cofre de la Tesorería. En el fondo hay pocas monedas. Genaro toma una y se oye cómo cae otra vez en la caja vacía.",where:"Después del juramento con la levita (unidad 4)",ev:[["rec","Escena nueva; los tomos no dan cifras de la tesorería"],["int","Rima con el capítulo 1: el chico que vio salir los muebles por deudas ahora gobierna una provincia endeudada"]],rec:true},
+ {t:"Los mástiles que se pudren",see:"La misma barcaza en tres momentos: primero amarrada; después con la vela recogida y verdín en el casco; al final con la soga deshilachada.",where:"Tres insertos breves a lo largo del capítulo",ev:[["cit","«mástiles desnudos de barcos que llevaban meses amarrados, pudriéndose al sol» (tomo 2, cap. 2)"]]},
+ {t:"El candado",see:"Plano detalle de un candado en una cadena del muelle, sobre agua quieta. No se ve quién lo cerró.",where:"Entre la apertura y el título",ev:[["cit","El tomo 2 describe el bloqueo como «un candado para su propia caja fuerte»"],["int","Lectura simbólica, sin atribuirle a nadie un acto concreto"]]}
+],lab:[
+ {t:"La soga, anillo por anillo",see:"Después de cada golpe se corta al bolardo: la soga tiene una vuelta más. Son tres vueltas y al final se libera.",where:"Columna del capítulo (ver «Cómo se arma»)",ev:[["cit","La boa que aprieta «anillo por anillo» (Gómez, p. 152, citado en el tomo 2)"],["int","Rima con el «anillo de hierro» de lanzas del prólogo del capítulo 1"]],rec:true},
+ {t:"El mapa que se cierra",see:"Un mapa del litoral dibujado a lápiz, sin texto. Corrientes queda entre dos ríos. Con cada golpe, una mano oscurece un camino: primero Santa Fe, después el sur. Los ríos se engrosan hasta parecer muros.",where:"Insertos después de la intercepción y de la fuga de Cullen",ev:[["doc","Corrientes entre los ríos Paraná y Uruguay"],["int","Los caminos que se cierran son una lectura visual de las pérdidas políticas"]],rec:true},
+ {t:"La boa en el estero",see:"Un solo plano de naturaleza: una curiyú se enrosca lentamente en el agua del estero. Sin narrador.",where:"Una sola vez, antes del dilema",ev:[["cit","La metáfora de la boa curiyú (tomo 2, cap. 2)"],["rec","El plano es una invención; suma paisaje correntino, como pide la Brújula"]]},
+ {t:"Puertas que se cierran",see:"El encuadre se estrecha a lo largo del capítulo: la puerta que se abre para Leiva, la puerta que queda abierta cuando huye Cullen, la puerta que se cierra detrás de Ferré en la escena de la soledad.",where:"Lenguaje de cámara, sin escenas nuevas",ev:[["rec","Puesta en escena; no agrega hechos"]]},
+ {t:"El tablero de ajedrez del tomo",see:"La escena del tomo 2 con Rosas moviendo piezas: el rey rodeado.",where:"No recomendada",ev:[["rec","El monólogo de Rosas en el tomo es casi todo invención y lo caricaturiza, algo que la Brújula pide evitar"]],weak:true}
+],esp:[
+ {t:"La pared a la espalda",see:"En el dilema, cada plano de Genaro está un poco más cerca y la pared de cal ocupa más cuadro detrás de él. Delante, sobre la mesa, el sable envainado y el pliego.",where:"Escena de la soledad (unidades 19 a 26), sin cambiar los diálogos",ev:[["rec","Composición y objetos en escena"]],rec:true},
+ {t:"El fardo y el pliego",see:"Un plano que separa las dos cosas: a la izquierda el fardo a medio atar (la gente), a la derecha el pliego sin texto (la respuesta a Rosas). Genaro, entre los dos.",where:"Unidad del fardo (5:20)",ev:[["int","Las dos presiones del dilema, sin palabras"]]},
+ {t:"La orilla",see:"Genaro en la costa: detrás, los muros de la ciudad; adelante, el río y la barcaza que no puede salir. No hay hacia dónde dar un paso.",where:"Antes del cierre (unidad del bolardo con viento)",ev:[["rec","Plano nuevo en el lugar de una unidad existente"]]}
+]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(const [k,arr] of Object.entries(M)){document.getElementById("g-"+k).innerHTML=arr.map(m=>`<article class="m${m.weak?" weak":""}"><h4>${esc(m.t)}${m.rec?'<span class="rec">Recomendada</span>':""}</h4><div class="see">${esc(m.see)}</div><div class="where">${esc(m.where)}</div>${m.ev.map(([e,s])=>`<div class="ev"><span class="pill e-${e}">${EV[e]}</span><span class="src">${esc(s)}</span></div>`).join("")}</article>`).join("")}
+const D=[
+ {id:"columna",q:"¿Cuál es la metáfora principal del cerco?",o:[["soga","La soga que suma una vuelta con cada golpe y se suelta al final","Usa el motivo que ya existe y rima con el anillo de lanzas del capítulo 1.",true],["mapa","El mapa que se cierra","Es más explicativo y queda muy bien a lápiz."],["ambas","Las dos: la soga como columna y el mapa en dos insertos","Más rica, pero ocupa unos 20 segundos más."]]},
+ {id:"carencia",q:"¿Cómo mostramos la falta de moneda?",o:[["mercado","Sal sin moneda en el mercado","Muestra la gente común, como pide la Brújula.",true],["caja","La caja vacía de la provincia","Muestra el lado del gobierno y rima con las deudas del capítulo 1."],["ambas","Las dos escenas","Una muestra la calle y la otra el despacho; hay que compensar con las unidades 6, 8 y 9."]]},
+ {id:"mastiles",q:"¿Sumamos los mástiles que se pudren (la barcaza en tres estados)?",o:[["si","Sí, como tres insertos breves","Mide el paso del tiempo sin placas.",true],["no","No","Ya hay suficiente con la soga."],["uno","Solo uno, al principio","Imagen del tomo, sin repetirla."]]},
+ {id:"boa",q:"¿Mostramos una boa curiyú real en el estero?",o:[["no","No, que la metáfora quede en la soga","Así es menos literal.",true],["una","Sí, un único plano sin narrador","Suma paisaje correntino, pero es la opción más obvia."],["sonido","Solo como sonido de estero, sin ver el animal","Una presencia sin imagen."]]},
+ {id:"pared",q:"¿Encerramos a Genaro con la composición en el dilema?",o:[["si","Sí, la pared cada vez más presente y el sable en la mesa","No cambia ningún diálogo.",true],["fardo","Sí, pero con el fardo y el pliego a cada lado","Más simbólico, menos espacial."],["orilla","Llevar el dilema a la orilla del río","Cambia el lugar de la escena de la soledad."]]},
+ {id:"candado",q:"¿Sumamos el candado en la cadena del muelle?",o:[["no","No","Puede leerse como un símbolo demasiado explícito.",true],["si","Sí, un solo plano antes del título","Imagen fuerte, tomada del propio tomo 2."],["fin","Sí, y que al final se abra junto con la soga","Refuerza el cierre, pero sugiere un desbloqueo que no ocurrió."]]},
+ {id:"tiempo",q:"¿Qué se resume para seguir en 8 minutos?",o:[["689","Las unidades 6, 8 y 9 (pasos de junio y cautela)","Se cuentan dentro del mercado y de la caja.",true],["leiva","Acortar la llegada de Leiva","Mantiene el contexto, pero baja la esperanza."],["largo","Que el capítulo dure 9 minutos","No hay que sacar nada."]]},
+ {id:"siguiente",q:"¿Qué hago con lo que elijas?",o:[["ambos","Reescribir el guion del capítulo 2 y rehacer su storyboard a lápiz","Ves el resultado completo.",true],["guion","Solo el guion, para que lo leas antes","Sin gastar créditos todavía."],["pruebas","Primero 3 o 4 cuadros de prueba de las metáforas elegidas","Para ver cómo se ven a lápiz antes de rehacer todo."]]}
+];
+const KEY="beron-cap2-metaforas-v1";const state={};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const decEl=document.getElementById("dec");
+function renderDec(){decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;return `<article class="d${done?" done":""}" data-id="${d.id}"><div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div><div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" id="o-${d.id}-${v}" data-v="${v}" aria-pressed="${s.opcion===v}"><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div><label class="small muted" for="n-${d.id}">Nota (opcional)</label><textarea id="n-${d.id}" placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea><div class="nrow"><button type="button" data-save="${d.id}">Guardar nota</button><span class="saved" id="s-${d.id}"></span></div></article>`}).join("");
+ const c=D.filter(d=>state[d.id]&&state[d.id].opcion).length;document.getElementById("deccount").textContent=c?`${c} de ${D.length} decididas`:`${D.length} pendientes`}
+function save(id,p){state[id]=Object.assign({},state[id],p);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar"}
+decEl.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;save(id,{opcion:o.dataset.v,nota:document.getElementById("n-"+id).value});return}const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value})}});
+function resumen(){return "Decisiones · metáforas del capítulo 2\n\n"+D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado. Pegalo en el chat."}catch(e){const f=document.getElementById("fallback");f.value=t;f.hidden=false;f.select();c.textContent="Copiá el texto de abajo."}});
+renderDec();
+</script>
+</body>
+</html>

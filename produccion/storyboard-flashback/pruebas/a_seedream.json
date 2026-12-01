@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-11-30T15:31:17.012866Z",
+    "display_name": "Seedream 5.0 Pro",
+    "id": "20fc35d0-b7fe-4b53-91df-035070580ef7",
+    "job_type": "seedream_v5_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153117_20fc35d0-b7fe-4b53-91df-035070580ef7_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "height": 1536,
+      "is_inpaint": false,
+      "medias": [],
+      "prompt": "Hand-drawn film storyboard frame, black graphite pencil on white drawing paper. Loose confident pencil sketch lines, construction lines visible, cross-hatching and smudged graphite shading, visible paper grain texture, white paper margins showing. Strictly black and white monochrome, no color, no sepia, not a photograph, no text, no letters. Scene: Argentina 1839, a tired dusty gaucho-soldier of 34 with long sideburns, clean-shaven, light-colored eyes, light brown hair, poncho and worn campaign clothes, sitting on an exhausted horse among thorny espinillo trees and drifting smoke under an overcast sky. Medium shot, cinematic 16:9 composition.",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "seed": 228608,
+      "width": 2720
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153117_20fc35d0-b7fe-4b53-91df-035070580ef7.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T21:00:31.109105Z",
+    "display_name": "GPT Image 2",
+    "id": "013453e4-3b3a-4958-8ad8-459a5fcba81e",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_210031_013453e4-3b3a-4958-8ad8-459a5fcba81e_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "309e0c65-ecd8-4fe8-9e3a-a7d1fdba8d7d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/309e0c65-ecd8-4fe8-9e3a-a7d1fdba8d7d_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Interior of Genaro's office, indoors only, a plain whitewashed wall behind him, no window, no street, no other people. Extreme close-up of Genaro's face (reference: long sideburns, very light pale eyes, worn dark frock coat, small black cravat) as he understands: eyes fixed, slightly widened, jaw tight, the moment of realisation; the blank edge of a sheet of paper at the bottom of the frame.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_210031_013453e4-3b3a-4958-8ad8-459a5fcba81e.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T20:55:33.36246Z",
+    "display_name": "GPT Image 2",
+    "id": "30478f12-46bb-4b45-bb86-b48925e8f14d",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205533_30478f12-46bb-4b45-bb86-b48925e8f14d_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "a477b526-bc69-469e-8d7d-c6f64fecfd0a",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/a477b526-bc69-469e-8d7d-c6f64fecfd0a_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. A small wooden raft ferry (balsa) crossing a narrow stream among tall reeds and pampas grass: the courier (reference) stands holding his horse's bridle on the raft, a ferryman pulling it across with a rope. Early morning.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205533_30478f12-46bb-4b45-bb86-b48925e8f14d.png",
+    "status": "completed"
+  }
+]

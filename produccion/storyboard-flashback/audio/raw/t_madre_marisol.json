@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-11-30T15:39:28.564354Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "2329d4e9-dd1f-40d5-96e6-02796f314ad6",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Podemos arreglarlo entre nosotros.",
+      "sample_rate": 44100,
+      "speaker": "S_hYDIvYP82",
+      "speech_rate": 0,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "female",
+        "id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+        "name": "Marisol",
+        "source": "https://cdn.higgsfield.ai/audio_voice/e64e0720-9d99-4873-aae5-7d86a803246c.wav",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://cdn.higgsfield.ai/audio_voice/09b5c6b2-1992-459c-804a-f5f5449dfd15.webp",
+        "type": "preset",
+        "waveform_url": "https://cdn.higgsfield.ai/audio_voice/18584279-babb-4bad-be21-205272061dae.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153928_2329d4e9-dd1f-40d5-96e6-02796f314ad6.mp3",
+    "status": "completed"
+  }
+]

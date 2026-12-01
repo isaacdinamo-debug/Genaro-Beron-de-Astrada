@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard · Capítulo 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ede2; --paper:#fbf7ef; --ink:#2b2620; --muted:#6e6253; --line:#d9cdb8;
+  --earth:#8a5a35; --river:#3f5f6e; --river-soft:#dfe7ea; --accent:#9c3b26;
+  --stage:#17130f; --shadow:0 1px 2px rgba(60,40,20,.08),0 4px 14px rgba(60,40,20,.06);
+  --doc:#3d7a4f; --cit:#2f6690; --int:#a87412; --rec:#8a5a35; --fic:#8b3a62;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16130f; --paper:#211c17; --ink:#ece4d6; --muted:#a8998a; --line:#3b332a;
+    --earth:#d19a6a; --river:#8fb3c4; --river-soft:#24323a; --accent:#e07a5f;
+    --stage:#0c0a08; --shadow:0 1px 2px rgba(0,0,0,.4);
+    --doc:#7cc493; --cit:#7fb2dd; --int:#e0b04f; --rec:#d19a6a; --fic:#d68bb0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16130f; --paper:#211c17; --ink:#ece4d6; --muted:#a8998a; --line:#3b332a;
+  --earth:#d19a6a; --river:#8fb3c4; --river-soft:#24323a; --accent:#e07a5f;
+  --stage:#0c0a08; --shadow:0 1px 2px rgba(0,0,0,.4);
+  --doc:#7cc493; --cit:#7fb2dd; --int:#e0b04f; --rec:#d19a6a; --fic:#d68bb0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+button{font:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px}
+.topbar{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.topbar h1{font-size:1.5rem;letter-spacing:.01em}
+.topbar .sub{color:var(--muted);font-size:.9rem}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs button,.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 14px;border-radius:8px}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn:hover,nav.tabs button:hover{border-color:var(--earth)}
+.btn.primary{background:var(--earth);color:#fff;border-color:var(--earth)}
+.btn:focus-visible,nav.tabs button:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+section.view{display:none;padding:24px 0 64px}
+section.view.on{display:block}
+
+/* ---------- player ---------- */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px}
+.stage{position:relative;background:var(--stage);aspect-ratio:16/9;border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.stage img.show{opacity:1}
+.stage .plate{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:8%;background:radial-gradient(ellipse at center,#2a221a 0%,#0e0b08 75%)}
+.stage .plate.show{display:grid}
+.stage .plate div{font-family:"Cormorant Garamond",Georgia,serif;color:#efe4cf;font-size:clamp(1.4rem,3.2vw,2.8rem);letter-spacing:.12em;line-height:1.3}
+.stage .plate div small{display:block;font-size:.45em;letter-spacing:.3em;color:#b9a582;margin-top:1em}
+.stage .sub{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);max-width:82%;text-align:center;color:#fff;font-size:clamp(.95rem,1.6vw,1.3rem);text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8);line-height:1.35}
+.stage .sub b{display:block;font-size:.7em;letter-spacing:.12em;color:#e9d2a6;font-weight:600}
+.stage .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);color:#f1e6d2;font-size:.8rem;padding:3px 10px;border-radius:20px}
+.stage .clip{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#f1e6d2;font-size:.75rem;padding:3px 9px;border-radius:20px}
+.stage .black{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.controls{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.controls .time{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:8px}
+.controls .time b{color:var(--ink)}
+.progress{height:6px;background:var(--line);border-radius:3px;margin-top:10px;position:relative;cursor:pointer}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--earth);border-radius:3px}
+.progress u{position:absolute;top:-3px;width:1px;height:12px;background:var(--muted);opacity:.5}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px;margin-top:8px;scrollbar-width:thin}
+.strip button{flex:0 0 auto;width:112px;border:2px solid transparent;border-radius:6px;padding:0;background:var(--paper);overflow:hidden;position:relative}
+.strip button img,.strip button .tp{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.strip button .tp{background:#1b1510;color:#e8dcc4;font:600 .6rem/1.2 "Cormorant Garamond",serif;display:grid;place-items:center;padding:4px;text-align:center}
+.strip button span{position:absolute;left:4px;top:3px;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;padding:0 5px;border-radius:4px}
+.strip button.cur{border-color:var(--accent)}
+.strip button.flag::after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+.side h3{font-size:1.35rem}
+.side .meta{color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.side dl{margin:0}
+.side dt{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.side dd{margin:2px 0 0}
+.opt{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:.85rem;margin-top:10px}
+
+/* ---------- lines, ev ---------- */
+.voz{list-style:none;padding:0;margin:4px 0 0}
+.voz li{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:start;margin:6px 0;padding:6px 8px;border-radius:8px;background:var(--river-soft)}
+.voz li.playing{outline:2px solid var(--river)}
+.voz .who{grid-column:1/-1;font-size:.72rem;letter-spacing:.1em;font-weight:600;color:var(--river)}
+.voz .play{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;padding:0}
+.voz .txt{outline:none;border-radius:4px;padding:2px 4px;min-height:1.5em}
+.voz .txt:focus{background:var(--paper);box-shadow:0 0 0 1px var(--earth)}
+.voz .txt.edited{border-left:3px solid var(--accent);padding-left:6px}
+.voz .orig{grid-column:2;font-size:.78rem;color:var(--muted)}
+.ev{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:12px;border:1px solid currentColor;cursor:help;white-space:nowrap}
+.tag.doc{color:var(--doc)}.tag.cit{color:var(--cit)}.tag.int{color:var(--int)}.tag.rec{color:var(--rec)}.tag.fic{color:var(--fic)}
+.evlist{margin:4px 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--muted)}
+.evlist li{margin:3px 0}
+.evlist b{font-weight:600}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);align-items:center}
+
+/* ---------- intervene ---------- */
+.edit{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.edit textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem}
+.edit .flags{display:flex;gap:14px;margin-top:6px;font-size:.88rem;flex-wrap:wrap}
+.edit label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.edit input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+
+/* ---------- board ---------- */
+.boardbar{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card.flagged{border-color:var(--accent)}
+.card .imgs{position:relative;aspect-ratio:16/9;background:var(--stage)}
+.card .imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.card .imgs .tp{position:absolute;inset:0;display:grid;place-items:center;color:#efe4cf;font:600 1.3rem/1.3 "Cormorant Garamond",serif;letter-spacing:.1em;text-align:center;padding:10%;background:radial-gradient(ellipse at center,#2a221a 0%,#0e0b08 80%)}
+.card .ab{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.card .ab button{background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:4px;font-size:.72rem;padding:1px 8px}
+.card .ab button.on{background:#f1e6d2;color:#000}
+.card .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .hd{display:flex;align-items:baseline;gap:10px}
+.card .num{font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:700;color:var(--earth)}
+.card .tc{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem}
+.card .go{margin-left:auto;font-size:.8rem;padding:2px 10px}
+.card .lbl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.card p{margin:0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:50;padding:3vw}
+.lightbox.on{display:grid}
+.lightbox img{max-width:100%;max-height:100%;border-radius:6px}
+
+/* ---------- cast ---------- */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.person img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in}
+.person .body{padding:12px 16px 16px}
+.person h3{font-size:1.5rem}
+.person .prov{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;letter-spacing:.08em;padding:2px 8px;border-radius:4px;margin:4px 0}
+.person p{margin:6px 0;font-size:.92rem}
+.person .vz{font-size:.85rem;color:var(--muted)}
+.notice{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--river);border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:.92rem}
+
+/* ---------- copy dialog ---------- */
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:min(760px,92vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog textarea{width:100%;height:50vh;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:1000px){.player{grid-template-columns:1fr}.side{max-height:none}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <div><h1>La decisión de Genaro · Cap. 1</h1><div class="sub">Storyboard con voces · guion v2.1 · 33 unidades · 8:00</div></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="player" aria-selected="true">Animatic</button>
+    <button role="tab" data-v="board" aria-selected="false">Tablero</button>
+    <button role="tab" data-v="cast" aria-selected="false">Fichas</button>
+  </nav>
+  <button class="btn primary" id="copyBtn" title="Copia tus notas, marcas y textos editados">Copiar mis cambios <span id="chg"></span></button>
+  <button class="btn" id="themeBtn" title="Cambiar tema">◐</button>
+</div></header>
+
+<main class="wrap">
+<section class="view on" id="v-player">
+  <div class="player">
+    <div>
+      <div class="stage" id="stage">
+        <img id="imgA" alt=""><img id="imgB" alt="">
+        <div class="plate" id="plate"><div id="plateTxt"></div></div>
+        <div class="badge" id="badge"></div><div class="clip" id="clipTag"></div>
+        <div class="sub" id="subt"></div>
+        <div class="black" id="black"></div>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="playAll">▶ Reproducir todo</button>
+        <button class="btn" id="pauseBtn">⏸ Pausa</button>
+        <button class="btn" id="prevBtn" title="Unidad anterior (←)">⏮ Anterior</button>
+        <button class="btn" id="nextBtn" title="Unidad siguiente (→)">Siguiente ⏭</button>
+        <span class="time">Capítulo <b id="tNow">0:00</b> / <span id="tTot">0:00</span> · unidad <b id="uNow">1</b>/33</span>
+      </div>
+      <div class="progress" id="prog"><i id="progBar"></i></div>
+      <div class="opt">
+        <label><input type="checkbox" id="optSubs" checked> Subtítulos</label>
+        <label><input type="checkbox" id="optTts" checked> Si edité una línea, leerla con la voz del navegador</label>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+</section>
+
+<section class="view" id="v-board">
+  <div class="boardbar">
+    <div class="legend"><b>Evidencia:</b>
+      <span class="tag doc">doc · documentado</span><span class="tag cit">cit · citado sin cotejar</span>
+      <span class="tag int">int · interpretación</span><span class="tag rec">rec · recreación</span><span class="tag fic">fic · ficticio</span></div>
+    <label class="opt" style="margin:0 0 0 auto"><input type="checkbox" id="onlyFlag"> Solo unidades con cambios</label>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v-cast">
+  <div class="notice">Fichas generadas con IA para mantener la continuidad del storyboard. No son retratos históricos. La de Genaro es la <b>propuesta intermedia</b> del dossier de vestuario y queda <b>provisional</b> hasta que la elijas. Ferré y Leiva se rejuvenecieron a partir de retratos muy posteriores a 1838; el diputado, el capitán y el comerciante son personajes compuestos.</div>
+  <div class="cast" id="cast"></div>
+</section>
+</main>
+
+<div class="lightbox" id="lb"><img id="lbImg" alt=""></div>
+<dialog id="dlg"><h3>Tus cambios</h3><p style="color:var(--muted);margin:4px 0 10px">No se pudo copiar solo. Seleccioná el texto y copialo.</p><textarea id="dlgTxt" readonly></textarea><div style="text-align:right;margin-top:10px"><button class="btn" id="dlgClose">Cerrar</button></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [{"n": 1, "t": "0:00–0:16", "dur": 16, "ev": [["cit", "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152 sobre navegación y comercio."], ["rec", "Bolardo, barcaza y mano son construcción visual."]], "plano": "Dos clips de 8 s: cabo tenso en un bolardo; agua del Paraná quieta detrás de una barcaza amarrada.", "acc": "Una mano prueba el cabo. No cede.", "voz": [], "son": "Agua mínima, madera que golpea; sin música.", "tr": "Corte por sonido del cabo.", "imgs": ["img/u00a.jpg", "img/u00b.jpg"]}, {"n": 2, "t": "0:16–0:32", "dur": 16, "ev": [["cit", "Tomo 2, cap. 2, referencias a Gómez p. 152; alcance exacto sin cotejar."], ["rec", "Comerciante compuesto y gesto inventado."], ["int", "«Pesaba sobre cada viaje» sintetiza el conflicto aduanero."]], "plano": "Dos clips de 8 s: cuero apilado bajo techo; un comerciante observa un fardo que nadie carga.", "acc": "El comerciante ata el fardo y deja el nudo a medio hacer.", "voz": [{"who": "NARRADOR", "txt": "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje.", "file": "audio/u01_0.mp3", "dur": 6.97}], "son": "Cuero, soga, moscas; una nota de cuerda muy baja.", "tr": "El nudo corta a una cinta de tela.", "imgs": ["img/u01a.jpg", "img/u01b.jpg"]}, {"n": 3, "t": "0:32–0:40", "dur": 8, "ev": [["rec", "Placa tipográfica hecha en posproducción, no generada dentro del video."]], "title": true, "txt": "LA DECISIÓN DE GENARO · 1. LO QUE SE RECLAMA", "voz": [], "imgs": []}, {"n": 4, "t": "0:40–0:56", "dur": 16, "ev": [["rec", "Levita, botón y acción son recreación inspirada en tomo 1, cap. 12; no prueban pobreza ni aspecto real."]], "plano": "Dos clips de 8 s: levita sobria colgada en silla; Genaro se la pone de espaldas, sin espejo.", "acc": "Se detiene al abrochar un botón. Oye golpes en la puerta.", "voz": [], "son": "Tela, dos golpes secos; entra el ruido del puerto.", "tr": "Corte a la puerta.", "imgs": ["img/u03a.jpg", "img/u03b.jpg"]}, {"n": 5, "t": "0:56–1:12", "dur": 16, "ev": [["fic", "Capitán compuesto, sin nombre."], ["rec", "Encuentro y diálogo inventados a partir del problema descrito en tomo 2, cap. 2."], ["cit", "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152 sobre gabelas y transbordo."]], "plano": "Dos clips de 8 s: el capitán, solo, con gorra de época sin insignias; Genaro, solo, junto a una ventana.", "acc": "El capitán apoya una bolsa de cuero sobre la mesa. Genaro mira el peso de la bolsa.", "voz": [{"who": "CAPITÁN", "txt": "Si paso por Buenos Aires, se me va la ganancia en el camino.", "file": "audio/u04_0.mp3", "dur": 6.14}], "son": "Bolsa sobre madera; agua a lo lejos.", "tr": "Corte a la bolsa.", "imgs": ["img/u04a.jpg", "img/u04b.jpg"]}, {"n": 6, "t": "1:12–1:28", "dur": 16, "ev": [["fic", "Comerciante compuesto, sin nombre."], ["rec", "Pregunta y gesto inventados; no se atribuyen a una persona histórica."]], "plano": "Dos clips de 8 s: comerciante solo, mano con cuerda deshecha; Genaro escucha en silencio.", "acc": "El comerciante deja el fardo sin terminar junto a la bolsa.", "voz": [{"who": "COMERCIANTE", "txt": "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?", "file": "audio/u05_0.mp3", "dur": 4.6}], "son": "Soga raspando cuero; silencio después de la pregunta.", "tr": "Corte por mirada.", "imgs": ["img/u05a.jpg", "img/u05b.jpg"]}, {"n": 7, "t": "1:28–1:44", "dur": 16, "ev": [["rec", "Frase, silencio y ventana inventados."], ["int", "La prudencia inicial se inspira en la respuesta cautelosa de junio de 1838 incluida en tomo 1, cap. 16; texto sin cotejar."]], "plano": "Dos clips de 8 s: Genaro abre una ventana hacia el río; un barco amarrado al mismo bolardo.", "acc": "Genaro no responde enseguida. Vuelve a cerrar apenas la hoja de la ventana.", "voz": [{"who": "GENARO", "txt": "Primero voy a pedir. Todavía hay un camino para pedir.", "file": "audio/u06_0.mp3", "dur": 4.73}], "son": "Bisagra, corriente leve, respiración.", "tr": "Corte al papel en mesa.", "imgs": ["img/u06a.jpg", "img/u06b.jpg"]}, {"n": 8, "t": "1:44–2:00", "dur": 16, "ev": [["cit", "Tomo 1, cap. 16, reproduce una respuesta prudente a Rosas fechada en junio de 1838; sin cotejo del original."], ["rec", "Mano, sello y vacilación inventados."]], "plano": "Dos clips de 8 s: papel sin escritura legible bajo una mano; un sello se posa sin mostrar impronta.", "acc": "Genaro retira la mano antes de sellar. Una voz lee el sentido de su posición anterior.", "voz": [{"who": "NARRADOR", "txt": "Meses antes, ante Rosas, había elegido la cautela.", "file": "audio/u07_0.mp3", "dur": 5.46}], "son": "Pluma depositada, patio en calma.", "tr": "Corte seco.", "imgs": ["img/u07a.jpg", "img/u07b.jpg"]}, {"n": 9, "t": "2:00–2:16", "dur": 16, "ev": [["cit", "Tomo 2, cap. 2, referencia sin cotejar a Gómez p. 160 y Ley 454 del 20/6/1838."], ["int", "Persistencia del problema es lectura dramática."], ["rec", "Carros, umbral y fardo inventados."]], "plano": "Dos clips de 8 s: paso de tierra con dos carros; un rollo de cuero atraviesa un umbral de madera.", "acc": "El fardo avanza, pero la barcaza del primer plano permanece amarrada.", "voz": [{"who": "NARRADOR", "txt": "En junio, Corrientes habilitó pasos de comercio hacia Brasil y el Mocoretá. El problema del río siguió.", "file": "audio/u08_0.mp3", "dur": 8.07}], "son": "Ruedas, cascos; vuelve el golpe de la barcaza.", "tr": "Montaje por eco sonoro.", "imgs": ["img/u08a.jpg", "img/u08b.jpg"]}, {"n": 10, "t": "2:16–2:32", "dur": 16, "ev": [["rec", "Llegada de Leiva escenificada según tomo 2, cap. 1; la misión carece de fuente original en los tomos."], ["rec", "Botas húmedas, habitación y movimiento inventados."]], "plano": "Dos clips de 8 s: botas húmedas de un recién llegado; Leiva, solo, se quita el sombrero en un cuarto sobrio.", "acc": "Genaro oye una voz desde fuera de campo y se vuelve.", "voz": [{"who": "NARRADOR", "txt": "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen.", "file": "audio/u09_0.mp3", "dur": 5.46}], "son": "Pasos, goteo de abrigo; nada de trueno.", "tr": "Corte a Genaro.", "imgs": ["img/u09a.jpg", "img/u09b.jpg"]}, {"n": 11, "t": "2:32–2:48", "dur": 16, "ev": [["rec", "Diálogo y gesto inventados; tomo 2, cap. 1, es la cantera narrativa, no transcripción de una entrevista."]], "plano": "Dos clips de 8 s: Leiva en primer plano; Genaro en contraplano, sin compartir plano.", "acc": "Leiva deja un pliego cerrado, sin texto visible. Genaro no lo toca.", "voz": [{"who": "LEIVA", "txt": "Cullen quiere saber si todavía hay una salida entre provincias.", "file": "audio/u10_0.mp3", "dur": 5.46}], "son": "Papel deslizándose; patio casi mudo.", "tr": "Corte al pliego.", "imgs": ["img/u10a.jpg", "img/u10b.jpg"]}, {"n": 12, "t": "2:48–3:04", "dur": 16, "ev": [["rec", "Palabras inventadas como paráfrasis del planteo constitucional narrado en tomo 2, cap. 1."], ["int", "La constitución como salida política es eje del tomo, no cita literal comprobada."]], "plano": "Dos clips de 8 s: Genaro abre el pliego sin que se lean letras; agua del río se mueve apenas con el viento.", "acc": "Se decide a contestar, pero habla mirando a Leiva, no al papel.", "voz": [{"who": "GENARO", "txt": "Un congreso. Que las provincias acuerden una constitución.", "file": "audio/u11_0.mp3", "dur": 6.74}], "son": "Papel, primer soplo de viento.", "tr": "Corte al río.", "imgs": ["img/u11a.jpg", "img/u11b.jpg"]}, {"n": 13, "t": "3:04–3:20", "dur": 16, "ev": [["rec", "Diálogo, encuadre y pausa inventados."], ["int", "La pregunta explicita el margen de negociación, coherente con el conflicto de los tomos."]], "plano": "Dos clips de 8 s: Leiva sostiene el pliego cerrado; Genaro permanece en umbral, pequeño en cuadro.", "acc": "Leiva pregunta sin levantar la voz. Genaro tarda en responder.", "voz": [{"who": "LEIVA", "txt": "¿Y si Buenos Aires no acepta?", "file": "audio/u12_0.mp3", "dur": 4.15}, {"who": "GENARO", "txt": "Entonces sabremos qué nos dejan hacer.", "file": "audio/u12_1.mp3", "dur": 4.08}], "son": "Viento contra persiana, pausa larga.", "tr": "Corte al lacre.", "imgs": ["img/u12a.jpg", "img/u12b.jpg"]}, {"n": 14, "t": "3:20–3:36", "dur": 16, "ev": [["rec", "Carta, lacre, alforja y recorrido concretos inventados a partir de la correspondencia narrada en tomo 2, cap. 1."]], "plano": "Dos clips de 8 s: lacre puesto en una carta sin letras legibles; alforja cerrándose sobre ella.", "acc": "La carta sale de cuadro. Queda el círculo del sello en la mesa.", "voz": [], "son": "Lacre, correa; cascos fuera de campo.", "tr": "Match cut del círculo a un ojo de cerradura.", "imgs": ["img/u13a.jpg", "img/u13b.jpg"]}, {"n": 15, "t": "3:36–3:52", "dur": 16, "ev": [["int", "Atribución a Echagüe exigida por el encargo; los dos tomos no la corroboran. Tomo 2, cap. 3, da otra versión en diálogo novelado."], ["rec", "Cadena de manos y lugar escenificados, sin atribuir los gestos a agentes históricos concretos."]], "plano": "Dos clips de 8 s: alforja en manos anónimas en un interior de Entre Ríos; otro par de manos abre el cierre sin mostrar rostros.", "acc": "El sello intacto deja de estarlo fuera de cuadro. No se ve captura ni fuerza física.", "voz": [{"who": "NARRADOR", "txt": "La correspondencia fue interceptada. El encargo atribuye la intercepción a Pascual Echagüe.", "file": "audio/u14_0.mp3", "dur": 6.14}], "son": "Correa, un crujido de lacre fuera de cuadro.", "tr": "Corte a papel abierto.", "imgs": ["img/u14a.jpg", "img/u14b.jpg"]}, {"n": 16, "t": "3:52–4:08", "dur": 16, "ev": [["cit", "Paráfrasis, no cita literal: tomo 2, cap. 3, referencia sin cotejar a carta de Rosas a Echagüe del 23/9/1838."], ["rec", "Manos, mesa y vela inventadas. La voz lee un resumen editorial, no imita a Rosas."]], "plano": "Dos clips de 8 s: mano anónima alisa el pliego abierto; otra mano acerca una vela. Ningún rostro ni texto legible.", "acc": "La llama ilumina solo el borde roto del lacre.", "voz": [{"who": "VOZ LECTORA", "txt": "Rosas consideró que convocar un congreso podía desatar una guerra civil.", "file": "audio/u15_0.mp3", "dur": 6.14}], "son": "Vela, roce de papel; entra una nota grave.", "tr": "Corte al sello roto.", "imgs": ["img/u15a.jpg", "img/u15b.jpg"]}, {"n": 17, "t": "4:08–4:24", "dur": 16, "ev": [["rec", "Que Genaro recibiera el lacre roto de ese modo es invención; el plano expresa pérdida de reserva."], ["int", "Contraste de sellos simboliza el cambio de margen político."]], "plano": "Dos clips de 8 s: el sello roto vuelve sobre la mesa de Genaro; Genaro lo recoge entre dos dedos.", "acc": "Lo deja junto al sello propio, intacto. Ambos quedan en el mismo encuadre.", "voz": [], "son": "Una gota cae en cuenco; cesa la música.", "tr": "Corte por gota a lluvia exterior.", "imgs": ["img/u16a.jpg", "img/u16b.jpg"]}, {"n": 18, "t": "4:24–4:40", "dur": 16, "ev": [["int", "La huida con Cullen vivo es dato exigido por el encargo, no demostrado por los dos tomos consultados; tomo 2, caps. 3–4, confunde su destino."], ["rec", "Jinete, puerta, capa y noticia recibida por Genaro son recreación."], ["int", "«Perdía un apoyo» interpreta la relación política narrada en tomo 2, cap. 1."]], "plano": "Dos clips de 8 s: un jinete de espaldas sale de Santa Fe; en un cuarto, una puerta queda abierta y una capa olvidada sobre la mesa.", "acc": "No se identifica al jinete como Cullen con rostro o vestuario fijo.", "voz": [{"who": "NARRADOR", "txt": "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo.", "file": "audio/u17_0.mp3", "dur": 8.36}], "son": "Cascos que se alejan, puerta que queda abierta.", "tr": "Corte a Genaro.", "imgs": ["img/u17a.jpg", "img/u17b.jpg"]}, {"n": 19, "t": "4:40–4:56", "dur": 16, "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática. Que Ferré estuviera en esta reunión no está probado por los tomos."], ["int", "La intercepción motiva el cambio de Genaro."]], "plano": "Un clip de 8 s y otro de 8 s: despacho de tarde. Ferré, solo en cuadro, mira el pliego sobre la mesa; contraplano de Genaro, quieto.", "acc": "Ferré no toca el pliego. Genaro tarda en contestar.", "voz": [{"who": "FERRÉ", "txt": "Podemos esperar otra respuesta.", "file": "audio/u18_0.mp3", "dur": 3.66}, {"who": "GENARO", "txt": "Ya vimos qué pasó con la primera.", "file": "audio/u18_1.mp3", "dur": 4.47}], "son": "Silencio de sala; el río casi inaudible.", "tr": "Corte al diputado.", "imgs": ["img/u18a.jpg", "img/u18b.jpg"]}, {"n": 20, "t": "4:56–5:12", "dur": 16, "ev": [["fic", "Diputado compuesto sin nombre."], ["rec", "Diálogo inventado: distinción dramática entre correspondencia privada y acto público."], ["int", "El costo político de hacer público el reclamo es interpretación."]], "plano": "Un clip de 8 s y otro de 8 s: el diputado se acerca a la mesa; primer plano de Genaro.", "acc": "El diputado se detiene a un paso del pliego.", "voz": [{"who": "DIPUTADO", "txt": "Una carta privada se puede negar. Una respuesta de la Legislatura, no.", "file": "audio/u19_0.mp3", "dur": 7.65}, {"who": "GENARO", "txt": "Lo sé.", "file": "audio/u19_1.mp3", "dur": 2.14}], "son": "Pasos sobre madera, una respiración.", "tr": "Corte a silencio.", "imgs": ["img/u19a.jpg", "img/u19b.jpg"]}, {"n": 21, "t": "5:12–5:20", "dur": 8, "ev": [["rec", "Silencio y sonido del puerto como recordatorio de la comunidad."]], "plano": "Un clip de 8 s: plano a tres, cada uno en su lugar, nadie habla.", "acc": "Nadie se mueve.", "voz": [], "son": "Desde el puerto llega un golpe de madera contra el muelle.", "tr": "Corte al fardo.", "imgs": ["img/u20a.jpg"]}, {"n": 22, "t": "5:20–5:32", "dur": 12, "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."], ["int", "Condensa la presión económica de tomo 2, caps. 1 y 2."]], "plano": "Un clip de 8 s y uno de 4 s: el fardo a medio atar en un rincón del despacho; Genaro lo mira.", "acc": "Genaro mira la soga floja del fardo.", "voz": [{"who": "GENARO", "txt": "Si callamos para protegernos, esto queda igual.", "file": "audio/u21_0.mp3", "dur": 3.87}], "son": "Soga floja; el río apenas.", "tr": "Corte al pliego.", "imgs": ["img/u21a.jpg", "img/u21b.jpg"]}, {"n": 23, "t": "5:32–5:44", "dur": 12, "ev": [["rec", "Diálogo y gesto inventados; no es texto de acta."], ["int", "Reclamo constitucional tomado del eje de tomo 2, caps. 1 y 4."]], "plano": "Un clip de 8 s y uno de 4 s: la mano de Genaro empuja el pliego hacia el diputado; rostro de Genaro.", "acc": "Acerca el pliego al diputado, sin escribir ni mostrar texto.", "voz": [{"who": "GENARO", "txt": "Que responda la Legislatura. Pedimos un congreso y una constitución.", "file": "audio/u22_0.mp3", "dur": 5.46}], "son": "Papel que se desliza sobre la mesa.", "tr": "Corte a la puerta.", "imgs": ["img/u22a.jpg", "img/u22b.jpg"]}, {"n": 24, "t": "5:44–5:56", "dur": 12, "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."]], "plano": "Un clip de 8 s y uno de 4 s: el diputado recoge el papel y sale; Ferré lo sigue y en el umbral se vuelve un instante hacia Genaro.", "acc": "Ferré mira a Genaro sin decir nada. Después sale.", "voz": [], "son": "Puerta que se abre; pasos de dos hombres.", "tr": "La cámara se queda.", "imgs": ["img/u23a.jpg", "img/u23b.jpg"]}, {"n": 25, "t": "5:56–6:08", "dur": 12, "ev": [["rec", "La soledad se expresa con la permanencia de la cámara, los pasos que se alejan y el silencio de Genaro."]], "plano": "Un clip de 8 s y uno de 4 s, cámara fija: Genaro de pie junto a la mesa, solo en el despacho.", "acc": "Parece a punto de decir algo más, pero no habla.", "voz": [], "son": "Los pasos se alejan por el corredor hasta desaparecer.", "tr": "Sin corte; entra el sonido de la ventana.", "imgs": ["img/u24a.jpg", "img/u24b.jpg"]}, {"n": 26, "t": "6:08–6:16", "dur": 8, "ev": [["rec", "La vida del puerto sigue sonando y recuerda a la comunidad por la que decide."]], "plano": "Un clip de 8 s: Genaro de perfil frente a la ventana abierta; afuera, el puerto.", "acc": "Genaro escucha. Después se dirige hacia la puerta.", "voz": [], "son": "Voces del puerto, el crujido de una embarcación, el agua.", "tr": "Corte al umbral de la sala.", "imgs": ["img/u25a.jpg"]}, {"n": 27, "t": "6:16–6:32", "dur": 16, "ev": [["rec", "Proceso legislativo visualizado de manera no literal; sala, manos y espera son recreación."]], "plano": "Dos clips de 8 s: umbral de sala institucional sin multitud; tres manos depositan pliegos sin texto legible.", "acc": "Una silla se mueve fuera de cuadro. Genaro espera afuera, solo en un clip separado.", "voz": [], "son": "Sillas y pasos, sin música; corte de ambiente.", "tr": "Corte por sonido de una silla.", "imgs": ["img/u26a.jpg", "img/u26b.jpg"]}, {"n": 28, "t": "6:32–6:48", "dur": 16, "ev": [["int", "La pregunta es lectura dramática, no frase histórica."], ["rec", "Bolardo, caja y gesto inventados."]], "plano": "Dos clips de 8 s: Genaro junto al bolardo del comienzo, ahora bajo viento; un trozo de lacre roto en su palma.", "acc": "Deja caer el lacre en una caja, no en el río.", "voz": [{"who": "NARRADOR", "txt": "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería.", "file": "audio/u27_0.mp3", "dur": 7.13}], "son": "Viento, agua más fuerte, caja cerrándose.", "tr": "Corte a la sala.", "imgs": ["img/u27a.jpg", "img/u27b.jpg"]}, {"n": 29, "t": "6:48–7:04", "dur": 16, "ev": [["int", "Paráfrasis del sentido requerido por el encargo; los tomos no contienen el texto de la respuesta del 1/12/1838."], ["rec", "Lectura, manos y circulación del pliego inventadas; no se imita un documento original."]], "plano": "Dos clips de 8 s: papel terminado mostrado por el reverso; manos de dos representantes lo pasan hacia una mesa.", "acc": "Se oye lectura de una síntesis, sin mostrar boca ni letras.", "voz": [{"who": "VOZ LECTORA", "txt": "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución.", "file": "audio/u28_0.mp3", "dur": 6.97}], "son": "Papel, sala quieta; música tenue de tensión.", "tr": "Corte al sello.", "imgs": ["img/u28a.jpg", "img/u28b.jpg"]}, {"n": 30, "t": "7:04–7:20", "dur": 16, "ev": [["int", "Fecha y destinatario dados por el encargo; no constan en los capítulos consultados de los dos tomos."], ["rec", "Sello, posición de Genaro y reacción inventados."]], "plano": "Dos clips de 8 s: sello cae sobre lacre nuevo; Genaro espera al otro lado del umbral, sin entrar.", "acc": "El ruido del sello lo hace alzar la vista. No sonríe.", "voz": [{"who": "NARRADOR", "txt": "1 de diciembre de 1838. La Legislatura respondió a Rosas.", "file": "audio/u29_0.mp3", "dur": 4.75}], "son": "Golpe del sello; se apaga la música.", "tr": "Corte al pliego cerrado.", "imgs": ["img/u29a.jpg", "img/u29b.jpg"]}, {"n": 31, "t": "7:20–7:36", "dur": 16, "ev": [["rec", "Mensajero, cabo y barcaza son montaje simbólico; el medio real de envío no está respaldado por los tomos."], ["int", "El río pasa de bloqueo a posibilidad y riesgo."]], "plano": "Dos clips de 8 s: pliego cerrado en manos de un mensajero visto solo de espaldas; el mismo cabo del inicio se suelta del bolardo.", "acc": "La barcaza se separa apenas del muelle; no se afirma que lleve efectivamente la respuesta.", "voz": [], "son": "Cabo que corre, madera que se libera, agua más presente.", "tr": "Corte al rostro de Genaro.", "imgs": ["img/u30a.jpg", "img/u30b.jpg"]}, {"n": 32, "t": "7:36–7:52", "dur": 16, "ev": [["rec", "Frase, gesto y espera inventados."], ["int", "El cierre conserva abierta la respuesta de Rosas después del acto legislativo exigido."]], "plano": "Dos clips de 8 s: Genaro solo en primer plano, luz natural menguante; por la ventana, el puerto que sigue trabajando.", "acc": "Oye cascos alejándose. Abre la mano: no queda lacre. Corte a negro antes de conocer respuesta.", "voz": [{"who": "GENARO", "txt": "Ahora le toca contestar.", "file": "audio/u31_0.mp3", "dur": 4.57}], "son": "Cascos que se pierden; voces lejanas del puerto y el agua; negro en silencio.", "tr": "Negro directo.", "imgs": ["img/u31a.jpg", "img/u31b.jpg"], "final": true}, {"n": 33, "t": "7:52–8:00", "dur": 8, "ev": [["rec", "Placa final en posproducción; no anticipa hechos posteriores."]], "title": true, "txt": "CONTINUARÁ · 2. EL PESO DE UNA FIRMA", "voz": [], "imgs": []}];
+const CAST = [{"name": "Genaro Berón de Astrada", "img": "img/ficha_genaro.jpg", "prov": true, "desc": "33-34 años, complexión media-fuerte, pelo castaño claro con reflejos dorados, ojos gris-azulados, patillas largas hasta la mandíbula, afeitado. Levita oscura gastada de civil, chaleco y corbatín; sin uniforme. Referencia de rasgos: retrato oficial (beron1s.jpg), sin su uniforme.", "voice": "Caspian (Seed Audio, masculina joven)", "units": "4, 5, 6, 7, 11, 12, 13, 17, 19, 20, 21, 22, 23, 25, 26, 27, 28, 30, 32"}, {"name": "Pedro Ferré", "img": "img/ficha_ferre.jpg", "desc": "50 años, entrecano, frente amplia con calvicie avanzada, ojos claros, afeitado, patillas cortas, manos de carpintero de ribera. Levita negra de corte algo anticuado, chaleco crema, corbatín blanco. Rejuvenecido desde el óleo de hacia 1860 (procedencia dudosa).", "voice": "Holden (Seed Audio, masculina adulta)", "units": "19, 21, 24"}, {"name": "Manuel Leiva", "img": "img/ficha_leiva.jpg", "desc": "44 años, abogado de Santa Fe. Frente muy amplia con entradas, pelo oscuro ondulado a los costados, patillas medianas, afeitado, cara ancha. Pañuelo de cuello blanco alto con moño, levita oscura, cadena de reloj. Rejuvenecido desde un retrato anónimo sin fecha.", "voice": "Vlad (Seed Audio, masculina adulta)", "units": "10, 11, 13"}, {"name": "Diputado mayor (compuesto)", "img": "img/ficha_diputado.jpg", "desc": "Unos 60 años, pelo canoso largo peinado hacia atrás, afeitado, anteojos de armazón metálico. Frac de corte de los años 1810-1820, chaleco claro, corbatín blanco de varias vueltas: la voz de la prudencia. Personaje ficticio sin nombre.", "voice": "Alistair (Seed Audio, masculina mayor)", "units": "20, 21, 24"}, {"name": "Capitán de barco (compuesto)", "img": "img/ficha_capitan.jpg", "desc": "40-50 años, robusto, piel curtida por el río, barba de días, manos callosas. Chaqueta corta de paño, pañuelo de cuello de color, pantalón de brin, gorra de paño sin insignias. Personaje ficticio sin nombre.", "voice": "Bob (Seed Audio, masculina adulta)", "units": "5"}, {"name": "Comerciante (compuesto)", "img": "img/ficha_comerciante.jpg", "desc": "55-65 años, canoso y con patillas. Levita gastada de buena tela envejecida, chaleco con cadena de reloj, pañuelo de cuello alto blanco amarillento. Personaje ficticio sin nombre.", "voice": "Arthur (Seed Audio, masculina mayor)", "units": "2, 6"}];
+const EVN = {doc:'documentado',cit:'citado sin cotejar',int:'interpretación',rec:'recreación',fic:'ficticio'};
+const KEY='storyboard-cap1-beron-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- state ---------- */
+let ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ST={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){} updateCount()}
+function us(i){return ST[i]||(ST[i]={note:'',img:false,voz:false,lines:{}})}
+function lineText(i,k){const s=ST[i]; return (s&&s.lines&&s.lines[k]!=null)?s.lines[k]:DATA[i].voz[k].txt}
+function isEdited(i,k){const s=ST[i]; return !!(s&&s.lines&&s.lines[k]!=null&&s.lines[k]!==DATA[i].voz[k].txt)}
+function hasChange(i){const s=ST[i]; if(!s) return false; return !!(s.note&&s.note.trim())||s.img||s.voz||DATA[i].voz.some((_,k)=>isEdited(i,k))}
+function updateCount(){const n=DATA.filter((_,i)=>hasChange(i)).length; $('#chg').textContent=n?`(${n})`:''; document.querySelectorAll('.strip button').forEach((b,i)=>b.classList.toggle('flag',hasChange(i))); document.querySelectorAll('.card').forEach(c=>c.classList.toggle('flagged',hasChange(+c.dataset.i)))}
+
+/* ---------- timeline ---------- */
+const LEAD=0.5, GAP=0.35, TAIL=0.7;
+function lineDur(i,k){const v=DATA[i].voz[k]; if(isEdited(i,k)&&$('#optTts')?.checked) return Math.max(1.5,lineText(i,k).length/13); return v.dur||Math.max(1.5,v.txt.length/13)}
+function unitDur(i){const u=DATA[i]; let a=LEAD; u.voz.forEach((_,k)=>a+=lineDur(i,k)+GAP); if(u.voz.length) a+=TAIL-GAP; return Math.max(u.dur,u.voz.length?a:0)}
+function starts(){let s=0; return DATA.map((_,i)=>{const r=s; s+=unitDur(i); return r})}
+let ST0=starts(), TOT=ST0[ST0.length-1]+unitDur(DATA.length-1);
+function recalc(){ST0=starts(); TOT=ST0[ST0.length-1]+unitDur(DATA.length-1); $('#tTot').textContent=fmt(TOT); const p=$('#prog'); p.querySelectorAll('u').forEach(x=>x.remove()); ST0.forEach(s=>{const u=document.createElement('u'); u.style.left=(s/TOT*100)+'%'; p.appendChild(u)})}
+
+/* ---------- player ---------- */
+let cur=0, playing=false, el=0, last=0, raf=0, audio=null, audioK=-1, schedule=[], playAllMode=false, utter=null;
+const AUD={};
+function aud(i,k){const key=i+'_'+k; if(!AUD[key]){const v=DATA[i].voz[k]; AUD[key]=v.file?new Audio(v.file):null; if(AUD[key]) AUD[key].preload='auto'} return AUD[key]}
+function buildSchedule(i){schedule=[]; let t=LEAD; DATA[i].voz.forEach((v,k)=>{const d=lineDur(i,k); schedule.push({k,t,d}); t+=d+GAP})}
+function stopVoice(){if(audio){audio.pause()} audio=null; audioK=-1; try{speechSynthesis.cancel()}catch(e){} utter=null; document.querySelectorAll('.voz li.playing').forEach(x=>x.classList.remove('playing'))}
+function speak(text,onend){try{const u=new SpeechSynthesisUtterance(text); const vs=speechSynthesis.getVoices(); u.voice=vs.find(v=>/es[-_]AR/i.test(v.lang))||vs.find(v=>/es[-_](419|MX|US)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null; u.lang=u.voice?u.voice.lang:'es-AR'; u.rate=1; u.onend=onend; speechSynthesis.speak(u); return u}catch(e){return null}}
+function startLine(i,k,offset){
+  stopVoice(); audioK=k;
+  const li=document.querySelector(`#side .voz li[data-k="${k}"]`); if(li) li.classList.add('playing');
+  showSub(i,k);
+  if(isEdited(i,k)&&$('#optTts').checked){utter=speak(lineText(i,k),()=>{}); return}
+  const a=aud(i,k);
+  if(a){audio=a; try{a.currentTime=Math.min(offset||0,(a.duration||99)-.05)}catch(e){} a.play().catch(()=>{utter=speak(lineText(i,k))})}
+  else utter=speak(lineText(i,k));
+}
+function showSub(i,k){const s=$('#subt'); if(k<0||!$('#optSubs').checked){s.innerHTML='';return} const v=DATA[i].voz[k]; s.innerHTML=`<b>${esc(v.who)}</b>${esc(lineText(i,k))}`}
+function show(i){
+  cur=i; const u=DATA[i];
+  const A=$('#imgA'),B=$('#imgB');
+  $('#black').style.opacity=0;
+  if(u.title){A.classList.remove('show');B.classList.remove('show'); $('#plate').classList.add('show'); $('#plateTxt').innerHTML=esc(u.txt).replace(' · ','<small>')+'</small>'; $('#clipTag').textContent='placa'}
+  else{$('#plate').classList.remove('show'); A.src=u.imgs[0]||''; B.src=u.imgs[1]||u.imgs[0]||''; A.classList.add('show'); B.classList.remove('show'); $('#clipTag').textContent=u.imgs.length>1?'clip 1 de 2':'clip único'}
+  $('#badge').textContent=`${u.n} · ${u.t}`;
+  $('#uNow').textContent=u.n;
+  $('#subt').innerHTML='';
+  document.querySelectorAll('.strip button').forEach((b,j)=>b.classList.toggle('cur',j===i));
+  const sb=document.querySelectorAll('.strip button')[i]; if(sb) sb.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  renderSide(i);
+  buildSchedule(i);
+}
+function goto(i,autoplay){stopVoice(); i=Math.max(0,Math.min(DATA.length-1,i)); el=0; show(i); tick0(); if(autoplay!==undefined){playing=autoplay} if(playing){last=performance.now(); loop()} else paintTime()}
+function tick0(){}
+function paintTime(){const t=ST0[cur]+el; $('#tNow').textContent=fmt(t); $('#progBar').style.width=(t/TOT*100)+'%'}
+function loop(){
+  clearInterval(raf);
+  raf=setInterval(function(){ const now=performance.now();
+    if(!playing){clearInterval(raf);return}
+    const dt=(now-last)/1000; last=now;
+    // hold the clock while the voice is still speaking past its slot
+    const speaking=(audio&&!audio.paused&&!audio.ended)||(utter&&speechSynthesis.speaking);
+    const sl=schedule.find(s=>s.k===audioK);
+    if(!(speaking&&sl&&el>=sl.t+sl.d)) el+=dt;
+    const u=DATA[cur], D=unitDur(cur);
+    // second clip at half
+    if(!u.title&&u.imgs.length>1){const half=el>=D/2; $('#imgB').classList.toggle('show',half); $('#imgA').classList.toggle('show',!half); $('#clipTag').textContent=half?'clip 2 de 2':'clip 1 de 2'}
+    for(const s of schedule){ if(el>=s.t&&audioK<s.k&&el<s.t+s.d){startLine(cur,s.k,el-s.t)} }
+    if(audioK>=0){const s=schedule.find(x=>x.k===audioK); if(s&&el>=s.t+s.d&&!speaking){$('#subt').innerHTML=''; const li=document.querySelector('#side .voz li.playing'); if(li) li.classList.remove('playing')}}
+    if(u.final&&el>D-1.4) $('#black').style.opacity=1;
+    paintTime();
+    if(el>=D&&!speaking){
+      clearInterval(raf);
+      if(playAllMode&&cur<DATA.length-1){goto(cur+1,true);return}
+      playing=false; playAllMode=false; stopVoice(); updBtns(); return
+    }
+  },50);
+}
+function play(all){playAllMode=all; playing=true; last=performance.now(); if(audio&&audio.paused&&audioK>=0) audio.play().catch(()=>{}); try{speechSynthesis.resume()}catch(e){} loop(); updBtns()}
+function pause(){playing=false; if(audio) audio.pause(); try{speechSynthesis.pause()}catch(e){} clearInterval(raf); updBtns()}
+function updBtns(){$('#pauseBtn').textContent=playing?'⏸ Pausa':'▶ Seguir desde aquí'}
+$('#playAll').onclick=()=>{goto(0,false); play(true)};
+$('#pauseBtn').onclick=()=>playing?pause():play(true);
+$('#prevBtn').onclick=()=>goto(cur-1);
+$('#nextBtn').onclick=()=>goto(cur+1);
+$('#prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(); const t=(e.clientX-r.left)/r.width*TOT; let i=ST0.findIndex((s,j)=>t>=s&&t<s+unitDur(j)); if(i<0)i=DATA.length-1; goto(i)};
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea,[contenteditable]')) return; if(!$('#v-player').classList.contains('on')) return; if(e.key==='ArrowRight'){goto(cur+1)} else if(e.key==='ArrowLeft'){goto(cur-1)} else if(e.key===' '){e.preventDefault(); playing?pause():play(true)}});
+$('#optTts').onchange=()=>{recalc(); buildSchedule(cur); paintTime()};
+
+/* ---------- shared renderers ---------- */
+function evHTML(ev,full){
+  const tags=`<div class="ev">${ev.map(([t,n])=>`<span class="tag ${t}" title="${esc(EVN[t]+': '+n)}">${t}</span>`).join('')}</div>`;
+  return full?tags+`<ul class="evlist">${ev.map(([t,n])=>`<li><b style="color:var(--${t})">${EVN[t]}.</b> ${esc(n)}</li>`).join('')}</ul>`:tags;
+}
+function vozHTML(i){
+  const u=DATA[i]; if(!u.voz.length) return '<p style="color:var(--muted)">Sin voz.</p>';
+  return `<ul class="voz">${u.voz.map((v,k)=>`<li data-k="${k}"><span class="who">${esc(v.who)}${v.file?'':' · sin audio'}</span>
+    <button class="play" data-i="${i}" data-k="${k}" title="Escuchar">▶</button>
+    <div class="txt ${isEdited(i,k)?'edited':''}" contenteditable="true" spellcheck="true" data-i="${i}" data-k="${k}">${esc(lineText(i,k))}</div>
+    ${isEdited(i,k)?`<span class="orig">Original: ${esc(v.txt)} · el audio dice el original</span>`:''}</li>`).join('')}</ul>`;
+}
+function editHTML(i){const s=ST[i]||{};
+  return `<div class="edit"><textarea data-i="${i}" class="note" placeholder="Notas para esta unidad…">${esc(s.note||'')}</textarea>
+  <div class="flags"><label><input type="checkbox" class="fimg" data-i="${i}" ${s.img?'checked':''}> Rehacer imagen</label>
+  <label><input type="checkbox" class="fvoz" data-i="${i}" ${s.voz?'checked':''}> Rehacer voz</label></div></div>`}
+function renderSide(i){const u=DATA[i];
+  if(u.title){$('#side').innerHTML=`<h3>Placa ${u.n}</h3><div class="meta">${u.t} · pantalla tipográfica</div><p>${esc(u.txt)}</p><dl><dt>Evidencia</dt><dd>${evHTML(u.ev,true)}</dd></dl>${editHTML(i)}`; return}
+  $('#side').innerHTML=`<h3>Unidad ${u.n}</h3><div class="meta">${u.t} · ${u.dur}s en guion${unitDur(i)>u.dur+.2?` · se estira a ${unitDur(i).toFixed(1)}s por la voz`:''}</div>
+  <dl><dt>Plano</dt><dd>${esc(u.plano)}</dd><dt>Acción</dt><dd>${esc(u.acc)}</dd>
+  <dt>Voz</dt><dd>${vozHTML(i)}</dd><dt>Sonido</dt><dd>${esc(u.son)}</dd><dt>Transición</dt><dd>${esc(u.tr)}</dd>
+  <dt>Evidencia</dt><dd>${evHTML(u.ev,true)}</dd></dl>${editHTML(i)}`}
+
+/* ---------- board ---------- */
+function renderBoard(){
+  const only=$('#onlyFlag').checked;
+  $('#grid').innerHTML=DATA.map((u,i)=>{ if(only&&!hasChange(i)) return '';
+    const im=u.title?`<div class="tp">${esc(u.txt)}</div>`:`<img src="${u.imgs[0]}" alt="Unidad ${u.n}" loading="lazy" data-ab="0">${u.imgs.length>1?`<div class="ab"><button class="on" data-s="0">clip 1</button><button data-s="1">clip 2</button></div>`:''}`;
+    return `<article class="card ${hasChange(i)?'flagged':''}" data-i="${i}"><div class="imgs">${im}</div><div class="body">
+      <div class="hd"><span class="num">${u.n}</span><span class="tc">${u.t}</span><button class="btn go" data-go="${i}">▶ ver en animatic</button></div>
+      ${u.title?`<div class="lbl">Placa</div><p>${esc(u.txt)}</p>`:`<div class="lbl">Plano</div><p>${esc(u.plano)}</p><div class="lbl">Acción</div><p>${esc(u.acc)}</p>
+      <div class="lbl">Voz</div>${vozHTML(i)}<div class="lbl">Sonido</div><p>${esc(u.son)}</p><div class="lbl">Transición</div><p>${esc(u.tr)}</p>`}
+      <div class="lbl">Evidencia</div>${evHTML(u.ev,false)}${editHTML(i)}</div></article>`}).join('');
+}
+$('#onlyFlag').onchange=renderBoard;
+
+/* ---------- delegated events ---------- */
+let preview=null;
+document.addEventListener('click',e=>{
+  const p=e.target.closest('.play'); if(p){const i=+p.dataset.i,k=+p.dataset.k; if(preview){preview.pause()} try{speechSynthesis.cancel()}catch(x){}
+    if(isEdited(i,k)&&$('#optTts').checked){speak(lineText(i,k))} else {const a=aud(i,k); if(a){preview=a; a.currentTime=0; a.play().catch(()=>speak(lineText(i,k)))} else speak(lineText(i,k))} return}
+  const g=e.target.closest('[data-go]'); if(g){switchView('player'); goto(+g.dataset.go); return}
+  const s=e.target.closest('.ab button'); if(s){const c=s.closest('.card'),i=+c.dataset.i; c.querySelector('img').src=DATA[i].imgs[+s.dataset.s]; c.querySelectorAll('.ab button').forEach(b=>b.classList.toggle('on',b===s)); return}
+  const im=e.target.closest('.card img,.person img'); if(im){$('#lbImg').src=im.src; $('#lb').classList.add('on'); return}
+  if(e.target.closest('#lb')) $('#lb').classList.remove('on');
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.classList.contains('note')){us(+t.dataset.i).note=t.value; save(); syncOther(t)}
+  else if(t.classList.contains('txt')){const i=+t.dataset.i,k=+t.dataset.k; const v=t.innerText.replace(/\s+/g,' ').trim(); const s=us(i); if(v===DATA[i].voz[k].txt) delete s.lines[k]; else s.lines[k]=v; t.classList.toggle('edited',isEdited(i,k)); save()}
+});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('txt')){recalc(); if(!playing) {buildSchedule(cur)} renderBoardSoon()}});
+document.addEventListener('change',e=>{const t=e.target; if(t.classList.contains('fimg')){us(+t.dataset.i).img=t.checked; save(); syncOther(t)} if(t.classList.contains('fvoz')){us(+t.dataset.i).voz=t.checked; save(); syncOther(t)}});
+function syncOther(t){ // keep player side and board in sync
+  const i=t.dataset.i, cls=[...t.classList].find(c=>['note','fimg','fvoz'].includes(c));
+  document.querySelectorAll(`.${cls}[data-i="${i}"]`).forEach(o=>{if(o===t)return; if(cls==='note') o.value=t.value; else o.checked=t.checked})}
+let rbT=0; function renderBoardSoon(){clearTimeout(rbT); rbT=setTimeout(()=>{if(!$('#v-board').classList.contains('on')) renderBoard()},200)}
+
+/* ---------- copy ---------- */
+function summary(){
+  const out=['Cambios al storyboard del cap. 1 («La decisión de Genaro», guion v2.1)',''];
+  let n=0;
+  DATA.forEach((u,i)=>{ if(!hasChange(i)) return; n++; const s=ST[i];
+    out.push(`■ ${u.title?'Placa':'Unidad'} ${u.n} (${u.t})${u.title?'':' — '+u.plano.slice(0,80)+(u.plano.length>80?'…':'')}`);
+    const f=[]; if(s.img) f.push('REHACER IMAGEN'); if(s.voz) f.push('REHACER VOZ'); if(f.length) out.push('  Marcas: '+f.join(' · '));
+    u.voz.forEach((v,k)=>{ if(isEdited(i,k)){ out.push(`  Línea ${v.who}:`); out.push(`    antes: «${v.txt}»`); out.push(`    ahora: «${lineText(i,k)}»`) } });
+    if(s.note&&s.note.trim()) out.push('  Nota: '+s.note.trim().replace(/\n/g,'\n        '));
+    out.push('');
+  });
+  if(!n) out.push('(Sin cambios todavía.)');
+  return out.join('\n');
+}
+function toast(m){const t=$('#toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2200)}
+$('#copyBtn').onclick=async()=>{const txt=summary(); try{await navigator.clipboard.writeText(txt); toast('Copiado. Pegalo en el chat.')}catch(e){ $('#dlgTxt').value=txt; $('#dlg').showModal(); $('#dlgTxt').select()}};
+$('#dlgClose').onclick=()=>$('#dlg').close();
+
+/* ---------- cast ---------- */
+$('#cast').innerHTML=CAST.map(c=>`<div class="person"><img src="${c.img}" alt="Ficha de ${esc(c.name)}"><div class="body"><h3>${esc(c.name)}</h3>${c.prov?'<span class="prov">PROVISIONAL · propuesta intermedia, sin elegir</span>':''}<p>${esc(c.desc)}</p><p class="vz">Voz: ${esc(c.voice)}</p><p class="vz">Unidades: ${esc(c.units)}</p></div></div>`).join('');
+
+/* ---------- views, theme ---------- */
+function switchView(v){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v)); document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v)); if(v==='board') renderBoard(); if(v!=='player'&&playing) pause(); if(v==='player') renderSide(cur); try{localStorage.setItem(KEY+'-view',v)}catch(e){}}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>switchView(b.dataset.v));
+$('#themeBtn').onclick=()=>{const r=document.documentElement; const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches; r.dataset.theme=dark?'light':'dark'; try{localStorage.setItem(KEY+'-theme',r.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem(KEY+'-theme'); if(th) document.documentElement.dataset.theme=th}catch(e){}
+
+/* ---------- init ---------- */
+$('#strip').innerHTML=DATA.map((u,i)=>`<button data-i="${i}" title="${u.n} · ${u.t}">${u.title?`<div class="tp">${esc(u.txt)}</div>`:`<img src="${u.imgs[0]}" alt="" loading="lazy">`}<span>${u.n}</span></button>`).join('');
+$('#strip').onclick=e=>{const b=e.target.closest('button'); if(b) goto(+b.dataset.i)};
+try{speechSynthesis.getVoices()}catch(e){}
+recalc(); show(0); paintTime(); updateCount(); updBtns();
+try{const v=localStorage.getItem(KEY+'-view'); if(v&&v!=='player') switchView(v)}catch(e){}
+</script>
+</body>
+</html>

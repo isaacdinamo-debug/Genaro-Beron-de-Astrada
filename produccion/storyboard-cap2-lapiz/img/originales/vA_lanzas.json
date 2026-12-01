@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T22:14:58.047968Z",
+    "display_name": "GPT Image 2",
+    "id": "23120854-fb72-4dac-84d2-85046fbb1d17",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221458_23120854-fb72-4dac-84d2-85046fbb1d17_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "7100c8a8-2c85-4222-b7aa-ba39349971bb",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/7100c8a8-2c85-4222-b7aa-ba39349971bb.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. The far shore of the wide river, 1838, dusk, seen across the water from a low camera. Out of a thick white mist, a single endless line of mounted horsemen stands completely motionless along the whole horizon, from the left edge to the right edge of the frame: only dark silhouettes, no faces, and above them a dense row of tall upright lances, each with a small pennant (banderola) hanging still. Hundreds of lances, like a wall or an iron ring. The figures are small and half-dissolved in the mist; the lances are sharp and dark. Calm water in the foreground. Silent, ominous, no motion. Same lancers and lance pennants as in the reference image.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_221458_23120854-fb72-4dac-84d2-85046fbb1d17.png",
+    "status": "completed"
+  }
+]

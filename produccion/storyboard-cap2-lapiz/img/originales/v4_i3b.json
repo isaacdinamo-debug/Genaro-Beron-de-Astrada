@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T20:56:15.521009Z",
+    "display_name": "GPT Image 2",
+    "id": "a58042cf-ae9b-48ee-9afb-135d57b8596d",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205615_a58042cf-ae9b-48ee-9afb-135d57b8596d_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "1a96ef8c-6f90-4c58-a85e-fbfd55978816",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/1a96ef8c-6f90-4c58-a85e-fbfd55978816_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Close-up: a rider's gloved hand firmly grips the bridle of the courier's horse, stopping it; the courier's hands raised slightly from the reins. No violence, no weapons drawn. Tense.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205615_a58042cf-ae9b-48ee-9afb-135d57b8596d.png",
+    "status": "completed"
+  }
+]

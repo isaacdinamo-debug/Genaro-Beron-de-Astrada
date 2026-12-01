@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T15:53:37.390175Z",
+    "display_name": "GPT Image 2",
+    "id": "fd79fad3-852d-4c8c-8d02-52f44c8d0ae3",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155337_fd79fad3-852d-4c8c-8d02-52f44c8d0ae3_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "5274b6b3-9b9f-44a0-aa20-334a5164f171",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/5274b6b3-9b9f-44a0-aa20-334a5164f171_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Extreme close-up of the eyes of the man in the reference: a horizontal strip framing only both eyes and eyebrows, very light pale irises, dust and sweat on the skin, gaze fixed upward toward light, light reflected in the eyes. Calm, still.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_155337_fd79fad3-852d-4c8c-8d02-52f44c8d0ae3.png",
+    "status": "completed"
+  }
+]

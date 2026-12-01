@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T19:13:20.879034Z",
+    "display_name": "GPT Image 2",
+    "id": "8429020d-7848-4680-9160-6420c687bd25",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191320_8429020d-7848-4680-9160-6420c687bd25_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "be0358d2-4752-4afd-948c-e3994c48b200",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/be0358d2-4752-4afd-948c-e3994c48b200_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. Genaro (reference: worn dark frock coat, waistcoat, small black cravat, long sideburns, very light pale eyes) seen from behind in a small modest bare room with whitewashed walls, putting on the worn dark frock coat that he has just taken from a wooden wall peg. No mirror, no chairs, no other furniture in view except a small table.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191320_8429020d-7848-4680-9160-6420c687bd25.png",
+    "status": "completed"
+  }
+]

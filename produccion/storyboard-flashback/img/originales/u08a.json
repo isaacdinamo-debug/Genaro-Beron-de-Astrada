@@ -1,0 +1,48 @@
+[
+  {
+    "created_at": "2026-11-30T18:48:48.50357Z",
+    "display_name": "GPT Image 2",
+    "id": "2716c5fc-8535-45e7-a589-cba25aa8cedc",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184848_2716c5fc-8535-45e7-a589-cba25aa8cedc_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "19892832-2244-43ac-9724-62064258358a",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/19892832-2244-43ac-9724-62064258358a.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "901b3ec4-16c1-4014-915f-2f1f8f45a6af",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/901b3ec4-16c1-4014-915f-2f1f8f45a6af.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "5676bbb2-cb00-4781-a28f-6dcd8fbdafdc",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/5676bbb2-cb00-4781-a28f-6dcd8fbdafdc_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Exterior, a dirt street of colonial Corrientes around 1811, overcast: a plain wooden coffin carried away by four men in the middle distance; behind it walk the widow in full black mourning and mantilla (reference), carrying the swaddled baby Margarita in her arms, her 7-year-old son (reference) beside her not crying, and the two other sisters from the reference walking hand in hand — Bernarda, about 8, and little Bárbara, about 3. Seen from behind and to the side. A small colonial church bell tower far away.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_184848_2716c5fc-8535-45e7-a589-cba25aa8cedc.png",
+    "status": "completed"
+  }
+]

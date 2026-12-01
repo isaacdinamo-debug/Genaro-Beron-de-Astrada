@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-11-30T19:12:18.656553Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "76189340-0fbd-4c5f-851c-f83d12fe96dc",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Si callamos para protegernos, esto queda igual.",
+      "sample_rate": 44100,
+      "speaker": "S_xOML0AEZ1",
+      "speech_rate": -10,
+      "voice": {
+        "age": "young",
+        "gender": "male",
+        "id": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+        "name": "Caspian",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/d7517769-c0f0-4dbf-8faf-07a062ef3526.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/35c1518a-408f-4e4e-b3a9-e506ac2dffaa.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/8939b033-b86a-4271-b7c3-8c6bc96c8780.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "ef70cc83-3015-4bad-9359-0ea968c43ec0",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_191218_76189340-0fbd-4c5f-851c-f83d12fe96dc.mp3",
+    "status": "completed"
+  }
+]

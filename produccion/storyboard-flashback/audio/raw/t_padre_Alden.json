@@ -1,0 +1,41 @@
+[
+  {
+    "created_at": "2026-11-30T15:42:39.025783Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "0be59be6-ffb1-4b9b-b3f4-d5b2bf2fed07",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Para que otros puedan ser libres.",
+      "sample_rate": 44100,
+      "speaker": "S_nbNev4142",
+      "speech_rate": 0,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "male",
+        "id": "fec5acae-d801-5761-8d2c-4c2c75db3e2a",
+        "name": "Alden",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/fec5acae-d801-5761-8d2c-4c2c75db3e2a/preview-2f4a527ceeb1fc2a.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/fec5acae-d801-5761-8d2c-4c2c75db3e2a/thumbnail-4cc328f110e80732.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/4c3bcc27-84c2-4550-87eb-4cbe2124e325.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "fec5acae-d801-5761-8d2c-4c2c75db3e2a",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_154239_0be59be6-ffb1-4b9b-b3f4-d5b2bf2fed07.mp3",
+    "status": "completed"
+  }
+]

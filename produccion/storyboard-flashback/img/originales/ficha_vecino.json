@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T15:33:24.885617Z",
+    "display_name": "GPT Image 2",
+    "id": "15c32e01-c8a9-4d0e-834d-d1e598a19f26",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153324_15c32e01-c8a9-4d0e-834d-d1e598a19f26_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. A humble neighbour of Corrientes around 1813: an older man of about 60, grey stubble, kind lined face. Poor rural clothes: white shirt, chiripá cloth over the legs, a simple poncho, a wide-brimmed straw or felt hat held to his chest in respect.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153324_15c32e01-c8a9-4d0e-834d-d1e598a19f26.png",
+    "status": "completed"
+  }
+]

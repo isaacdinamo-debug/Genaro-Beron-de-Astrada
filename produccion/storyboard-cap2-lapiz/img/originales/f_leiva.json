@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T18:57:30.040587Z",
+    "display_name": "GPT Image 2",
+    "id": "a58b11d2-b718-4a41-984f-c7e4c1814435",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_185730_a58b11d2-b718-4a41-984f-c7e4c1814435_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [
+        {
+          "data": {
+            "id": "36df8168-eed1-40a7-8c1f-f4ae3167a36e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/36df8168-eed1-40a7-8c1f-f4ae3167a36e.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Manuel Leiva, a lawyer of 44 from Santa Fe in 1838: broad fleshy clean-shaven face, round chin, very wide forehead with marked receding temples, dark wavy hair at the sides, medium sideburns. Dark frock coat, damp from travel, dark waistcoat with a watch chain, white shirt with a tall white neckcloth wound several times and tied in a bow, long trousers, muddy boots; holding a dripping top hat in one hand and a travel cape folded over his arm.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_185730_a58b11d2-b718-4a41-984f-c7e4c1814435.png",
+    "status": "completed"
+  }
+]

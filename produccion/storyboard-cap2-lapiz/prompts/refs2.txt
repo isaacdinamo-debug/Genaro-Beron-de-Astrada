@@ -1,0 +1,10 @@
+u04r
+u04b img/originales/f_genaro.jpg
+u27a img/originales/f_secretario.jpg
+u29a img/originales/f_secretario.jpg
+u30a
+u19a img/originales/f_ferre.jpg
+u19b img/originales/f_genaro.jpg
+u21a img/originales/f_genaro.jpg img/originales/f_ferre.jpg img/originales/f_diputado.jpg
+u24a img/originales/f_diputado.jpg img/originales/f_ferre.jpg
+u24b img/originales/f_ferre.jpg

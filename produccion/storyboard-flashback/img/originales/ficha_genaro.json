@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T15:33:38.223439Z",
+    "display_name": "GPT Image 2",
+    "id": "c5a78c9a-8d07-47a7-9199-b49f72c052bb",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153338_c5a78c9a-8d07-47a7-9199-b49f72c052bb_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [
+        {
+          "data": {
+            "id": "01a0570b-fcea-44cd-82cb-e562e8411030",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/01a0570b-fcea-44cd-82cb-e562e8411030.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Genaro, a man of 34 in 1839 Corrientes, Argentina: medium height, medium-sturdy build, oval face, straight long nose, thin lips, restrained serious expression, light brown hair, light pale grey-blue eyes drawn very light, long sideburns down to the jaw, clean-shaven. Worn dusty campaign clothes: dark military jacket open over a sweaty white shirt, neckerchief, light poncho over one shoulder, high riding boots, sabre at the belt.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_153338_c5a78c9a-8d07-47a7-9199-b49f72c052bb.png",
+    "status": "completed"
+  }
+]

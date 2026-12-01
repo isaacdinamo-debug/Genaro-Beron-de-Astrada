@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-11-30T22:04:26.733967Z",
+    "display_name": "GPT Image 2",
+    "id": "016c2ffc-22cd-44ac-aaa6-8e3ce448a164",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_220426_016c2ffc-22cd-44ac-aaa6-8e3ce448a164_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "65b18776-847a-405c-89b4-de4dd1dab317",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/65b18776-847a-405c-89b4-de4dd1dab317_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838, days later, evening. Austere bare desk of a provincial minister: plain worn wooden table, a whitewashed wall, a tall pile of tied petitions, a small wooden box, and one single cheap tallow candle burning in a plain tin holder: the only light in the room. An anonymous hand sets down an official folded document from Buenos Aires closed with a large wax seal next to the candle. Sparse, poor, quiet. All papers are blank or seen at an angle: no legible writing anywhere.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_220426_016c2ffc-22cd-44ac-aaa6-8e3ce448a164.png",
+    "status": "completed"
+  }
+]

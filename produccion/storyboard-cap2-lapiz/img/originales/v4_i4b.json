@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-11-30T20:56:32.112828Z",
+    "display_name": "GPT Image 2",
+    "id": "bc7437bd-ba21-4ece-9a7a-e98d722544a3",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205632_bc7437bd-ba21-4ece-9a7a-e98d722544a3_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Corrientes, Argentina, 1838. A small boat with oarsmen going downriver on the wide Paraná: in the foreground a rower's hand holds the sealed letter tucked inside his jacket, no face visible; the river stretching south.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261130_205632_bc7437bd-ba21-4ece-9a7a-e98d722544a3.png",
+    "status": "completed"
+  }
+]

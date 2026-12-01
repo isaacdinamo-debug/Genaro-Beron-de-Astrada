@@ -1,0 +1,19 @@
+v4_p7
+v4_e1a img/originales/u02a.jpg
+v4_e1b img/originales/v3_u05b.jpg
+v4_e1c
+v4_aa img/originales/f_genaro.jpg
+v4_ab img/originales/f_genaro.jpg
+v4_i2a img/originales/f_mensajero.jpg
+v4_i2b img/originales/f_mensajero.jpg
+v4_i3a
+v4_i3b img/originales/f_mensajero.jpg
+v4_i3c
+v4_i4a
+v4_i4b
+v4_i5a
+v4_i5b img/originales/f_genaro.jpg
+v4_i6a
+v4_i6b img/originales/f_genaro.jpg
+v4_i6c img/originales/f_genaro.jpg
+v4_s26a img/originales/f_genaro.jpg img/originales/f_diputado.jpg

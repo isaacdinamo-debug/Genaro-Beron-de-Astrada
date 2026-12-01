@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guionado Berón de Astrada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: expediente de producción. Portada con el estado, luego hallazgos, guion por unidades con columna de evidencia y un tablero de decisiones que se guardan */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#15211f; --muted:#56635f; --line:#d3dcd9;
+  --river:#1f5a57; --river-soft:#dcebe8; --celeste:#3b7fb0;
+  --doc:#2d7048; --doc-bg:#e2f1e6; --cit:#4d4b9c; --cit-bg:#e8e7f7;
+  --rec:#8a5d00; --rec-bg:#f7edd3; --fic:#a0384a; --fic-bg:#f7e2e6; --int:#55606b; --int-bg:#e7ebef;
+  --display:"IM Fell English",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:56px}
+a{color:var(--river)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h3{font:700 17px/1.35 var(--body);margin:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--river)}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:8px}
+
+/* Portada */
+header.hero{padding-block:44px 0;display:grid;gap:22px}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02}
+.hero h1 i{color:var(--river)}
+.ribbon{height:8px;max-width:220px;background:linear-gradient(90deg,var(--celeste) 0 33%,var(--surface) 33% 66%,var(--celeste) 66%);border:1px solid var(--line);border-radius:2px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.status div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
+.status b{font:500 13px var(--mono);color:var(--river);font-variant-numeric:tabular-nums}
+.status span{font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--river);background:var(--river);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--river)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+
+/* Hallazgos */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.card ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.card li{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Evidencia */
+.pill{display:inline-block;font:600 11.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.e-doc{color:var(--doc);background:var(--doc-bg)} .e-cit{color:var(--cit);background:var(--cit-bg)}
+.e-rec{color:var(--rec);background:var(--rec-bg)} .e-fic{color:var(--fic);background:var(--fic-bg)} .e-int{color:var(--int);background:var(--int-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Guion */
+.taken{display:flex;flex-wrap:wrap;gap:8px}
+.taken span{font-size:14px;border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.taken b{color:var(--river)}
+.units{display:grid;gap:0;border-top:1px solid var(--line)}
+.unit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tc{font:500 13px/1.5 var(--mono);color:var(--river);font-variant-numeric:tabular-nums;display:grid;gap:6px;align-content:start}
+.tc .n{font-size:22px;color:var(--ink);font-family:var(--display)}
+.ubody{display:grid;gap:10px;min-width:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.row .k{font:600 12px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.voice{font-size:16.5px}
+.voice .who{font:600 12.5px var(--mono);letter-spacing:.04em;color:var(--river);margin-right:6px}
+.voice p{margin:0 0 6px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;background:var(--bg);border-radius:4px;padding:8px 10px;font-size:14px}
+.ev .src{color:var(--muted)}
+.unit.title .ubody{font-family:var(--display);font-size:24px}
+
+/* Decisiones */
+.dec{display:grid;gap:14px}
+.d{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.d.done{border-color:var(--river)}
+.dtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.dstate{font:500 12px var(--mono);color:var(--muted)}
+.d.done .dstate{color:var(--river)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:15px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.opt b{font-weight:600}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt[aria-pressed="true"]{border-color:var(--river);background:var(--river-soft);box-shadow:inset 3px 0 0 var(--river)}
+.opt:disabled{cursor:default;opacity:.85}
+.rec{font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--river);margin-left:6px}
+textarea{width:100%;min-height:64px;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;resize:vertical}
+.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nrow button{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.saved{font-size:13.5px;color:var(--muted)}
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.banner[data-kind="warn"]{border-color:var(--rec);background:var(--rec-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.panel{display:grid;gap:18px}
+.prose{display:grid;gap:12px;max-width:78ch;min-width:0}
+.prose h2{font-size:26px}.prose h3{font-size:18px;margin-top:10px}.prose h4{font-size:16px}
+.prose p,.prose ul,.prose ol{margin:0}.prose ul,.prose ol{padding-left:20px;display:grid;gap:6px}
+.prose code{font:13px var(--mono);background:var(--bg);padding:1px 4px;border-radius:3px}
+.tbl{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tbl table{border-collapse:collapse;min-width:640px;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl th{font:600 12.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.wide{max-width:none}
+.note{border-left:3px solid var(--rec);background:var(--rec-bg);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;max-width:78ch}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:620px){
+  .unit{grid-template-columns:1fr;gap:8px}
+  .tc{display:flex;gap:12px;align-items:baseline}
+  .row{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Proyecto Berón de Astrada · Guionado · 27 de noviembre de 2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>La decisión de Genaro,<br><i>capítulo 1</i></h1>
+  <p class="lede">Serie General, capítulo 1, «Lo que se reclama». Codex auditó el primer borrador y escribió una versión 2 más visual y con menos narrador. En esta página podés comparar las dos versiones, leer la auditoría y tomar las decisiones que faltan. Al final podés copiar tus decisiones y pegármelas en el chat.</p>
+  <div class="status">
+    <div><b>CARPETA</b><span>2 tomos, 132 capturas, 7 análisis, OCR e inventario</span></div>
+    <div><b>GUION</b><span>Versión 2.1: 33 unidades · 8:00</span></div>
+    <div><b>EVIDENCIA</b><span id="evcount">Cada unidad marca si el dato es documentado o recreado</span></div>
+    <div><b>DECISIONES</b><span id="deccount">16 pendientes</span></div>
+  </div>
+  <div class="jump">
+    <a class="btn" href="#decisiones">Tomar decisiones</a>
+    <a class="btn ghost" href="#guion">Leer la versión 2</a>
+  </div>
+</header>
+
+<section id="carpeta">
+  <div class="sechead">
+    <div class="eyebrow">Investigación</div>
+    <h2>Qué hay en la carpeta</h2>
+    <p class="lede">La carpeta tiene los dos libros de Orlando R. Barboza y sus coautores, y el trabajo editorial hecho hasta el 13 de noviembre. Lo cruzo con la cronología verificada del 24 de noviembre.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Fuentes de trabajo</h3>
+      <ul>
+        <li><b>Tomo 1, <i>El héroe olvidado</i></b> (2024): 58 capturas y su texto. Cuenta desde la infancia hasta la gobernación y el conflicto con Rosas.</li>
+        <li><b>Tomo 2, <i>Cuando elegir cuesta la vida</i></b> (2025): 74 capturas. Abarca 1838 y 1839, Pago Largo, la represión y la memoria. Trae apartados de referencias históricas.</li>
+        <li>El OCR, el inventario con huellas SHA-256 y el mapa de renombres. El OCR tiene errores y la interfaz del lector tapa partes de algunas capturas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Trabajo editorial previo</h3>
+      <ul>
+        <li>Segmentos, auditoría, focos, base editorial y prototipos: el proceso que llevó a tres historias independientes.</li>
+        <li><b>Biblia de tres series</b> (13/11): Infantil, General y Jóvenes y adultos, cada una de 3 capítulos de 5 a 10 minutos, con imágenes hechas con IA. Fija el formato del guion que uso acá.</li>
+        <li><a href="https://claude.ai/artifact/T98bRwKiMubWMjhLaVgFxv" target="_blank" rel="noopener">Cronología verificada</a> (24/11): 64 hechos, cada uno con su grado de respaldo.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Lo que el guion corrige de los tomos</h3>
+      <ul>
+        <li>Fue <b>Echagüe</b> quien interceptó las cartas entre Berón y Cullen y se las mandó a Rosas. El tomo 2 se lo atribuye a gente de Juan Pablo López.</li>
+        <li>A fines de 1838 Cullen fue derrocado y huyó, pero seguía vivo. Lo fusilaron en junio de 1839. El tomo 2 lo da por muerto en enero.</li>
+        <li>Al principio Berón contemporizó con Rosas, según su propio manifiesto. El tomo 1 lo muestra enfrentado a Rosas desde el comienzo.</li>
+        <li>El juramento atrasado por falta de ropa está documentado, pero fue en enero de <b>1838</b>, no de 1837.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Estado de los archivos</h3>
+      <ul>
+        <li>La Biblia y los Prototipos no se guardaron en el historial del repositorio.</li>
+        <li>La carpeta <code>archivo-valdes-beron</code> está borrada en la copia de trabajo, pero ese borrado tampoco está guardado. No la toqué; abajo te pregunto qué hacer con ella.</li>
+        <li>El guion vive solo en esta página. No escribí nada en la carpeta del proyecto.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="guion">
+  <div class="sechead">
+    <div class="eyebrow">Guion de producción</div>
+    <h2>Capítulo 1 · Lo que se reclama</h2>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Versiones del guion">
+    <button type="button" role="tab" id="tab-bru" aria-controls="p-bru" aria-selected="true">Diagnóstico con la Brújula</button>
+    <button type="button" role="tab" id="tab-v2" aria-controls="p-v2" aria-selected="false">Versión 2.1</button>
+    <button type="button" role="tab" id="tab-aud" aria-controls="p-aud" aria-selected="false">Auditoría</button>
+    <button type="button" role="tab" id="tab-v1" aria-controls="p-v1" aria-selected="false">Borrador 1</button>
+  </div>
+
+  <div class="panel" id="p-bru" role="tabpanel" aria-labelledby="tab-bru" hidden>
+    <div class="prose wide">
+      <h3>La versión 2 vista desde la Brújula creativa</h3>
+      <p>La versión 2 sigue casi el mismo recorrido que propone la Brújula: el problema, la esperanza, el peligro, el dilema y la decisión. También usa los mismos motivos visuales: cabo, río, lacre, cuero y levita. Lo que le falta es lo que la Brújula pone en el centro: <b>Corrientes como protagonista colectivo</b> y un orgullo que el final se gane.</p>
+      <div class="tbl"><table><thead><tr><th>Movimiento de la Brújula</th><th>Dónde está en la v2</th><th>Diagnóstico</th></tr></thead><tbody>
+        <tr><td>0:00–1:00 · El problema, con una consecuencia humana concreta</td><td>Unidades 1 a 4: cabo, cuero, placa y levita</td><td><b>No se cumple.</b> El problema se ve en objetos, no en una persona. La primera persona afectada aparece en el 0:56 y está sola en el cuadro.</td></tr>
+        <tr><td>1:00–3:00 · La esperanza: Leiva y el posible apoyo de Cullen</td><td>Unidades 5 a 13</td><td><b>Se cumple, con lentitud.</b> Antes de que llegue Leiva hay cuatro unidades de contexto: la cautela con Rosas y los pasos de junio. La esperanza empieza recién en el 2:16.</td></tr>
+        <tr><td>3:00–5:00 · El peligro: intercepción y caída de Cullen</td><td>Unidades 14 a 19</td><td><b>Falta tensión de thriller.</b> No se ve cómo se entera Genaro: el sello roto «vuelve» a su mesa sin explicación. Además, el narrador dice «el encargo atribuye la intercepción a Echagüe», una frase interna que el público no puede entender.</td></tr>
+        <tr><td>5:00–7:00 · El dilema: retroceder o sostener el reclamo en público</td><td>Unidades 20 a 25</td><td><b>Es lo más logrado.</b> El diputado dice el costo con claridad: «una carta privada se puede negar; una respuesta de la Legislatura, no». Ese costo recae sobre los dirigentes, pero no se ve en la gente.</td></tr>
+        <tr><td>7:00–8:00 · La decisión: respuesta legislativa y espera de Rosas</td><td>Unidades 26 a 30</td><td><b>Hay tensión, pero no orgullo.</b> El final es íntimo y silencioso: Genaro solo, la silla vacía (ya quitada en la versión 2.1) y «Ahora le toca contestar». La comunidad no está presente cuando sale el pliego.</td></tr>
+      </tbody></table></div>
+      <h3>Lo que pide la Brújula y la versión 2 todavía no tiene</h3>
+      <ul>
+        <li><b>El Paraná como personaje.</b> Hoy el río es un bolardo y un poco de agua. No se ven barqueros, costa, canoas, lavanderas ni el puerto vivo. La referencia de <i>La misión</i> pide paisaje con sentido.</li>
+        <li><b>La identidad correntina.</b> No hay ni una palabra en guaraní, ni oficios, ni la vida cotidiana de la ciudad. Por ejemplo, un barquero podría decir una línea en guaraní, subtitulada. Que el guaraní se hablara en la Corrientes de 1838 es un dato inferido de la época y hay que confirmarlo.</li>
+        <li><b>El costo para la gente común antes que la política.</b> El comerciante dice «¿cuántas semanas puede esperar Corrientes?», pero nunca vemos a quién le falta el jornal o el pan.</li>
+        <li><b>La posición de Rosas sin caricatura.</b> La voz lectora resume su argumento de la guerra civil, y eso está bien. Falta su segundo argumento: la soberanía frente a Francia, que lo hace razonable para su gente.</li>
+        <li><b>Un ritmo que crezca.</b> Las 29 unidades duran exactamente 16 segundos cada una. Esa regularidad sirve para producir con IA, pero aplana el thriller: el peligro debería acelerarse y el dilema respirar.</li>
+      </ul>
+      <h3>Lo que conviene conservar</h3>
+      <ul>
+        <li>Rosas y Echagüe sin rostro; ningún texto legible generado; nadie que comparta el plano en los diálogos.</li>
+        <li>El cabo del principio que se suelta al final, y el lacre que pasa de proteger a quedar expuesto y a sellar el reclamo.</li>
+        <li>La línea del diputado sobre la carta privada y la respuesta pública: es el corazón del dilema.</li>
+        <li>Rotular siempre qué es recreación y qué es un personaje compuesto.</li>
+      </ul>
+      <h3>Lo que bloquea la versión histórica</h3>
+      <p>La Brújula pide verificar tres hechos antes de cerrar: que Echagüe interceptó las cartas, que Cullen huyó con vida y la respuesta de la Legislatura del 1/12/1838. También pide respetar la restricción de usar solo los dos tomos. Con esa restricción, ninguno de los tres se puede verificar, porque los tomos no los sostienen. La cronología del 24/11 los respalda con fuentes secundarias (Yaben, Wikipedia, Infobae), pero usarla requiere tu autorización. Es la pregunta 9.</p>
+      <h3>Siguiente paso que propone la Brújula</h3>
+      <p>Analizar escenas concretas de las películas de referencia (por ejemplo, las negociaciones de <i>Lincoln</i>, la tensión de <i>Thirteen Days</i> y el río de <i>La misión</i>) y explicar qué recursos sirven para un capítulo de 8 minutos. No reescribí nada: espero tus decisiones de abajo.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="p-v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+    <div class="note">En la conversación con Codex le pediste que trabajara solo con los dos tomos. Por eso, en esta versión, la intercepción de las cartas por Echagüe, la fuga de Cullen con vida y la respuesta de la Legislatura del 1/12/1838 figuran como datos que los tomos no prueban, aunque la cronología verificada los respalda con otras fuentes. Decidilo en la pregunta 9.</div>
+    <div class="note"><b>Cambio del 28/11:</b> las unidades 19 a 26 son la escena «La soledad de Genaro» que propusiste. Reemplaza la silla vacía, que se quitó de todo el capítulo, incluido el cierre. La soga sigue siendo el motivo principal: se suelta cuando sale el pliego sellado, sin afirmar que la barcaza llevara la respuesta.</div>
+    <div class="prose"><h3>Idea en tres líneas</h3>
+<p>Un cabo amarra una barcaza mientras Corrientes intenta mover su comercio. Genaro cree que todavía puede reclamar sin romper; Leiva abre una posibilidad y la intercepción la vuelve peligrosa. Cuando Cullen huye, Genaro elige sostener un reclamo público de la Legislatura y queda a la espera de Rosas.</p>
+<p><b>Duración:</b> 8:00 exactos, incluidas dos placas de 8 segundos. <b>Público:</b> adolescentes mayores y adultos sin conocimientos previos. <b>Registro:</b> realismo cinematográfico sobrio; narrador adulto neutral. <b>Forma:</b> 29 unidades dramáticas de 16 segundos, cada una dividida en dos clips de 8 segundos, más dos placas tipográficas. Voz y sonido se montan sobre cortes y planos de reacción; ninguna frase requiere sincronía labial continua de 16 segundos.</p>
+<h4>Arco de Genaro</h4>
+<p>Comienza con una prudencia que todavía le parece protectora: escucha la pérdida económica, responde con cartas y busca la vía institucional. La llegada de Leiva le ofrece interlocución; el lacre roto y la fuga de Cullen le quitan privacidad y apoyo. En la conversación con Ferré y un diputado compuesto acepta el costo de hacer público el reclamo. Al final no obtiene una victoria: queda expuesto y espera una respuesta que no controla.</p>
+<h4>Motivos visuales y sonoros</h4>
+<ul><li><b>Cabo y río:</b> al principio inmovilizan la barcaza; al final el cabo corre y la barcaza se mueve apenas. Es un montaje simbólico, no una afirmación sobre el transporte real del pliego.</li><li><b>Lacre:</b> primero protege una carta, luego aparece roto, después sella un acto público. El contraste material cuenta la pérdida de reserva.</li><li><b>Cuero y soga:</b> del fardo inmóvil en el puerto pasan a la mesa de deliberación. El problema económico queda presente sin discurso explicativo.</li><li><b>Levita:</b> Genaro se la pone para recibir la demanda y queda asociado al peso del cargo. Su aspecto y desgaste son recreación, no prueba de pobreza.</li><li><b>Silencio y agua:</b> el río casi no se oye al abrir; aparece con más fuerza cuando la respuesta de la Legislatura sale de la sala. La música entra tarde y se retira al sellarse el pliego.</li></ul>
+<h4>Estatuto de la evidencia</h4>
+<p>Por la indicación final del dueño, <b>solo los dos tomos</b> alimentan esta versión. Sus escenas, gestos y diálogos son cantera de ficción. Las referencias de Gómez y la carta de Rosas reproducidas en el tomo 2 se etiquetan <code>cit</code> porque no se cotejaron. Las frases de la voz lectora son <b>paráfrasis editoriales</b>, nunca citas textuales. El encargo fija la intercepción por Echagüe, la fuga de Cullen con vida y la respuesta legislativa del 1/12/1838; los capítulos consultados de los dos tomos no bastan para demostrar esos tres datos y las unidades correspondientes lo advierten como <code>int</code>. Antes de grabar una versión histórica definitiva se necesitan fuentes ajenas a los tomos, lo que excede esta consigna. Ninguna recreación visual se presentará como facsímil o archivo auténtico.</p>
+<h4>Convención de producción</h4>
+<p>Cada unidad ordinaria especifica dos clips autónomos de 8 segundos. Un mismo diseño de Genaro, Leiva y Ferré debe fijarse antes de generar; no hay planos con más de una persona identificable. Manos y papeles de Rosas y Echagüe quedan anónimos; la voz lectora no los interpreta. No se genera texto legible, firma, mapa rotulado ni multitud. Las fechas y placas se agregan con tipografía en edición. Sombreros, levitas, barcazas y muebles necesitan referencias de época; la fisonomía definitiva no se deduce de los tomos. Las voces del capitán, comerciante y diputado corresponden a personajes compuestos.</p></div>
+    <div class="units" id="units2"></div>
+    <div class="prose wide"><h3>Qué cambió respecto del borrador 1</h3>
+<div class="tbl"><table><thead><tr><th>Aspecto</th><th>Borrador 1</th><th>Versión 2 y motivo</th></tr></thead><tbody><tr><td>Apertura</td><td>Río y mercancía explicados por el narrador.</td><td>Cabo inmóvil, fardo a medio atar y una sola frase de contexto. El obstáculo se ve antes de nombrarse.</td></tr><tr><td>Genaro</td><td>Expone tesis con seguridad desde el inicio.</td><td>Escucha, contemporiza, pierde reserva y apoyo, y acepta un reclamo público. Hay un arco que puede actuarse.</td></tr><tr><td>Traje</td><td>Edad fija y anécdota completa contada como hecho.</td><td>Levita como motivo de responsabilidad; se retiran edad y explicación histórica no demostrada por los tomos.</td></tr><tr><td>Comercio</td><td>«Todo» pasa por Buenos Aires; bloqueo y aduana se confunden.</td><td>Se reduce la afirmación a la carga del puerto porteño; los pasos de junio aparecen como alivio parcial, con fuente citada sin cotejo.</td></tr><tr><td>Leiva</td><td>Diálogo didáctico bajo tormenta.</td><td>Pregunta concreta sobre la salida institucional y el costo de una negativa; llegada y charla rotuladas como recreación.</td></tr><tr><td>Intercepción</td><td>Jinetes detienen a un chasque; se atribuye directamente a Echagüe.</td><td>Cadena de manos sin mecánica inventada; la atribución exigida por el encargo queda marcada como no sustentada por los tomos.</td></tr><tr><td>Rosas</td><td>Cita literal de carta no cotejada.</td><td>Voz lectora resume la postura que el tomo atribuye a una carta; no se le inventan rostro ni palabras textuales.</td></tr><tr><td>Cullen</td><td>Su fuga se cuenta como pérdida abstracta.</td><td>Huida de espaldas y puerta abierta; se dice expresamente que sigue vivo, con advertencia sobre la insuficiencia de los tomos.</td></tr><tr><td>Escena central</td><td>Tres personas en un plano largo y discusión de principios.</td><td>Ferré, diputado ficticio y Genaro en planos individuales; el diputado nombra el costo de hacer público el reclamo.</td></tr><tr><td>Cierre</td><td>Firma, canoa y predicción de lo que todos esperan.</td><td>Respuesta legislativa del 1/12, sello nuevo y cabo que se libera; no se inventa el medio de envío ni la reacción futura de Rosas.</td></tr><tr><td>Producción</td><td>17 unidades de 20–60 segundos con acciones difíciles de mantener.</td><td>29 unidades de 16 segundos en 58 clips de 8 segundos; 2 placas de 8 segundos. Continuidad centrada en pocos objetos y rostros.</td></tr></tbody></table></div></div>
+  </div>
+
+  <div class="panel" id="p-aud" role="tabpanel" aria-labelledby="tab-aud" hidden>
+    <div class="prose wide"><h3>Auditoría de guion e historia</h3>
+<p><b>Alcance y criterio de fuente.</b> Por indicación posterior del dueño, la auditoría se basa <b>solo en los dos tomos</b>. Leí <code>U</code> y <code>D</code> para identificar lo que afirma el borrador, y contrasté esas afirmaciones únicamente con los tomos. Sus escenas son novela, no prueba; incluso las «Referencias Históricas» incorporadas al tomo 2 son <b>citas sin cotejar</b>. La fecha de la respuesta legislativa del 1/12/1838, la atribución de la intercepción a Echagüe y que Cullen seguía vivo al huir son requisitos del encargo, pero <b>los pasajes consultados de los tomos no los sustentan</b>. Se conservan como datos dados por el encargo, con esa limitación expresamente visible, y no se inventa una cita para cubrirla.</p>
+<h4>Historia y evidencia, unidad por unidad</h4>
+<div class="tbl"><table><thead><tr><th>Unidad</th><th>Lo que se afirma o se muestra</th><th>Dictamen y ajuste</th></tr></thead><tbody><tr><td>1</td><td>Corrientes en 1838; el río sin barcos.</td><td>El conflicto de navegación aparece en Gómez <b>citado sin cotejar</b> por el tomo 2, cap. 2, «Referencias Históricas». Que el puerto estuviera literalmente sin barcos es una generalización visual no probada. El bloqueo francés y la política aduanera porteña son causas diferentes: no fundirlas en un único «río cerrado».</td></tr><tr><td>2</td><td>Cueros y yerba inmovilizados; «todo» pasaba por la aduana de Buenos Aires.</td><td>Gómez, p. 152, está citado sin cotejo. «Todo» es absoluto y oculta los pasos habilitados por Corrientes en junio. La yerba que «espera» y el cuero que cae son imágenes recreadas. Decir «la salida fluvial hacia ultramar dependía del puerto y la aduana de Buenos Aires» sería más preciso, sujeto a cotejo.</td></tr><tr><td>3</td><td>Placa.</td><td>Sin problema factual.</td></tr><tr><td>4</td><td>Genaro de 33 años, casi un año de gobierno, juramento atrasado cinco días por falta de traje.</td><td>El tomo 1, cap. 12, cuenta la falta de traje como escena novelesca y el cap. 13 sitúa la jura el 21/1/1837. No ofrece prueba documental de los cinco días, y el dato cronológico contradice el propio marco de gobierno del borrador. La edad 33 en una escena de fines de 1838 tampoco es deducible de modo seguro a partir del tomo 1, que oscila en su año de nacimiento. Espejo, levita gastada y reacción son invención.</td></tr><tr><td>5</td><td>Capitán y comerciante explican transbordo, aduana y hambre; Genaro pide ley común.</td><td>Los dos hombres y toda la charla son recreación. «Maidana» y «don Anselmo» solo existen en el tomo 2. El transbordo y las gabelas aparecen en Gómez citado; la ruta exacta del capitán, «hambre» y una gestión de ley común en ese encuentro no están demostradas. «Mientras la aduana sea de uno solo, el río no es de nadie» es una buena línea dramática, pero no una cita histórica.</td></tr><tr><td>6</td><td>Ley de junio abre Paso de los Higos, Santa Ana y Paso Carretas.</td><td>La Ley 454 del 20/6/1838 y los pasos proceden de Gómez p. 160 <b>citado sin cotejar</b> en tomo 2, cap. 2; falta el texto legal. La pluma trazando un mapa con rótulos legibles sería un falso documento. «Alivio, no salida» es interpretación razonable.</td></tr><tr><td>7</td><td>Genaro contemporiza con Rosas; dictado de una frase.</td><td>El tomo 1, cap. 16, incluye una respuesta prudente de junio de 1838 a Rosas, pero como transcripción dentro de la novela, sin cotejo. Sirve para mostrar una posición inicial cautelosa, no para dar por literal el dictado del borrador. La frase entrecomillada, el secretario y la escena son invención.</td></tr><tr><td>8</td><td>Cullen envía a Leiva; ambos hablan de constitución.</td><td>El tomo 2, cap. 1, dramatiza la misión; no aporta documento original que pruebe su fecha, medio de viaje, lluvia ni diálogo. «Remedio» aparece en esa escena, pero la formulación exacta no está cotejada.</td></tr><tr><td>9</td><td>Correspondencia Corrientes–Santa Fe.</td><td>El tomo 2, cap. 1, narra la carta de Leiva a Cullen; la materialidad y la ruta de ese chasque son recreación. El narrador explica una acción que la imagen ya muestra.</td></tr><tr><td>10</td><td>Echagüe intercepta correspondencia y la remite a Rosas.</td><td>El tomo 2, cap. 3, atribuye la captura a gente de <b>Juan Pablo López</b>, en boca de un Rosas novelado. No prueba que Echagüe la realizara ni que la enviara. La atribución a Echagüe viene del encargo, no de los tomos; debe señalarse como pendiente de otra fuente. La captura de <b>un chasque</b> por jinetes es inventada.</td></tr><tr><td>11</td><td>Rosas lee su carta del 23/9/1838 sobre el Congreso como «toque de generala».</td><td>La frase solo está citada en el tomo 2, no cotejada con la carta original. No grabarla como cita literal definitiva. Manos, escritura y voz leída son una buena solución para no fabricar un rostro, pero tampoco deben simular un facsímil auténtico.</td></tr><tr><td>12</td><td>«Para Rosas… una amenaza».</td><td>Interpretación apoyada por la carta citada, pero simplifica un razonamiento político a una intención psicológica. El lacre partido repite sin cambio el plano anterior; la voz explica el símbolo.</td></tr><tr><td>13</td><td>Cullen perdió el gobierno y huyó a fines de 1838.</td><td>El tomo 2, caps. 3–4, habla de Cullen como si Rosas ya lo hubiera «cazado» y hasta «degollado», pero lo hace en diálogos ficticios y <b>no demuestra su muerte</b>. El encargo exige que huya vivo; el tomo no ofrece una referencia que lo confirme. El jinete nocturno «que mira atrás» es recreación, y «el aliado más cercano» es una valoración.</td></tr><tr><td>14</td><td>Debate con Ferré, diputado y Genaro; Pacto, Rivera y cálculo de alianzas.</td><td>La escena completa y cada intervención son invención. Ferré aparece junto a Genaro en la reunión novelada del tomo 2, cap. 2, pero no hay prueba en los tomos de que participara en <b>esta</b> conversación previa al 1/12. «Rivera promete» y el vínculo preciso en ese momento tampoco están demostrados allí. El diputado es ficticio.</td></tr><tr><td>15</td><td>Respuesta de la Legislatura del 1/12/1838 y su contenido.</td><td><b>No aparece en los capítulos consultados de los tomos.</b> El tomo 2, cap. 4, salta a enero de 1839 y habla de otra autorización legislativa. La fecha y el sentido de la respuesta son datos del encargo; el contenido literal está sin respaldo en los tomos. Firma única, sello y diputados de pie son recreación.</td></tr><tr><td>16</td><td>El pliego sale en canoa y nadie espera un sí.</td><td>Canoa y ventana no constan. La unanimidad emocional («nadie») es invención que anticipa una respuesta aún no recibida. Mejor cerrar en el acto político fechado, con la circulación del pliego como elipsis sin medio de transporte específico.</td></tr><tr><td>17</td><td>Próximo capítulo.</td><td>El tomo 2, cap. 4, salta a enero de 1839 y su referencia cita la ley del 22/1/1839 y el decreto del 28/2/1839. No confundir esos actos con la respuesta exigida para el 1/12/1838.</td></tr></tbody></table></div>
+<p><b>Anacronismos y precisión de época.</b> El borrador no contiene un objeto inequívocamente anacrónico, pero sí riesgos de puesta: un reloj de pared de diseño moderno, mapa con tipografía actual, levita de corte tardío o gorra de capitán moderna no deben entrar por generación. La formulación «ley común» suena contemporánea e imprecisa para el reclamo de congreso y constitución. «Hambre» para el comerciante puede ser hipérbole dramática; no atribuirla a una persona real. Los tomos usan «democracia», «escuelas» y un esquema moral Rosas/tirano que proyectan categorías y discursos actuales; no importarlos. Tampoco usar colores de vestuario como prueba de una afiliación política concreta.</p>
+<h4>Dramaturgia</h4>
+<p>El deseo existe pero llega formulado como tesis: conseguir un congreso y una constitución para defender la autonomía y el comercio correntino. El obstáculo humano se ve tarde, en la intercepción; antes, el conflicto se explica mediante tres parlamentos expositivos. Genaro pasa de explicar a explicar con más firmeza, sin elección concreta que se vea costosa. Leiva es un aliado que confirma la idea, no altera su plan. La caída de Cullen debería quitarle apoyo y transformar el sentido de «esperar». La unidad 14 presenta una discusión tardía y concentrada, con frases abstractas; el diputado no hace visible a quién expondría el reclamo. El cierre del 1/12 es históricamente fuerte, pero el plano de una firma seguido de una canoa diluye el punto de no retorno. Conviene terminar con la respuesta adoptada por la Legislatura y la espera tangible de una contestación de Rosas, sin fingir que ya se sabe cuál será.</p>
+<p>La exposición redundante aparece en 1 (río quieto explicado), 2 (mercancía explicada), 4 (traje explicado completo), 6 (mapa explicado), 9 (carta explicada), 10 (lacre explicado), 12 (símbolo explicado) y 15–16 (acto político y expectativa explicados). La narración debe dar contexto que el plano no puede dar: fecha, vínculo, alcance legal; el gesto y el costo deben quedar a cargo de imagen, sonido y actuación.</p>
+<h4>Imagen y producción con video de IA</h4>
+<ul><li>1–2: puerto de época y cueros funcionan con planos cortos, pero un puerto totalmente vacío y continuidad de embarcaciones entre clips son frágiles. Usar el mismo bolardo/cabo/paño de río como ancla.</li><li>4: rostro y levita requieren diseño fijo de Genaro; no inferir fisonomía del tomo ni variar edad o botones entre clips. El plano de espejo puede duplicar o deformar la cara.</li><li>5 y 14: planos medios de tres personas durante 40–60 segundos producirán cambios de cara, manos y posición. Desglosar en primeros planos individuales, miradas y objetos; diálogos en voz sobre planos de reacción.</li><li>6, 7, 9–11 y 15: plumas escribiendo topónimos, frases, firmas o cartas legibles son poco confiables y parecen prueba archivística. Rodar hojas sin texto legible; añadir fechas y títulos en posproducción tipográfica.</li><li>8, 10 y 13: carreta bajo lluvia, chasque detenido por varios jinetes y huida de Cullen requieren continuidad espacial y de personajes. Mejor detalles de botas, bolsa, puerta, caballo de espaldas; la intercepción como cadena de manos.</li><li>11: Rosas sin rostro es una decisión útil; tampoco sugerir una caligrafía «auténtica» generada. La cita no puede ser literal en audio hasta cotejo.</li><li>15: «plano general de diputados de pie» agrega multitud y rostros variables sin mejorar la decisión. Sonido de sillas, dos o tres manos y umbral vacío bastan.</li></ul>
+<p>Faltan motivos que evolucionen. El río puede empezar como promesa inmóvil y terminar como camino de una carta. El lacre puede pasar de protección de la correspondencia a marca de vulnerabilidad tras la intercepción. La levita puede empezar como una prenda prestada para jurar y terminar como el peso material del cargo; <b>no</b> convertir la prenda gastada en prueba de pobreza. El cuero puede pasar de mercadería quieta a una cuenta que nadie puede resolver solo. Cada motivo necesita una transformación, no solo repetición decorativa.</p>
+<h4>Cambios prioritarios</h4>
+<ol><li>Sacar las citas literales de Rosas y de la respuesta legislativa hasta cotejar originales; usar paráfrasis rotuladas. Hacer explícito que la fecha del 1/12 y la atribución a Echagüe proceden del encargo, no de los dos tomos.</li><li>Darle a Genaro acciones con costo: empieza con prudencia, busca apoyo, descubre la intercepción y la fuga de Cullen, y sostiene un reclamo público aun con menos margen.</li><li>Separar bloqueo francés, aduana porteña y habilitación correntina de pasos; moderar absolutos como «todo» y «sin barcos».</li><li>Corregir edad y cronología; evitar tomar la secuencia y las escenas del tomo 2 como registro.</li><li>Rehacer la escena central alrededor de dos objeciones concretas, con Ferré y un diputado ficticio, y terminar el 1/12 sin anticipar el pronunciamiento.</li><li>Diseñar cada unidad como clips de 4–8 segundos con pocos personajes, continuidad de objetos y todo rótulo legible agregado fuera del generador.</li></ol></div>
+  </div>
+
+  <div class="panel" id="p-v1" role="tabpanel" aria-labelledby="tab-v1" hidden>
+  <div class="sechead">
+    <div class="eyebrow">Borrador 1 · 27/11</div>
+    <p class="lede">De mediados a diciembre de 1838. Genaro gobierna una provincia ahogada por el cierre de los ríos, busca aliados y mide cuánto margen le queda para negociar. Cierra con una respuesta enviada a Buenos Aires que nadie espera que sea favorable. La guerra todavía no aparece: el pronunciamiento del 28 de diciembre abre el capítulo 2.</p>
+  </div>
+  <div class="taken" aria-label="Decisiones ya tomadas">
+    <span>Serie: <b>General</b></span>
+    <span>Voz: <b>narrador y diálogos breves</b></span>
+    <span>Imagen: <b>video generado con IA</b></span>
+    <span>Objetivo: <b>8 minutos</b></span>
+  </div>
+  <div class="legend">
+    <span class="pill e-doc">Documentado</span>
+    <span class="pill e-cit">Citado sin cotejar</span>
+    <span class="pill e-int">Interpretación</span>
+    <span class="pill e-rec">Recreación</span>
+    <span class="pill e-fic">Personaje ficticio</span>
+  </div>
+  <div class="units" id="units"></div>
+  <div class="card">
+    <h3>Notas para producir con video generado</h3>
+    <ul>
+      <li>Antes de generar, hay que fijar una ficha de personaje estable para Genaro (33 años, levita oscura de civil, no uniforme), Ferré (unos 50), Leiva, el capitán, el comerciante y el diputado. Para Genaro conviene partir del retrato que pintó Juan Francisco Paysen.</li>
+      <li>Planos de 4 a 8 segundos. Cada unidad junta de 2 a 6 clips. Los diálogos van en planos medios con pocos personajes para que la IA no pierda continuidad.</li>
+      <li>Rosas y Echagüe no aparecen de cuerpo entero hasta que decidas cómo mostrarlos (decisión 2). Así se evita inventarles un rostro y un gesto.</li>
+      <li>Ninguna imagen se presentará como documento auténtico. Las cartas y los mapas se ven como objetos de una escena, no como facsímiles.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section id="decisiones">
+  <div class="sechead">
+    <div class="eyebrow">Para vos</div>
+    <h2>Decisiones pendientes</h2>
+    <p class="lede">Tocá una opción para elegirla. Si querés, agregá una nota. Se guarda en este navegador. Al terminar, copiá tus decisiones y pegámelas en el chat.</p>
+  </div>
+  <div class="banner" id="dbstate">Conectando con el registro de decisiones…</div>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>
+  Fuentes del guion: los tomos 1 y 2 de <i>El héroe olvidado</i>; Instituto Histórico de la Legislatura de Corrientes (2013, basado en H. F. Gómez); Jacinto Yaben; Wikipedia («Primer ejército correntino contra Rosas», «Domingo Cullen»); Todo-Argentina. El detalle de cada dato está en la <a href="https://claude.ai/artifact/T98bRwKiMubWMjhLaVgFxv" target="_blank" rel="noopener">cronología verificada</a>. Ningún dato se cotejó todavía contra documentos de archivo.
+</footer>
+</div>
+
+<script>
+const EV={doc:"Documentado",cit:"Citado sin cotejar",int:"Interpretación",rec:"Recreación",fic:"Personaje ficticio"};
+const U=[
+ {t:"0:00–0:20",plano:"Plano general aéreo del Paraná al amanecer. Puerto de Corrientes, 1838: mástiles sin velas y barcos amarrados.",acc:"La cámara avanza lenta sobre los cascos quietos.",voz:[["NARRADOR","Corrientes, 1838. El río sigue ahí. Lo que no llega son los barcos."]],son:"Agua contra los cascos, cuerdas que crujen, aves. Sin música.",tr:"Corte",ev:[["doc","Navegación trabada por el bloqueo francés y la política de Buenos Aires sobre los ríos."]]},
+ {t:"0:20–0:40",plano:"Primer plano de cueros apilados en una barraca y bolsas de yerba.",acc:"Una mano levanta un cuero endurecido y lo deja caer.",voz:[["NARRADOR","Los cueros se apilan y la yerba espera. Todo lo que Corrientes vende o compra tiene que pasar por la aduana de Buenos Aires."]],son:"Golpe seco del cuero, moscas.",tr:"Corte a negro",ev:[["cit","Gómez, Historia de la Provincia de Corrientes, p. 152, citado en el tomo 2, cap. 2."]]},
+ {title:true,t:"0:40–0:50",txt:"La decisión de Genaro · 1 · Lo que se reclama",ev:[["rec","Placa de título."]]},
+ {t:"0:50–1:20",plano:"Interior de una casa modesta. Una levita sobre una silla, con botones gastados. Genaro, de 33 años, se la abotona frente a un espejo pequeño.",acc:"Se acomoda el cuello, se mira y no sonríe.",voz:[["NARRADOR","Hacía casi un año que gobernaba. Había llegado al cargo con tan poco que atrasó cinco días su juramento: no tenía ropa adecuada para jurar."]],son:"Tela, pasos en madera.",tr:"Corte",ev:[["doc","Debía jurar el 16 de enero de 1838 y juró el 21 (Legislatura de Corrientes, 2013)."],["rec","El espejo y la levita. El tomo 1 cuenta la escena con fecha equivocada (1837)."]]},
+ {t:"1:20–2:00",plano:"Capitanía del puerto, de tarde. Plano medio de Genaro rodeado de un capitán de barco y un comerciante. Detrás, la ventana con los mástiles.",acc:"El capitán estruja la gorra. El comerciante señala el río.",voz:[["CAPITÁN","Si quiero llevar cuero a Europa, tengo que descargarlo en Buenos Aires, pagar allá y volver a cargar."],["COMERCIANTE","Usted conoce los números, gobernador. Nosotros conocemos el hambre."],["GENARO","Por eso pedimos una ley común. Mientras la aduana sea de uno solo, el río no es de nadie."]],son:"Murmullo de sala, tabaco, madera.",tr:"Corte",ev:[["fic","Capitán y comerciante son personajes compuestos; en el tomo 2 se llaman Maidana y don Anselmo."],["rec","Diálogo basado en el tomo 2, cap. 2."]]},
+ {t:"2:00–2:25",plano:"Plano cenital de manos sobre un mapa de época del litoral. Tinta que marca tres puntos.",acc:"La pluma marca Paso de los Higos, Santa Ana y Paso Carretas.",voz:[["NARRADOR","En junio, una ley abrió pasos de comercio hacia el Brasil y sobre el Mocoretá. Era un alivio, no una salida."]],son:"Pluma sobre papel.",tr:"Fundido",ev:[["cit","Ley 454 del 20 de junio de 1838 (Gómez, p. 160, citado en el tomo 2)."],["int","«Un alivio, no una salida» es lectura del narrador."]]},
+ {t:"2:25–2:55",plano:"Despacho de la Casa de Gobierno. Genaro de pie dicta y un secretario escribe.",acc:"Genaro se detiene antes de cada frase, midiendo las palabras.",voz:[["NARRADOR","Al principio no rompió con Rosas. Cuidó las formas, escribió con prudencia y esperó."],["GENARO","…que Corrientes no busca la división, sino que se cumpla lo pactado."]],son:"Reloj de pared, pluma.",tr:"Corte",ev:[["doc","Al principio contemporizó con Rosas, según su propio manifiesto (Wikipedia, Yaben)."],["fic","El secretario."],["rec","La frase dictada."]]},
+ {t:"2:55–3:40",plano:"Exterior bajo la lluvia. Manuel Leiva baja de una carreta embarrada. Interior: Genaro sale a recibirlo sin esperar a que se seque.",acc:"Se dan la mano. Leiva se quita el abrigo mojado.",voz:[["LEIVA","El gobernador Cullen leyó sus cartas. Me manda a preguntarle cuál es ese remedio del que usted habla."],["GENARO","No es un secreto. Que las provincias se reúnan y se den una constitución."]],son:"Lluvia fuerte, trueno lejano, puerta.",tr:"Corte",ev:[["doc","Cullen envió a Leiva para aliar a las provincias del litoral (Yaben, Todo-Argentina)."],["rec","La lluvia y el diálogo, tomados del tomo 2, cap. 1, que sitúa la visita en septiembre. La palabra «remedio» hay que cotejarla con las cartas."]]},
+ {t:"3:40–4:00",plano:"Noche. Leiva escribe a la luz de una vela. Una carta lacrada pasa a manos de un chasque.",acc:"El chasque guarda la carta y sale al galope.",voz:[["NARRADOR","Las cartas entre Corrientes y Santa Fe empezaron a ir y venir."]],son:"Vela, cascos que se alejan.",tr:"Corte",ev:[["rec","La escena de la carta. Que hubo correspondencia está documentado."]]},
+ {t:"4:00–4:30",plano:"Camino de tierra al atardecer. Jinetes detienen al chasque. Primer plano de manos que rompen el lacre.",acc:"El chasque entrega la bolsa sin resistirse.",voz:[["NARRADOR","No todas llegaron. Pascual Echagüe, gobernador de Entre Ríos, interceptó esa correspondencia y se la mandó a Rosas."]],son:"Caballos que frenan, viento.",tr:"Corte",ev:[["doc","Echagüe intercepta la correspondencia entre Berón y Cullen (Yaben, Todo-Argentina)."],["rec","Cómo se hizo la intercepción. El tomo 2 se la atribuye a la gente de Juan Pablo López."]]},
+ {t:"4:30–5:05",plano:"Escritorio en penumbra. Solo se ven manos sobre la carta interceptada y otra carta que alguien empieza a escribir.",acc:"La pluma escribe. No se ve ningún rostro.",voz:[["VOZ LEÍDA","…la convocación del Congreso al presente sería el toque de generala en toda la República para la guerra civil más sangrienta."]],son:"Silencio, pluma, una brasa.",tr:"Corte",ev:[["cit","Carta de Rosas a Echagüe del 23 de septiembre de 1838, citada en el tomo 2. No grabar hasta cotejar el texto. Cómo se muestra depende de la decisión 2."]]},
+ {t:"5:05–5:30",plano:"Primer plano de un lacre partido sobre la mesa.",acc:"La cámara se queda quieta.",voz:[["NARRADOR","Para Rosas, una constitución no era un remedio. Era una amenaza."]],son:"Una nota grave sostenida.",tr:"Fundido a noche",ev:[["int","Lectura del narrador, apoyada en la carta del 23 de septiembre."]]},
+ {t:"5:30–5:55",plano:"Santa Fe, de noche. Un jinete sale al galope por una calle oscura, con una alforja.",acc:"Mira hacia atrás una vez.",voz:[["NARRADOR","A fines de ese año, Cullen perdió el gobierno de Santa Fe y tuvo que huir. El aliado más cercano quedaba fuera del juego."]],son:"Cascos, perros.",tr:"Corte",ev:[["doc","Cullen derrocado y en fuga a fines de 1838 (Yaben, Infobae). Lo fusilaron en junio de 1839, no antes."]]},
+ {t:"5:55–6:55",plano:"Despacho, de noche. Plano medio a tres: Genaro, Pedro Ferré y un diputado mayor. Sobre la mesa, el mapa del litoral.",acc:"Cada uno se acerca al mapa cuando habla. Genaro es el último en hablar.",voz:[["DIPUTADO","Si seguimos esperando, al menos no ponemos a nadie en el frente."],["FERRÉ","Esperar también cuesta. Cada mes con el río cerrado lo paga alguien."],["GENARO","No pedimos nada nuevo. El Pacto Federal prometía un congreso. Pedimos que se cumpla."],["FERRÉ","Rivera ya peleó una vez con usted."],["GENARO","Rivera promete. Lo que necesito saber es qué cumple."]],son:"Grillos afuera, una silla que cruje.",tr:"Corte",ev:[["rec","Escena central inventada. Ferré estuvo en la reunión de diciembre que decidió la guerra (Legislatura, 2013). Berón peleó con Rivera en 1836 (Wikipedia)."],["fic","El diputado mayor, que representa la postura de esperar."]]},
+ {t:"6:55–7:25",plano:"Sala de la Legislatura, de día. Plano detalle de una firma y un sello. Plano general de los diputados de pie.",acc:"El pliego se dobla y se lacra.",voz:[["NARRADOR","El 1 de diciembre de 1838, la Legislatura respondió a Rosas. Le pedía que se cumpliera el Pacto Federal y que se convocara un congreso para dar al país una constitución."]],son:"Campanilla, papel.",tr:"Corte",ev:[["doc","Respuesta del 1 de diciembre de 1838 (Wikipedia, «Primer ejército correntino contra Rosas»). Falta cotejar el texto."]]},
+ {t:"7:25–7:50",plano:"El pliego sale en una canoa río abajo. Genaro mira desde una ventana alta.",acc:"La canoa se pierde en la bruma. Genaro no se mueve.",voz:[["NARRADOR","La respuesta salió hacia Buenos Aires. Ahora había que esperar la de Rosas, y nadie en esa sala creía que fuera a ser un sí."]],son:"Remos y música que entra por primera vez.",tr:"Fundido a negro",ev:[["rec","La canoa y la ventana."],["int","Lo que esperaban en la sala."]]},
+ {title:true,t:"7:50–8:05",txt:"Próximo capítulo · El peso de una firma",ev:[["rec","Placa final. El capítulo 2 abre con el pronunciamiento del 28 de diciembre de 1838."]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pills=ev=>ev.map(([k,s])=>`<div class="ev"><span class="pill e-${k}">${EV[k]}</span><span class="src">${esc(s)}</span></div>`).join("");
+const U2=[{"t": "0:00–0:16", "plano": "Dos clips de 8 s: cabo tenso en un bolardo; agua del Paraná quieta detrás de una barcaza amarrada.", "acc": "Una mano prueba el cabo. No cede.", "voz": [], "son": "Agua mínima, madera que golpea; sin música.", "tr": "Corte por sonido del cabo.", "ev": [["cit", "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152 sobre navegación y comercio."], ["rec", "Bolardo, barcaza y mano son construcción visual."]]}, {"t": "0:16–0:32", "plano": "Dos clips de 8 s: cuero apilado bajo techo; un comerciante observa un fardo que nadie carga.", "acc": "El comerciante ata el fardo y deja el nudo a medio hacer.", "voz": [["NARRADOR", "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje."]], "son": "Cuero, soga, moscas; una nota de cuerda muy baja.", "tr": "El nudo corta a una cinta de tela.", "ev": [["cit", "Tomo 2, cap. 2, referencias a Gómez p. 152; alcance exacto sin cotejar."], ["rec", "Comerciante compuesto y gesto inventado."], ["int", "«Pesaba sobre cada viaje» sintetiza el conflicto aduanero."]]}, {"title": true, "t": "0:32–0:40", "txt": "LA DECISIÓN DE GENARO · 1. LO QUE SE RECLAMA", "ev": [["rec", "Placa tipográfica hecha en posproducción, no generada dentro del video."]]}, {"t": "0:40–0:56", "plano": "Dos clips de 8 s: levita sobria colgada en silla; Genaro se la pone de espaldas, sin espejo.", "acc": "Se detiene al abrochar un botón. Oye golpes en la puerta.", "voz": [], "son": "Tela, dos golpes secos; entra el ruido del puerto.", "tr": "Corte a la puerta.", "ev": [["rec", "Levita, botón y acción son recreación inspirada en tomo 1, cap. 12; no prueban pobreza ni aspecto real."]]}, {"t": "0:56–1:12", "plano": "Dos clips de 8 s: el capitán, solo, con gorra de época sin insignias; Genaro, solo, junto a una ventana.", "acc": "El capitán apoya una bolsa de cuero sobre la mesa. Genaro mira el peso de la bolsa.", "voz": [["CAPITÁN", "Si paso por Buenos Aires, se me va la ganancia en el camino."]], "son": "Bolsa sobre madera; agua a lo lejos.", "tr": "Corte a la bolsa.", "ev": [["fic", "Capitán compuesto, sin nombre."], ["rec", "Encuentro y diálogo inventados a partir del problema descrito en tomo 2, cap. 2."], ["cit", "Tomo 2, cap. 2, cita sin cotejar a Gómez p. 152 sobre gabelas y transbordo."]]}, {"t": "1:12–1:28", "plano": "Dos clips de 8 s: comerciante solo, mano con cuerda deshecha; Genaro escucha en silencio.", "acc": "El comerciante deja el fardo sin terminar junto a la bolsa.", "voz": [["COMERCIANTE", "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?"]], "son": "Soga raspando cuero; silencio después de la pregunta.", "tr": "Corte por mirada.", "ev": [["fic", "Comerciante compuesto, sin nombre."], ["rec", "Pregunta y gesto inventados; no se atribuyen a una persona histórica."]]}, {"t": "1:28–1:44", "plano": "Dos clips de 8 s: Genaro abre una ventana hacia el río; un barco amarrado al mismo bolardo.", "acc": "Genaro no responde enseguida. Vuelve a cerrar apenas la hoja de la ventana.", "voz": [["GENARO", "Primero voy a pedir. Todavía hay un camino para pedir."]], "son": "Bisagra, corriente leve, respiración.", "tr": "Corte al papel en mesa.", "ev": [["rec", "Frase, silencio y ventana inventados."], ["int", "La prudencia inicial se inspira en la respuesta cautelosa de junio de 1838 incluida en tomo 1, cap. 16; texto sin cotejar."]]}, {"t": "1:44–2:00", "plano": "Dos clips de 8 s: papel sin escritura legible bajo una mano; un sello se posa sin mostrar impronta.", "acc": "Genaro retira la mano antes de sellar. Una voz lee el sentido de su posición anterior.", "voz": [["NARRADOR", "Meses antes, ante Rosas, había elegido la cautela."]], "son": "Pluma depositada, patio en calma.", "tr": "Corte seco.", "ev": [["cit", "Tomo 1, cap. 16, reproduce una respuesta prudente a Rosas fechada en junio de 1838; sin cotejo del original."], ["rec", "Mano, sello y vacilación inventados."]]}, {"t": "2:00–2:16", "plano": "Dos clips de 8 s: paso de tierra con dos carros; un rollo de cuero atraviesa un umbral de madera.", "acc": "El fardo avanza, pero la barcaza del primer plano permanece amarrada.", "voz": [["NARRADOR", "En junio, Corrientes habilitó pasos de comercio hacia Brasil y el Mocoretá. El problema del río siguió."]], "son": "Ruedas, cascos; vuelve el golpe de la barcaza.", "tr": "Montaje por eco sonoro.", "ev": [["cit", "Tomo 2, cap. 2, referencia sin cotejar a Gómez p. 160 y Ley 454 del 20/6/1838."], ["int", "Persistencia del problema es lectura dramática."], ["rec", "Carros, umbral y fardo inventados."]]}, {"t": "2:16–2:32", "plano": "Dos clips de 8 s: botas húmedas de un recién llegado; Leiva, solo, se quita el sombrero en un cuarto sobrio.", "acc": "Genaro oye una voz desde fuera de campo y se vuelve.", "voz": [["NARRADOR", "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen."]], "son": "Pasos, goteo de abrigo; nada de trueno.", "tr": "Corte a Genaro.", "ev": [["rec", "Llegada de Leiva escenificada según tomo 2, cap. 1; la misión carece de fuente original en los tomos."], ["rec", "Botas húmedas, habitación y movimiento inventados."]]}, {"t": "2:32–2:48", "plano": "Dos clips de 8 s: Leiva en primer plano; Genaro en contraplano, sin compartir plano.", "acc": "Leiva deja un pliego cerrado, sin texto visible. Genaro no lo toca.", "voz": [["LEIVA", "Cullen quiere saber si todavía hay una salida entre provincias."]], "son": "Papel deslizándose; patio casi mudo.", "tr": "Corte al pliego.", "ev": [["rec", "Diálogo y gesto inventados; tomo 2, cap. 1, es la cantera narrativa, no transcripción de una entrevista."]]}, {"t": "2:48–3:04", "plano": "Dos clips de 8 s: Genaro abre el pliego sin que se lean letras; agua del río se mueve apenas con el viento.", "acc": "Se decide a contestar, pero habla mirando a Leiva, no al papel.", "voz": [["GENARO", "Un congreso. Que las provincias acuerden una constitución."]], "son": "Papel, primer soplo de viento.", "tr": "Corte al río.", "ev": [["rec", "Palabras inventadas como paráfrasis del planteo constitucional narrado en tomo 2, cap. 1."], ["int", "La constitución como salida política es eje del tomo, no cita literal comprobada."]]}, {"t": "3:04–3:20", "plano": "Dos clips de 8 s: Leiva sostiene el pliego cerrado; Genaro permanece en umbral, pequeño en cuadro.", "acc": "Leiva pregunta sin levantar la voz. Genaro tarda en responder.", "voz": [["LEIVA", "¿Y si Buenos Aires no acepta?"], ["GENARO", "Entonces sabremos qué nos dejan hacer."]], "son": "Viento contra persiana, pausa larga.", "tr": "Corte al lacre.", "ev": [["rec", "Diálogo, encuadre y pausa inventados."], ["int", "La pregunta explicita el margen de negociación, coherente con el conflicto de los tomos."]]}, {"t": "3:20–3:36", "plano": "Dos clips de 8 s: lacre puesto en una carta sin letras legibles; alforja cerrándose sobre ella.", "acc": "La carta sale de cuadro. Queda el círculo del sello en la mesa.", "voz": [], "son": "Lacre, correa; cascos fuera de campo.", "tr": "Match cut del círculo a un ojo de cerradura.", "ev": [["rec", "Carta, lacre, alforja y recorrido concretos inventados a partir de la correspondencia narrada en tomo 2, cap. 1."]]}, {"t": "3:36–3:52", "plano": "Dos clips de 8 s: alforja en manos anónimas en un interior de Entre Ríos; otro par de manos abre el cierre sin mostrar rostros.", "acc": "El sello intacto deja de estarlo fuera de cuadro. No se ve captura ni fuerza física.", "voz": [["NARRADOR", "La correspondencia fue interceptada. El encargo atribuye la intercepción a Pascual Echagüe."]], "son": "Correa, un crujido de lacre fuera de cuadro.", "tr": "Corte a papel abierto.", "ev": [["int", "Atribución a Echagüe exigida por el encargo; los dos tomos no la corroboran. Tomo 2, cap. 3, da otra versión en diálogo novelado."], ["rec", "Cadena de manos y lugar escenificados, sin atribuir los gestos a agentes históricos concretos."]]}, {"t": "3:52–4:08", "plano": "Dos clips de 8 s: mano anónima alisa el pliego abierto; otra mano acerca una vela. Ningún rostro ni texto legible.", "acc": "La llama ilumina solo el borde roto del lacre.", "voz": [["VOZ LECTORA", "Rosas consideró que convocar un congreso podía desatar una guerra civil."]], "son": "Vela, roce de papel; entra una nota grave.", "tr": "Corte al sello roto.", "ev": [["cit", "Paráfrasis, no cita literal: tomo 2, cap. 3, referencia sin cotejar a carta de Rosas a Echagüe del 23/9/1838."], ["rec", "Manos, mesa y vela inventadas. La voz lee un resumen editorial, no imita a Rosas."]]}, {"t": "4:08–4:24", "plano": "Dos clips de 8 s: el sello roto vuelve sobre la mesa de Genaro; Genaro lo recoge entre dos dedos.", "acc": "Lo deja junto al sello propio, intacto. Ambos quedan en el mismo encuadre.", "voz": [], "son": "Una gota cae en cuenco; cesa la música.", "tr": "Corte por gota a lluvia exterior.", "ev": [["rec", "Que Genaro recibiera el lacre roto de ese modo es invención; el plano expresa pérdida de reserva."], ["int", "Contraste de sellos simboliza el cambio de margen político."]]}, {"t": "4:24–4:40", "plano": "Dos clips de 8 s: un jinete de espaldas sale de Santa Fe; en un cuarto, una puerta queda abierta y una capa olvidada sobre la mesa.", "acc": "No se identifica al jinete como Cullen con rostro o vestuario fijo.", "voz": [["NARRADOR", "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo."]], "son": "Cascos que se alejan, puerta que queda abierta.", "tr": "Corte a Genaro.", "ev": [["int", "La huida con Cullen vivo es dato exigido por el encargo, no demostrado por los dos tomos consultados; tomo 2, caps. 3–4, confunde su destino."], ["rec", "Jinete, puerta, capa y noticia recibida por Genaro son recreación."], ["int", "«Perdía un apoyo» interpreta la relación política narrada en tomo 2, cap. 1."]]}, {"t": "4:40–4:56", "plano": "Un clip de 8 s y otro de 8 s: despacho de tarde. Ferré, solo en cuadro, mira el pliego sobre la mesa; contraplano de Genaro, quieto.", "acc": "Ferré no toca el pliego. Genaro tarda en contestar.", "voz": [["FERRÉ", "Podemos esperar otra respuesta."], ["GENARO", "Ya vimos qué pasó con la primera."]], "son": "Silencio de sala; el río casi inaudible.", "tr": "Corte al diputado.", "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática. Que Ferré estuviera en esta reunión no está probado por los tomos."], ["int", "La intercepción motiva el cambio de Genaro."]]}, {"t": "4:56–5:12", "plano": "Un clip de 8 s y otro de 8 s: el diputado se acerca a la mesa; primer plano de Genaro.", "acc": "El diputado se detiene a un paso del pliego.", "voz": [["DIPUTADO", "Una carta privada se puede negar. Una respuesta de la Legislatura, no."], ["GENARO", "Lo sé."]], "son": "Pasos sobre madera, una respiración.", "tr": "Corte a silencio.", "ev": [["fic", "Diputado compuesto sin nombre."], ["rec", "Diálogo inventado: distinción dramática entre correspondencia privada y acto público."], ["int", "El costo político de hacer público el reclamo es interpretación."]]}, {"t": "5:12–5:20", "plano": "Un clip de 8 s: plano a tres, cada uno en su lugar, nadie habla.", "acc": "Nadie se mueve.", "voz": [], "son": "Desde el puerto llega un golpe de madera contra el muelle.", "tr": "Corte al fardo.", "ev": [["rec", "Silencio y sonido del puerto como recordatorio de la comunidad."]]}, {"t": "5:20–5:32", "plano": "Un clip de 8 s y uno de 4 s: el fardo a medio atar en un rincón del despacho; Genaro lo mira.", "acc": "Genaro mira la soga floja del fardo.", "voz": [["GENARO", "Si callamos para protegernos, esto queda igual."]], "son": "Soga floja; el río apenas.", "tr": "Corte al pliego.", "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."], ["int", "Condensa la presión económica de tomo 2, caps. 1 y 2."]]}, {"t": "5:32–5:44", "plano": "Un clip de 8 s y uno de 4 s: la mano de Genaro empuja el pliego hacia el diputado; rostro de Genaro.", "acc": "Acerca el pliego al diputado, sin escribir ni mostrar texto.", "voz": [["GENARO", "Que responda la Legislatura. Pedimos un congreso y una constitución."]], "son": "Papel que se desliza sobre la mesa.", "tr": "Corte a la puerta.", "ev": [["rec", "Diálogo y gesto inventados; no es texto de acta."], ["int", "Reclamo constitucional tomado del eje de tomo 2, caps. 1 y 4."]]}, {"t": "5:44–5:56", "plano": "Un clip de 8 s y uno de 4 s: el diputado recoge el papel y sale; Ferré lo sigue y en el umbral se vuelve un instante hacia Genaro.", "acc": "Ferré mira a Genaro sin decir nada. Después sale.", "voz": [], "son": "Puerta que se abre; pasos de dos hombres.", "tr": "La cámara se queda.", "ev": [["rec", "Escena de la soledad de Genaro (propuesta del dueño, 28/11): diálogos y acciones son recreación dramática."]]}, {"t": "5:56–6:08", "plano": "Un clip de 8 s y uno de 4 s, cámara fija: Genaro de pie junto a la mesa, solo en el despacho.", "acc": "Parece a punto de decir algo más, pero no habla.", "voz": [], "son": "Los pasos se alejan por el corredor hasta desaparecer.", "tr": "Sin corte; entra el sonido de la ventana.", "ev": [["rec", "La soledad se expresa con la permanencia de la cámara, los pasos que se alejan y el silencio de Genaro."]]}, {"t": "6:08–6:16", "plano": "Un clip de 8 s: Genaro de perfil frente a la ventana abierta; afuera, el puerto.", "acc": "Genaro escucha. Después se dirige hacia la puerta.", "voz": [], "son": "Voces del puerto, el crujido de una embarcación, el agua.", "tr": "Corte al umbral de la sala.", "ev": [["rec", "La vida del puerto sigue sonando y recuerda a la comunidad por la que decide."]]}, {"t": "6:16–6:32", "plano": "Dos clips de 8 s: umbral de sala institucional sin multitud; tres manos depositan pliegos sin texto legible.", "acc": "Una silla se mueve fuera de cuadro. Genaro espera afuera, solo en un clip separado.", "voz": [], "son": "Sillas y pasos, sin música; corte de ambiente.", "tr": "Corte por sonido de una silla.", "ev": [["rec", "Proceso legislativo visualizado de manera no literal; sala, manos y espera son recreación."]]}, {"t": "6:32–6:48", "plano": "Dos clips de 8 s: Genaro junto al bolardo del comienzo, ahora bajo viento; un trozo de lacre roto en su palma.", "acc": "Deja caer el lacre en una caja, no en el río.", "voz": [["NARRADOR", "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería."]], "son": "Viento, agua más fuerte, caja cerrándose.", "tr": "Corte a la sala.", "ev": [["int", "La pregunta es lectura dramática, no frase histórica."], ["rec", "Bolardo, caja y gesto inventados."]]}, {"t": "6:48–7:04", "plano": "Dos clips de 8 s: papel terminado mostrado por el reverso; manos de dos representantes lo pasan hacia una mesa.", "acc": "Se oye lectura de una síntesis, sin mostrar boca ni letras.", "voz": [["VOZ LECTORA", "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución."]], "son": "Papel, sala quieta; música tenue de tensión.", "tr": "Corte al sello.", "ev": [["int", "Paráfrasis del sentido requerido por el encargo; los tomos no contienen el texto de la respuesta del 1/12/1838."], ["rec", "Lectura, manos y circulación del pliego inventadas; no se imita un documento original."]]}, {"t": "7:04–7:20", "plano": "Dos clips de 8 s: sello cae sobre lacre nuevo; Genaro espera al otro lado del umbral, sin entrar.", "acc": "El ruido del sello lo hace alzar la vista. No sonríe.", "voz": [["NARRADOR", "1 de diciembre de 1838. La Legislatura respondió a Rosas."]], "son": "Golpe del sello; se apaga la música.", "tr": "Corte al pliego cerrado.", "ev": [["int", "Fecha y destinatario dados por el encargo; no constan en los capítulos consultados de los dos tomos."], ["rec", "Sello, posición de Genaro y reacción inventados."]]}, {"t": "7:20–7:36", "plano": "Dos clips de 8 s: pliego cerrado en manos de un mensajero visto solo de espaldas; el mismo cabo del inicio se suelta del bolardo.", "acc": "La barcaza se separa apenas del muelle; no se afirma que lleve efectivamente la respuesta.", "voz": [], "son": "Cabo que corre, madera que se libera, agua más presente.", "tr": "Corte al rostro de Genaro.", "ev": [["rec", "Mensajero, cabo y barcaza son montaje simbólico; el medio real de envío no está respaldado por los tomos."], ["int", "El río pasa de bloqueo a posibilidad y riesgo."]]}, {"t": "7:36–7:52", "plano": "Dos clips de 8 s: Genaro solo en primer plano, luz natural menguante; por la ventana, el puerto que sigue trabajando.", "acc": "Oye cascos alejándose. Abre la mano: no queda lacre. Corte a negro antes de conocer respuesta.", "voz": [["GENARO", "Ahora le toca contestar."]], "son": "Cascos que se pierden; voces lejanas del puerto y el agua; negro en silencio.", "tr": "Negro directo.", "ev": [["rec", "Frase, gesto y espera inventados."], ["int", "El cierre conserva abierta la respuesta de Rosas después del acto legislativo exigido."]]}, {"title": true, "t": "7:52–8:00", "txt": "CONTINUARÁ · 2. EL PESO DE UNA FIRMA", "ev": [["rec", "Placa final en posproducción; no anticipa hechos posteriores."]]}];
+const renderUnits=(arr)=>arr.map((u,i)=>u.title?
+ `<article class="unit title"><div class="tc"><span class="n">${i+1}</span>${u.t}</div><div class="ubody">${esc(u.txt)}${pills(u.ev)}</div></article>`:
+ `<article class="unit"><div class="tc"><span class="n">${i+1}</span>${u.t}</div><div class="ubody">
+  <div class="row"><span class="k">Plano</span><span>${esc(u.plano)}</span></div>
+  <div class="row"><span class="k">Acción</span><span>${esc(u.acc)}</span></div>
+  <div class="row"><span class="k">Voz</span><div class="voice">${(u.voz&&u.voz.length)?u.voz.map(([w,l])=>`<p><span class="who">${esc(w)}</span>«${esc(l)}»</p>`).join(""):'<p class="muted">Silencio</p>'}</div></div>
+  <div class="row"><span class="k">Sonido</span><span class="muted">${esc(u.son)}</span></div>
+  <div class="row"><span class="k">Transición</span><span class="muted">${esc(u.tr)}</span></div>
+  ${pills(u.ev)}</div></article>`).join("");
+document.getElementById("units2").innerHTML=renderUnits(U2);
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on});}));
+document.getElementById("units").innerHTML=U.map((u,i)=>u.title?
+ `<article class="unit title"><div class="tc"><span class="n">${i+1}</span>${u.t}</div><div class="ubody">${esc(u.txt)}${pills(u.ev)}</div></article>`:
+ `<article class="unit"><div class="tc"><span class="n">${i+1}</span>${u.t}</div><div class="ubody">
+  <div class="row"><span class="k">Plano</span><span>${esc(u.plano)}</span></div>
+  <div class="row"><span class="k">Acción</span><span>${esc(u.acc)}</span></div>
+  <div class="row"><span class="k">Voz</span><div class="voice">${u.voz.map(([w,l])=>`<p><span class="who">${esc(w)}</span>«${esc(l)}»</p>`).join("")}</div></div>
+  <div class="row"><span class="k">Sonido</span><span class="muted">${esc(u.son)}</span></div>
+  <div class="row"><span class="k">Transición</span><span class="muted">${esc(u.tr)}</span></div>
+  ${pills(u.ev)}</div></article>`).join("");
+const tally={};U2.forEach(u=>u.ev.forEach(([k])=>tally[k]=(tally[k]||0)+1));
+document.getElementById("evcount").textContent=`${tally.doc||0} datos documentados, ${tally.cit||0} citados sin cotejar, ${(tally.rec||0)+(tally.fic||0)} recreados o ficticios`;
+
+const D=[
+ {id:"cierre",q:"¿Con qué respuesta pendiente cierra el capítulo 1?",o:[
+   ["legislatura","La respuesta de la Legislatura a Rosas (1/12/1838)","Es la que está en el borrador. Tiene fecha documentada y deja el pronunciamiento para el capítulo 2.",true],
+   ["rivera","La espera de la respuesta de Rivera","Pone el foco en la alianza. La fecha del primer contacto no está verificada."],
+   ["cullen","La noticia de la fuga de Cullen","Es más dramático, pero el cierre queda en el aislamiento y no en un reclamo."]]},
+ {id:"rosas",q:"¿Cómo aparecen Rosas y Echagüe en pantalla?",o:[
+   ["manos","Solo manos, papeles y una voz que lee sus cartas","No hay que inventarles cara ni gestos, y solo dicen lo que dicen sus cartas.",true],
+   ["citas","Actuados, pero diciendo solo frases de documentos","Tienen presencia y el texto sigue verificable. Hay que fijar sus rostros con IA a partir de retratos."],
+   ["tomo","Actuados con los monólogos del tomo 2","Es lo más teatral, pero casi todo el monólogo de Rosas en el tomo es invención (por ejemplo, «quinientos años»)."]]},
+ {id:"ferre",q:"¿Quién discute con Genaro en la escena central (unidad 14)?",o:[
+   ["ferre","Pedro Ferré y un diputado ficticio","Ferré es una figura real y central de la época. Sus palabras quedan marcadas como recreación.",true],
+   ["ficticios","Solo consejeros ficticios","No se pone en boca de nadie real lo que no dijo, pero se pierde una figura importante."],
+   ["delcarril","Ferré y Salvador María del Carril","Los dos estuvieron en la reunión de diciembre. Encaja mejor al comienzo del capítulo 2."]]},
+ {id:"compuestos",q:"¿Qué hacemos con el capitán y el comerciante del tomo 2 (Maidana y don Anselmo)?",o:[
+   ["genericos","Personajes compuestos sin nombre propio","Se ve que son ficción y no se les adjudica una vida.",true],
+   ["nombres","Conservar los nombres del tomo","Mantiene la continuidad con el libro, pero parecen personas históricas."],
+   ["narrador","Sacarlos y que lo cuente el narrador","La unidad es más corta, pero pierde la escena que muestra lo que costaba el cierre."]]},
+ {id:"narrador",q:"¿Quién narra la serie?",o:[
+   ["neutro","Una voz adulta neutral","Es la forma más clara para un público que no conoce la época.",true],
+   ["margarita","Margarita, la hermana, en 1903","Cuando dona el rizo de su hermano tiene 92 años; el hecho está documentado. Narrar desde ahí es una invención y cambia el tono."],
+   ["otra","Otra voz, a definir","Contame en la nota cuál."]]},
+ {id:"duracion",q:"¿Cuánto debe durar el capítulo 1?",o:[
+   ["8","8 minutos","Es lo que dura el borrador.",true],
+   ["6","6 minutos","Habría que sacar las unidades 6, 9 y 12."],
+   ["10","10 minutos","Hay lugar para una segunda escena de diálogo con Leiva o para la llegada de Del Carril."]]},
+ {id:"motor",q:"¿Con qué herramienta generamos el video?",o:[
+   ["higgsfield","Higgsfield (Seedance)","Está conectada acá, así que puedo preparar fichas de personaje y probar planos.",true],
+   ["otra","Otra herramienta","Decime cuál en la nota, así escribo los prompts en su formato."],
+   ["despues","Decidirlo después","Escribo prompts neutros que sirvan para cualquiera."]]},
+ {id:"siguiente",q:"¿Qué hago después de esta revisión?",o:[
+   ["fichas","Cerrar el capítulo 1: fichas de personaje y prompts por plano","Es el paso que pide la Biblia antes de generar.",true],
+   ["caps","Escribir en borrador los capítulos 2 y 3","Así la serie queda completa antes de producir."],
+   ["otraserie","Arrancar la serie Infantil o la de Jóvenes y adultos","El capítulo 1 queda como está."]]},
+ {id:"autorizacion",q:"¿Autorizás usar la cronología verificada (fuentes secundarias) además de los tomos para los tres hechos clave?",o:[
+   ["si","Sí, para esos tres hechos y para cualquier dato del guion","Se pueden afirmar la intercepción por Echagüe, la fuga de Cullen con vida y la respuesta del 1/12, citando la fuente.",true],
+   ["tres","Sí, pero solo para esos tres hechos","El resto sigue basado solo en los tomos."],
+   ["no","No, por ahora solo los tomos","Esos tres hechos se sacan del guion o se cuentan sin afirmarlos."]]},
+ {id:"apertura",q:"¿Cómo abre el capítulo (el problema, del 0:00 al 1:00)?",o:[
+   ["persona","Con una persona común afectada por el río cerrado","Por ejemplo, un peón de barraca sin jornal o una familia de barqueros (personajes compuestos). Cumple lo que pide la Brújula: el costo humano antes que la política.",true],
+   ["objetos","Con objetos, como en la v2: cabo, cuero y levita","Es elegante y barato de producir, pero más frío."],
+   ["rio","Con el Paraná vivo que se va vaciando","Un puerto con movimiento que se detiene. Es épico, pero más difícil de producir con IA."]]},
+ {id:"descubrimiento",q:"¿Cómo se entera Genaro de que interceptaron las cartas?",o:[
+   ["respuesta","Por una carta de Rosas que cita lo que solo estaba en las cartas privadas","Es un giro de thriller. La forma es inventada, pero el hecho de fondo está documentado.",true],
+   ["mensajero","Por un mensajero de Santa Fe que llega sin la carta esperada","Más sobrio; junta la intercepción con la caída de Cullen."],
+   ["eliptico","Sin mostrarlo, como en la v2","El público lo sabe antes que Genaro. Hay ironía dramática, pero menos tensión."]]},
+ {id:"final",q:"¿Qué tono tiene el cierre del capítulo 1?",o:[
+   ["colectivo","Un gesto colectivo pequeño cuando sale el pliego","Barqueros o vecinos que se quitan el sombrero junto al río. Busca el orgullo que pide la Brújula sin multitudes difíciles para la IA.",true],
+   ["intimo","Íntimo y en silencio, como en la v2","Genaro solo en el despacho, con el puerto sonando. Mucha tensión, poco orgullo."],
+   ["mixto","Primero el gesto colectivo y después Genaro solo","Junta los dos tonos, pero ocupa unos 15 segundos más."]]},
+ {id:"guarani",q:"¿Incluimos guaraní en los diálogos?",o:[
+   ["si","Sí, algunas líneas de la gente común, con subtítulos","Marca de identidad correntina. Antes hay que verificar el uso del guaraní en 1838 y conseguir una traducción cuidada.",true],
+   ["no","No, todo en castellano","Más simple de producir."],
+   ["sonido","Solo como sonido de ambiente, sin subtítulos","Se oye la lengua sin que cargue con el diálogo."]]},
+ {id:"peliculas",q:"¿Investigo escenas de las películas de referencia antes de la versión 3?",o:[
+   ["si","Sí, antes de reescribir","Analizar Lincoln, Thirteen Days, La misión y El rey y sacar recursos aplicables a 8 minutos.",true],
+   ["paralelo","Al mismo tiempo que la versión 3","Más rápido, pero la versión 3 no aprovecharía el análisis."],
+   ["no","No hace falta","Pasamos directo a la versión 3 con lo que ya hay."]]},
+ {id:"version",q:"¿Con qué versión del guion seguimos?",o:[
+   ["v2","Versión 2 de Codex","Usa más imagen, menos narrador y 58 clips de 8 segundos.",true],
+   ["mezcla","La versión 2 con escenas del borrador 1","Contame en la nota cuáles querés recuperar."],
+   ["v1","Borrador 1","Incorporando solo las correcciones históricas de la auditoría."]]},
+ {id:"valdes",q:"La carpeta «archivo-valdes-beron» está borrada pero el borrado no está guardado. ¿Fue a propósito?",o:[
+   ["si","Sí, que quede borrada","Cuando me autorices, guardo el borrado en el repositorio."],
+   ["no","No, hay que restaurarla","Cuando me autorices, la recupero del historial."],
+   ["nose","No sé, quiero ver qué tenía","Te muestro el contenido antes de hacer nada."]]}
+];
+const state={};let db=null,canWrite=true;
+const decEl=document.getElementById("dec"),banner=document.getElementById("dbstate");
+function renderDec(){
+  decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;
+   return `<article class="d${done?" done":""}" data-id="${d.id}">
+    <div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div>
+    <div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" id="o-${d.id}-${v}" data-v="${v}" aria-pressed="${s.opcion===v}" ${canWrite?"":"disabled"}><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div>
+    <label class="small muted" for="n-${d.id}">Nota (opcional)</label>
+    <textarea id="n-${d.id}" ${canWrite?"":"disabled"} placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea>
+    <div class="nrow"><button type="button" data-save="${d.id}" ${canWrite?"":"disabled"}>Guardar nota</button><span class="saved" id="s-${d.id}"></span></div>
+   </article>`}).join("");
+  const n=D.filter(d=>state[d.id]&&state[d.id].opcion).length;
+  document.getElementById("deccount").textContent=n?`${n} de ${D.length} decididas`:`${D.length} pendientes`;
+}
+const KEY="beron-decisiones-v1";
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function save(id,patch){
+  state[id]=Object.assign({},state[id],patch);
+  let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}
+  renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar en este navegador";
+}
+function resumen(){return D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+decEl.addEventListener("click",e=>{
+  const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;const nota=document.getElementById("n-"+id).value;save(id,{opcion:o.dataset.v,nota});return}
+  const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value});}
+});
+renderDec();
+banner.innerHTML='Lo que marques queda guardado en este navegador. Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> y pegámelas en el chat. <span id="copied" class="muted"></span>';
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado."}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");c.textContent="Copiado."}catch(_){c.textContent="No se pudo copiar."}ta.remove()}});
+</script>
+
+</body>
+</html>
