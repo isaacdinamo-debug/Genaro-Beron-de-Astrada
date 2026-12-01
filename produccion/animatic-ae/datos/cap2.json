@@ -73,7 +73,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Esa alforja llevaba una carta para el gobernador de Santa Fe.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u02_1.mp3",
+     "entra": 15.5,
+     "dur": 5.7208,
+     "dur_mp3": 5.7208,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 1: Leiva escribe a Cullen; cap. 3: la carta es interceptada."
+      ],
+      [
+       "rec",
+       "Alforja y chasque son escenificación."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -240,7 +260,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u02_0.mp3",
      "entra": 60.5,
      "dur": 10.2139,
-     "dur_mp3": 10.1878
+     "dur_mp3": 10.1878,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -287,7 +309,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/v3_u06_0.mp3",
      "entra": 76.5,
      "dur": 5.4596,
-     "dur_mp3": 5.4335
+     "dur_mp3": 5.4335,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "NARRADOR",
@@ -295,7 +319,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/v3_u06_1.mp3",
      "entra": 82.2917,
      "dur": 8.0196,
-     "dur_mp3": 7.9935
+     "dur_mp3": 7.9935,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -342,7 +368,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "El hijo de la viuda era ahora el gobernador de Corrientes.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u09_1.mp3",
+     "entra": 95.0,
+     "dur": 4.604,
+     "dur_mp3": 4.604,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 13: jura como gobernador."
+      ],
+      [
+       "rec",
+       "«El hijo de la viuda» es el apodo inventado del capítulo 1."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -387,7 +433,28 @@
      "archivo": "storyboard-cap2-lapiz/audio/v3_u05_0.mp3",
      "entra": 104.5,
      "dur": 9.2212,
-     "dur_mp3": 9.1951
+     "dur_mp3": 9.1951,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "TESORERO",
+     "texto": "Es todo lo que hay, gobernador. Y los sueldos vencen.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u10_1.mp3",
+     "entra": 114.2917,
+     "dur": 4.728,
+     "dur_mp3": 4.728,
+     "nueva": true,
+     "ev": [
+      [
+       "fic",
+       "Tesorero compuesto."
+      ],
+      [
+       "rec",
+       "Diálogo inventado; los tomos no dan cifras de la Tesorería."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -472,7 +539,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u07_0.mp3",
      "entra": 125.5,
      "dur": 9.5869,
-     "dur_mp3": 9.5608
+     "dur_mp3": 9.5608,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -519,7 +588,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Todo pagaba en la aduana de Buenos Aires.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u13_1.mp3",
+     "entra": 141.5,
+     "dur": 4.472,
+     "dur_mp3": 4.472,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 2: Ferré, «todo, absolutamente todo, tiene que entrar y salir por la aduana de Buenos Aires. Él cobra los impuestos»."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -564,7 +649,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u10_0.mp3",
      "entra": 147.5,
      "dur": 6.1388,
-     "dur_mp3": 6.1127
+     "dur_mp3": 6.1127,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Diputado de Santa Fe, había cruzado ríos desbordados para hacer una sola pregunta.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u14_1.mp3",
+     "entra": 154.2083,
+     "dur": 7.437,
+     "dur_mp3": 7.437,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 1: «Manuel Leiva, diputado santafesino»; «había cruzado ríos desbordados»; Cullen le pide que pregunte «cuál es ese remedio»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -642,7 +744,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u11_0.mp3",
      "entra": 167.5,
      "dur": 5.8776,
-     "dur_mp3": 5.8514
+     "dur_mp3": 5.8514,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "GENARO",
+     "texto": "Hay un remedio. Pero a Buenos Aires no le va a gustar.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u16_1.mp3",
+     "entra": 174.2083,
+     "dur": 5.836,
+     "dur_mp3": 5.836,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Paráfrasis de T2, cap. 1: «El remedio, mi amigo, no es un secreto, aunque para Rosas sea una herejía»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -689,7 +808,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u12_0.mp3",
      "entra": 183.5,
      "dur": 5.6163,
-     "dur_mp3": 5.5902
+     "dur_mp3": 5.5902,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Para Rosas, hablar de constitución era una herejía.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u17_1.mp3",
+     "entra": 190.2083,
+     "dur": 5.381,
+     "dur_mp3": 5.381,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 1: la Constitución, «para Rosas sea una herejía»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -736,7 +872,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u13_0.mp3",
      "entra": 199.5,
      "dur": 4.0751,
-     "dur_mp3": 4.049
+     "dur_mp3": 4.049,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "GENARO",
@@ -744,7 +882,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u13_1.mp3",
      "entra": 203.9167,
      "dur": 5.1461,
-     "dur_mp3": 5.12
+     "dur_mp3": 5.12,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "LEIVA",
+     "texto": "Se lo escribo a Cullen esta misma noche.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u18_1.mp3",
+     "entra": 209.7083,
+     "dur": 3.363,
+     "dur_mp3": 3.363,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Basado en T2, cap. 1: «Esa noche... Manuel Leiva se sentó a escribir»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -860,7 +1015,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Leiva escribió que el remedio existía: organizar el país.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u21_1.mp3",
+     "entra": 225.5,
+     "dur": 6.111,
+     "dur_mp3": 6.111,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 1: «Confirmó que el \"remedio\" existía y era posible»; cap. 3: «organización nacional»."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -898,7 +1069,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "En otras manos, esa carta era una prueba.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u22_1.mp3",
+     "entra": 233.5,
+     "dur": 4.16,
+     "dur_mp3": 4.16,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Por qué la carta era peligrosa: lectura a partir de T2, caps. 3 y 4."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -967,7 +1154,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Nunca llegó a Santa Fe. Viajó hacia Buenos Aires.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u24_1.mp3",
+     "entra": 244.0,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 3: la carta fue interceptada y llegó a Rosas."
+      ],
+      [
+       "rec",
+       "El recorrido por el río es escenificación."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1074,7 +1281,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Para Rosas, Cullen había escuchado demasiado.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u27_1.mp3",
+     "entra": 270.0,
+     "dur": 5.59,
+     "dur_mp3": 5.59,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 3: «Cullen... ha prestado oído a estas locuras. Por lo tanto, Cullen debe caer primero»."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1126,7 +1349,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/v6_u24_0.mp3",
      "entra": 278.5,
      "dur": 8.3592,
-     "dur_mp3": 8.3592
+     "dur_mp3": 8.3592,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "NARRADOR",
@@ -1134,7 +1359,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/v4_i6_1.mp3",
      "entra": 287.2083,
      "dur": 5.3812,
-     "dur_mp3": 5.3551
+     "dur_mp3": 5.3551,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1174,7 +1401,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Desde ese día, Genaro supo que lo leían.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u29_1.mp3",
+     "entra": 295.0,
+     "dur": 4.559,
+     "dur_mp3": 4.559,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo: la nota oficial repite palabras de la carta privada."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1205,7 +1448,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Entre dos ríos, Corrientes se quedaba sin caminos.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u30_1.mp3",
+     "entra": 302.5,
+     "dur": 4.556,
+     "dur_mp3": 4.556,
+     "nueva": true,
+     "ev": [
+      [
+       "doc",
+       "Corrientes está entre el Paraná y el Uruguay."
+      ],
+      [
+       "int",
+       "El aislamiento es lectura de T2, caps. 2 y 4."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1250,7 +1513,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u18_0.mp3",
      "entra": 308.5,
      "dur": 9.9004,
-     "dur_mp3": 9.8743
+     "dur_mp3": 9.8743,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1290,7 +1555,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Sin Cullen, Corrientes quedaba sola.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u32_1.mp3",
+     "entra": 325.0,
+     "dur": 5.6947,
+     "dur_mp3": 5.6947,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 4: Ferré, Rosas «separa a la oveja, la aísla... Eso hizo con Cullen»."
+      ],
+      [
+       "int",
+       "La soledad de Corrientes es lectura del capítulo."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1449,7 +1734,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u19_0.mp3",
      "entra": 348.5,
      "dur": 3.6571,
-     "dur_mp3": 3.631
+     "dur_mp3": 3.631,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "GENARO",
@@ -1457,7 +1744,32 @@
      "archivo": "storyboard-cap2-lapiz/audio/u19_1.mp3",
      "entra": 352.5,
      "dur": 3.3698,
-     "dur_mp3": 3.3437
+     "dur_mp3": 3.3437,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Pedro Ferré ya había gobernado Corrientes. Conocía ese precio.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u36_1.mp3",
+     "entra": 356.7917,
+     "dur": 6.093,
+     "dur_mp3": 6.093,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 7: «el Gobernador Ferré» recibe al joven Berón de Astrada."
+      ],
+      [
+       "int",
+       "«Conocía ese precio» es lectura del capítulo."
+      ],
+      [
+       "rec",
+       "Se suma al final de la escena; no cambia los diálogos de la escena de la soledad."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -1504,7 +1816,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u20_0.mp3",
      "entra": 364.5,
      "dur": 6.5306,
-     "dur_mp3": 6.5045
+     "dur_mp3": 6.5045,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "GENARO",
@@ -1512,7 +1826,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u20_1.mp3",
      "entra": 371.375,
      "dur": 2.5078,
-     "dur_mp3": 2.4816
+     "dur_mp3": 2.4816,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1597,7 +1913,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u22_0.mp3",
      "entra": 388.5,
      "dur": 6.3739,
-     "dur_mp3": 6.3478
+     "dur_mp3": 6.3478,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1644,7 +1962,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u23_0.mp3",
      "entra": 400.5,
      "dur": 6.0604,
-     "dur_mp3": 6.0343
+     "dur_mp3": 6.0343,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1753,7 +2073,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Responder en público era firmar con el nombre de toda la provincia.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u43_1.mp3",
+     "entra": 436.7917,
+     "dur": 5.2506,
+     "dur_mp3": 5.2506,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Qué significaba responder desde la Legislatura: lectura de T2, cap. 4."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1791,7 +2127,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "En Corrientes se debatía en voz alta lo que en otras provincias se callaba.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u44_1.mp3",
+     "entra": 445.0,
+     "dur": 6.4,
+     "dur_mp3": 6.4,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 4: García de Cossio, «En el resto del país, reina el silencio. Aquí, se debate. Allá, se obedece. Aquí, se legisla»."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -1836,7 +2188,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u28_0.mp3",
      "entra": 456.5,
      "dur": 8.0196,
-     "dur_mp3": 7.9935
+     "dur_mp3": 7.9935,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1883,7 +2237,9 @@
      "archivo": "storyboard-cap2-lapiz/audio/u29_0.mp3",
      "entra": 472.5,
      "dur": 5.982,
-     "dur_mp3": 5.9559
+     "dur_mp3": 5.9559,
+     "nueva": false,
+     "ev": []
     }
    ],
    "fecha": "",
@@ -1930,7 +2286,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u30_0.mp3",
      "entra": 488.5,
      "dur": 8.1241,
-     "dur_mp3": 8.098
+     "dur_mp3": 8.098,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Ya no había vuelta atrás.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u47_1.mp3",
+     "entra": 498.0,
+     "dur": 2.793,
+     "dur_mp3": 2.793,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -1970,7 +2343,23 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "La respuesta de Corrientes salió hacia Buenos Aires.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u48_1.mp3",
+     "entra": 504.7917,
+     "dur": 5.192,
+     "dur_mp3": 5.192,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "El destino lo da el encargo; el medio de envío no está en los tomos y la imagen no lo afirma."
+      ]
+     ]
+    }
+   ],
    "fecha": "",
    "placa": null,
    "sfx": []
@@ -2015,7 +2404,24 @@
      "archivo": "storyboard-cap2-lapiz/audio/u32_0.mp3",
      "entra": 514.5,
      "dur": 2.5861,
-     "dur_mp3": 2.56
+     "dur_mp3": 2.56,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Lo que Rosas contestara iba a decidir la suerte de Corrientes.",
+     "archivo": "storyboard-cap2-lapiz/audio/v2_u49_1.mp3",
+     "entra": 519.5,
+     "dur": 6.1127,
+     "dur_mp3": 6.1127,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo; anticipa T2, caps. 4 a 7."
+      ]
+     ]
     }
    ],
    "fecha": "",

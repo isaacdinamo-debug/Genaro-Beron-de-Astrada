@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-12-01T19:56:53.640415Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "ad1853c5-72d8-4759-bd3c-bfb8a2416515",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Esto es lo que le corresponde, señora, saldadas las deudas.",
+      "sample_rate": 44100,
+      "speaker": "S_lo2P3AEZ1",
+      "speech_rate": 0,
+      "voice": {
+        "age": "old",
+        "gender": "male",
+        "id": "d9d5c263-f84e-4752-97b5-3750fcc6fd2f",
+        "name": "Alistair",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/1da70cb9-bc0e-4ad4-b812-6e715cb94d6c.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/8341359f-a2ba-4a53-80cd-a7447c41b218.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/9a711dc2-cd65-49ea-ad9e-97275be1c16c.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "d9d5c263-f84e-4752-97b5-3750fcc6fd2f",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261201_195653_ad1853c5-72d8-4759-bd3c-bfb8a2416515.mp3",
+    "status": "completed"
+  }
+]

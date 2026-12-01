@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-12-01T19:56:24.265684Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "453942cd-3566-4c5a-b7ee-b1de2f28ef94",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Tu padre estaría orgulloso de vos.",
+      "sample_rate": 44100,
+      "speaker": "S_hYDIvYP82",
+      "speech_rate": -5,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "female",
+        "id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+        "name": "Marisol",
+        "source": "https://cdn.higgsfield.ai/audio_voice/e64e0720-9d99-4873-aae5-7d86a803246c.wav",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://cdn.higgsfield.ai/audio_voice/09b5c6b2-1992-459c-804a-f5f5449dfd15.webp",
+        "type": "preset",
+        "waveform_url": "https://cdn.higgsfield.ai/audio_voice/18584279-babb-4bad-be21-205272061dae.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "75e72cd5-011b-4130-a474-e8b1ab341f04",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261201_195624_453942cd-3566-4c5a-b7ee-b1de2f28ef94.mp3",
+    "status": "completed"
+  }
+]

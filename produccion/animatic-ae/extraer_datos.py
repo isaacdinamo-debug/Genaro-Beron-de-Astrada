@@ -11,7 +11,7 @@ Lee los <script> de:
 y reproduce exactamente el reloj del reproductor del storyboard:
   · cada unidad dura max(dur, LEAD + Σ(voz + GAP) − GAP + TAIL) (se estira si la voz no entra);
   · la primera línea de voz entra a LEAD = 0,5 s del comienzo de la unidad y las siguientes
-    después de GAP = 0,35 s;
+    después de GAP = 0,35 s; una línea con `at` (voces v2) no entra antes de ese segundo;
   · si la unidad tiene varios cuadros, se reparten el tiempo en partes iguales o según `w`
     (el raccord de 3 cuadros usa 25/37,5/37,5 %);
   · la fecha aparece a 0,9 s de empezar la unidad;
@@ -94,16 +94,31 @@ def pesos(u):
     return [1.0 / n] * n
 
 
+def dur_linea(v):
+    return v.get('dur') or max(1.5, len(v['txt']) / 13)
+
+
+def arranques(u):
+    """Segundo de entrada de cada línea dentro de la unidad (como lineStarts() del storyboard):
+    en orden, la primera a LEAD y las demás GAP después de la anterior, nunca antes de su `at`."""
+    out, t, prev = [], LEAD, None
+    for v in u['voz']:
+        if prev is not None:
+            t = prev + GAP
+        if v.get('at') is not None:
+            t = max(t, v['at'])
+        out.append(t)
+        prev = t + dur_linea(v)
+    return out
+
+
 def unidades(data, base):
     out, t = [], 0.0
     avisos = []
     for u in data:
-        a = LEAD
-        for v in u['voz']:
-            a += (v.get('dur') or max(1.5, len(v['txt']) / 13)) + GAP
-        if u['voz']:
-            a += TAIL - GAP
-        D = max(u['dur'], a if u['voz'] else 0)
+        st = arranques(u)
+        a = (st[-1] + dur_linea(u['voz'][-1]) + TAIL) if u['voz'] else 0
+        D = max(u['dur'], a)
         ini, fin = snap(t), snap(t + D)
         if D > u['dur'] + 0.2:
             avisos.append(f"unidad {u['n']}: se estira de {u['dur']} s a {D:.2f} s por la voz")
@@ -120,16 +135,16 @@ def unidades(data, base):
             if cuadros:
                 cuadros[-1]['sale'] = fin
         # voces
-        voces, tv = [], t + LEAD
+        voces = []
         for k, v in enumerate(u['voz']):
-            d = v.get('dur') or max(1.5, len(v['txt']) / 13)
+            d = dur_linea(v)
+            tv = t + st[k]
             f = os.path.join(base, v['file']) if v.get('file') else None
             real = dur_real(f) if f else None
             if real and abs(real - d) > 0.1:
                 avisos.append(f"unidad {u['n']}, línea {k}: el HTML dice {d:.2f} s y el MP3 dura {real:.2f} s")
             voces.append(dict(quien=v['who'], texto=v['txt'], archivo=rel(f), entra=snap(tv), dur=round(d, 4),
-                              dur_mp3=round(real, 4) if real else None))
-            tv += d + GAP
+                              dur_mp3=round(real, 4) if real else None, nueva=bool(v.get('v2')), ev=v.get('ev') or []))
         un = dict(n=u['n'], tc=u['t'], acto=u.get('act', ''), plano=u.get('plano', ''), accion=u.get('acc', ''),
                   sonido=u.get('son', ''), tr=u.get('tr', ''), entra=ini, sale=fin, dur=round(fin - ini, 4),
                   dur_escaleta=u['dur'], transicion=transicion(u.get('tr'), u.get('final')),

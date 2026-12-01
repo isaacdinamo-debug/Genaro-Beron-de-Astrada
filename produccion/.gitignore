@@ -7,3 +7,7 @@ animatic-ae/Beron_animatic.aep registros/
 
 # Paquetes entregables (pesan demasiado para GitHub; se rehacen con animatic-ae/empaquetar.mjs)
 entregables/
+
+# Exportaciones del dueño con música (pesadas, quedan solo en esta computadora)
+animatic-ae/WhatsApp Video *.mp4
+__pycache__/

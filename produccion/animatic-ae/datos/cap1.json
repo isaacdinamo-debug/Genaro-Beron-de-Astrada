@@ -35,7 +35,38 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Juan Genaro Berón de Astrada, gobernador de Corrientes.",
+     "archivo": "storyboard-flashback/audio/v2_u01_1.mp3",
+     "entra": 4.5,
+     "dur": 4.6498,
+     "dur_mp3": 4.6498,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 7: en Pago Largo es «el Gobernador» que manda el centro del ejército correntino."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Había salido a pelear contra el poder de Rosas.",
+     "archivo": "storyboard-flashback/audio/v2_u01_2.mp3",
+     "entra": 9.5833,
+     "dur": 4.08,
+     "dur_mp3": 4.08,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, prólogo y cap. 4: la guerra de Corrientes contra Rosas; T2, cap. 7: «el rojo de la tiranía»."
+      ]
+     ]
+    }
+   ],
    "fecha": "31 de marzo de 1839 · Pago Largo",
    "placa": null,
    "sfx": []
@@ -80,7 +111,9 @@
      "archivo": "storyboard-flashback/audio/u02_0.mp3",
      "entra": 15.5,
      "dur": 3.6571,
-     "dur_mp3": 3.6571
+     "dur_mp3": 3.6571,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "GENARO",
@@ -88,7 +121,39 @@
      "archivo": "storyboard-flashback/audio/u02_1.mp3",
      "entra": 19.5,
      "dur": 5.6686,
-     "dur_mp3": 5.6686
+     "dur_mp3": 5.6686,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Fue su última orden.",
+     "archivo": "storyboard-flashback/audio/v2_u02_1.mp3",
+     "entra": 26.5833,
+     "dur": 2.163,
+     "dur_mp3": 2.163,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 7: «¡Es la última orden que te doy!», dice a Silva."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Su ejército ya se había deshecho alrededor de él.",
+     "archivo": "storyboard-flashback/audio/v2_u02_2.mp3",
+     "entra": 29.5833,
+     "dur": 5.6947,
+     "dur_mp3": 5.6947,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 7: «El ejército se desmoronó»; quedan los granaderos como «una última isla celeste»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -204,7 +269,27 @@
      "texto": ""
     }
    ],
-   "voces": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Muchos años antes, esos mismos ojos eran los de un chico de siete años.",
+     "archivo": "storyboard-flashback/audio/v2_u05_1.mp3",
+     "entra": 78.0,
+     "dur": 7.189,
+     "dur_mp3": 7.189,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3: Genaro tiene 7 años cuando muere su padre."
+      ],
+      [
+       "rec",
+       "El raccord de mirada es invención de montaje."
+      ]
+     ]
+    }
+   ],
    "fecha": "Corrientes · hacia 1811",
    "placa": null,
    "sfx": []
@@ -249,7 +334,9 @@
      "archivo": "storyboard-flashback/audio/u06_0.mp3",
      "entra": 90.5,
      "dur": 2.9518,
-     "dur_mp3": 2.9518
+     "dur_mp3": 2.9518,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "JUAN VICENTE",
@@ -257,7 +344,88 @@
      "archivo": "storyboard-flashback/audio/u06_1.mp3",
      "entra": 93.7917,
      "dur": 4.049,
-     "dur_mp3": 4.049
+     "dur_mp3": 4.049,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Su padre, Juan Vicente, era un hombre de campo.",
+     "archivo": "storyboard-flashback/audio/v2_u06_1.mp3",
+     "entra": 99.5833,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 1: «un hombre de campo dedicado y padre amoroso», en su chacra, entre sus caballos."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Sus mejores caballos iban para el ejército del general Belgrano.",
+     "archivo": "storyboard-flashback/audio/v2_u06_2.mp3",
+     "entra": 105.4167,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, caps. 1 y 2: «Papá va a dar nuestros mejores caballos al ejército del General Belgrano»."
+      ],
+      [
+       "rec",
+       "La donación está solo en el tomo 1, que mezcla datos y diálogos ficticios; el storyboard ya la marca como recreación (decisión 4)."
+      ]
+     ]
+    },
+    {
+     "quien": "JUAN VICENTE",
+     "texto": "Ellos pelean por todos nosotros.",
+     "archivo": "storyboard-flashback/audio/v2_u06_3.mp3",
+     "entra": 111.2083,
+     "dur": 4.049,
+     "dur_mp3": 4.049,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 1: «El General Belgrano está luchando por nosotros, por la libertad de todos los hombres»."
+      ]
+     ]
+    },
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "Entonces que sean los más rápidos.",
+     "archivo": "storyboard-flashback/audio/v2_u06_4.mp3",
+     "entra": 115.5833,
+     "dur": 2.646,
+     "dur_mp3": 2.646,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 1: «¡Quiero que nuestros caballos sean los más rápidos y fuertes para el General Belgrano!»."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Eran los años de la Revolución de Mayo.",
+     "archivo": "storyboard-flashback/audio/v2_u06_5.mp3",
+     "entra": 120.0,
+     "dur": 3.004,
+     "dur_mp3": 3.004,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, introducción: Genaro vive de chico la Revolución de Mayo de 1810."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -304,7 +472,9 @@
      "archivo": "storyboard-flashback/audio/u07_0.mp3",
      "entra": 130.5,
      "dur": 3.7878,
-     "dur_mp3": 3.7878
+     "dur_mp3": 3.7878,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "GENARO NIÑO",
@@ -312,7 +482,69 @@
      "archivo": "storyboard-flashback/audio/u07_1.mp3",
      "entra": 134.625,
      "dur": 3.6571,
-     "dur_mp3": 3.6571
+     "dur_mp3": 3.6571,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "La enfermedad lo tomó por sorpresa.",
+     "archivo": "storyboard-flashback/audio/v2_u07_1.mp3",
+     "entra": 139.5,
+     "dur": 4.6498,
+     "dur_mp3": 4.6498,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3: «la enfermedad que había tomado por sorpresa a Juan Vicente lo confinaba a su lecho»."
+      ]
+     ]
+    },
+    {
+     "quien": "JUAN VICENTE",
+     "texto": "La libertad es más que una palabra, Genaro.",
+     "archivo": "storyboard-flashback/audio/v2_u07_2.mp3",
+     "entra": 144.5,
+     "dur": 4.911,
+     "dur_mp3": 4.911,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 3: «La libertad, la igualdad... son más que palabras, son principios por los que vale la pena luchar»."
+      ]
+     ]
+    },
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "Te lo prometo.",
+     "archivo": "storyboard-flashback/audio/v2_u07_3.mp3",
+     "entra": 150.5,
+     "dur": 1.474,
+     "dur_mp3": 1.474,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 3: «Papá, te prometo... te prometo que seré un hombre de bien»."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Genaro tenía siete años. En la casa quedaban su madre y sus hermanas.",
+     "archivo": "storyboard-flashback/audio/v2_u07_4.mp3",
+     "entra": 157.0,
+     "dur": 6.1127,
+     "dur_mp3": 6.1127,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3: 7 años; «Seré fuerte por mamá y mis hermanitas»."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -352,7 +584,39 @@
      "archivo": "storyboard-flashback/audio/u08_0.mp3",
      "entra": 185.5,
      "dur": 2.351,
-     "dur_mp3": 2.351
+     "dur_mp3": 2.351,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "En aquella Corrientes, una viuda con deudas podía perderlo todo.",
+     "archivo": "storyboard-flashback/audio/v2_u08_1.mp3",
+     "entra": 189.5833,
+     "dur": 6.038,
+     "dur_mp3": 6.038,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo a partir de T1, cap. 3 («Las deudas que tenía han puesto en peligro todo lo que poseíamos»). No es un dato jurídico."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "María Paula Camelo quedó sola frente a los reclamos.",
+     "archivo": "storyboard-flashback/audio/v2_u08_2.mp3",
+     "entra": 197.0,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 2 (su nombre) y cap. 3 (el juicio de reclamo de deudas)."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -399,7 +663,107 @@
      "archivo": "storyboard-flashback/audio/u09_0.mp3",
      "entra": 210.5,
      "dur": 3.8139,
-     "dur_mp3": 3.8139
+     "dur_mp3": 3.8139,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "El reclamo más duro vino de su propio hijastro.",
+     "archivo": "storyboard-flashback/audio/v2_u09_1.mp3",
+     "entra": 215.5833,
+     "dur": 4.2318,
+     "dur_mp3": 4.2318,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3, nota: «al reclamo se sumó su hijastro»."
+      ],
+      [
+       "int",
+       "«El más duro» es lectura del capítulo."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Ella le pidió un arreglo. Él no quiso oírla y le hizo juicio.",
+     "archivo": "storyboard-flashback/audio/v2_u09_2.mp3",
+     "entra": 220.5833,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3, nota: «rechazó un pedido de conciliación y arreglo, no le quiso oír y le entabló demanda»."
+      ]
+     ]
+    },
+    {
+     "quien": "ACREEDOR",
+     "texto": "Son órdenes, señora. La deuda es la deuda.",
+     "archivo": "storyboard-flashback/audio/v2_u09_3.mp3",
+     "entra": 229.5,
+     "dur": 5.433,
+     "dur_mp3": 5.433,
+     "nueva": true,
+     "ev": [
+      [
+       "fic",
+       "Acreedor compuesto: uno de los hombres que se llevan los muebles."
+      ],
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Llévense la mesa. La casa no.",
+     "archivo": "storyboard-flashback/audio/v2_u09_4.mp3",
+     "entra": 235.2917,
+     "dur": 4.17,
+     "dur_mp3": 4.17,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Inspirada en T1, cap. 3: «estoy luchando para mantener nuestra casa y asegurarnos un techo»."
+      ]
+     ]
+    },
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "¿Qué más se van a llevar?",
+     "archivo": "storyboard-flashback/audio/v2_u09_5.mp3",
+     "entra": 240.5,
+     "dur": 4.049,
+     "dur_mp3": 4.049,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Nada que no podamos perder, hijo.",
+     "archivo": "storyboard-flashback/audio/v2_u09_6.mp3",
+     "entra": 245.0,
+     "dur": 1.985,
+     "dur_mp3": 1.985,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -439,7 +803,54 @@
      "archivo": "storyboard-flashback/audio/u10_0.mp3",
      "entra": 260.5,
      "dur": 7.2882,
-     "dur_mp3": 7.2882
+     "dur_mp3": 7.2882,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Le escribió al alcalde para defender lo poco que quedaba.",
+     "archivo": "storyboard-flashback/audio/v2_u10_1.mp3",
+     "entra": 269.0,
+     "dur": 5.477,
+     "dur_mp3": 5.477,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3, nota: «su mamá escribió al alcalde de la ciudad, en un juicio de reclamo de deudas»."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Era su palabra contra la de los acreedores, en un juicio que recién empezaba.",
+     "archivo": "storyboard-flashback/audio/v2_u10_2.mp3",
+     "entra": 275.5,
+     "dur": 7.549,
+     "dur_mp3": 7.549,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo; el tomo da el juicio, no su desarrollo."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Para una mujer sola, cada papel era una batalla.",
+     "archivo": "storyboard-flashback/audio/v2_u10_3.mp3",
+     "entra": 285.0,
+     "dur": 5.6947,
+     "dur_mp3": 5.6947,
+     "nueva": true,
+     "ev": [
+      [
+       "int",
+       "Lectura del capítulo."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -486,7 +897,9 @@
      "archivo": "storyboard-flashback/audio/u11_0.mp3",
      "entra": 310.5,
      "dur": 3.4482,
-     "dur_mp3": 3.4482
+     "dur_mp3": 3.4482,
+     "nueva": false,
+     "ev": []
     },
     {
      "quien": "MARÍA PAULA",
@@ -494,7 +907,69 @@
      "archivo": "storyboard-flashback/audio/u11_1.mp3",
      "entra": 314.2917,
      "dur": 5.7208,
-     "dur_mp3": 5.7208
+     "dur_mp3": 5.7208,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Tu padre estaría orgulloso de vos.",
+     "archivo": "storyboard-flashback/audio/v2_u11_1.mp3",
+     "entra": 321.5,
+     "dur": 4.692,
+     "dur_mp3": 4.692,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 3: «Tu padre estaría tan orgulloso»."
+      ]
+     ]
+    },
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "Cuando crezca, no nos va a faltar nada.",
+     "archivo": "storyboard-flashback/audio/v2_u11_2.mp3",
+     "entra": 326.5833,
+     "dur": 2.9257,
+     "dur_mp3": 2.9257,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 3: «Cuando crezca, lucharé para que nunca nos falte nada. Te lo prometo»."
+      ]
+     ]
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Prometeme que vas a estudiar.",
+     "archivo": "storyboard-flashback/audio/v2_u11_3.mp3",
+     "entra": 330.5,
+     "dur": 3.7878,
+     "dur_mp3": 3.7878,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Abrevia a T1, cap. 3: «Prométeme que tomarás en serio tus estudios»."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Años después, esa promesa lo llevaría a estudiar a Buenos Aires.",
+     "archivo": "storyboard-flashback/audio/v2_u11_4.mp3",
+     "entra": 336.0,
+     "dur": 5.532,
+     "dur_mp3": 5.532,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 5: a los diecisiete años parte hacia Buenos Aires."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -541,7 +1016,100 @@
      "archivo": "storyboard-flashback/audio/u12_0.mp3",
      "entra": 360.5,
      "dur": 6.1127,
-     "dur_mp3": 6.1127
+     "dur_mp3": 6.1127,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "FUNCIONARIO",
+     "texto": "Esto es lo que le corresponde, señora, saldadas las deudas.",
+     "archivo": "storyboard-flashback/audio/v2_u12_1.mp3",
+     "entra": 368.0,
+     "dur": 5.12,
+     "dur_mp3": 5.12,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3, nota: «le fueron entregados después de saldar las deudas»."
+      ],
+      [
+       "fic",
+       "Funcionario compuesto."
+      ],
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Son los santos de la casa.",
+     "archivo": "storyboard-flashback/audio/v2_u12_2.mp3",
+     "entra": 373.5,
+     "dur": 3.165,
+     "dur_mp3": 3.165,
+     "nueva": true,
+     "ev": [
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Un nicho con tres imágenes: Santa Ana, San Sebastián y San Lorenzo. Algo de ropa. Unos pocos muebles.",
+     "archivo": "storyboard-flashback/audio/v2_u12_3.mp3",
+     "entra": 378.0,
+     "dur": 8.751,
+     "dur_mp3": 8.751,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3, nota: «un nicho con tres imágenes (Santa Ana, San Sebastián y San Lorenzo), ropas y algunos muebles»."
+      ]
+     ]
+    },
+    {
+     "quien": "VECINO",
+     "texto": "Dios la acompañe, señora.",
+     "archivo": "storyboard-flashback/audio/v2_u12_4.mp3",
+     "entra": 388.5,
+     "dur": 2.058,
+     "dur_mp3": 2.058,
+     "nueva": true,
+     "ev": [
+      [
+       "fic",
+       "Vecino compuesto (el que se quita el sombrero)."
+      ],
+      [
+       "rec",
+       "Diálogo inventado."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Genaro tenía casi diez años. No iba a olvidar lo que había visto.",
+     "archivo": "storyboard-flashback/audio/v2_u12_5.mp3",
+     "entra": 392.5,
+     "dur": 6.1388,
+     "dur_mp3": 6.1388,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 3: el pleito dura dos años y medio desde que él tiene 7."
+      ],
+      [
+       "int",
+       "Que no lo olvidara es lectura del capítulo."
+      ]
+     ]
     }
    ],
    "fecha": "",
@@ -611,7 +1179,43 @@
      "archivo": "storyboard-flashback/audio/u14_0.mp3",
      "entra": 460.5,
      "dur": 3.2131,
-     "dur_mp3": 3.2131
+     "dur_mp3": 3.2131,
+     "nueva": false,
+     "ev": []
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Años después, ese chico iba a gobernar Corrientes.",
+     "archivo": "storyboard-flashback/audio/v2_u14_1.mp3",
+     "entra": 465.5,
+     "dur": 5.355,
+     "dur_mp3": 5.355,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T1, cap. 13 (jura como gobernador) y T2."
+      ]
+     ]
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "Y a morir en Pago Largo por lo que su padre le había enseñado.",
+     "archivo": "storyboard-flashback/audio/v2_u14_2.mp3",
+     "entra": 471.2917,
+     "dur": 6.1127,
+     "dur_mp3": 6.1127,
+     "nueva": true,
+     "ev": [
+      [
+       "cit",
+       "T2, cap. 7: muere en Pago Largo."
+      ],
+      [
+       "int",
+       "El lazo con lo que le enseñó su padre es la lectura del tomo 1, cap. 1, y del capítulo."
+      ]
+     ]
     }
    ],
    "fecha": "",

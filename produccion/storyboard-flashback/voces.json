@@ -1,9 +1,15 @@
-{"modelo":"seed_audio (Seed Audio 1.0), voice_type preset, mp3 44.1 kHz",
- "NARRADOR":"Emmett 3c7d32be-0182-5c5e-aa6a-663409bfbb26 (reutilizada; speech_rate -5/-10)",
- "GENARO":"Caspian ef70cc83-3015-4bad-9359-0ea968c43ec0 (reutilizada; speech_rate -10)",
- "SILVA":"Andre f1e8226e-2248-4d5f-b43c-0a79e9949dbf",
- "GENARO NIÑO":"Leo 73a45c18-0c56-4642-a61e-f6b303f8ded1",
- "JUAN VICENTE":"Gideon 1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5 (en la cama: speech_rate -10, rehecha; la -30 quedaba arrastrada)",
- "MARÍA PAULA":"Marisol 75e72cd5-011b-4130-a474-e8b1ab341f04",
- "VOZ DE MARÍA PAULA":"Marisol, speech_rate -20",
- "imagen":"gpt_image_2, quality medium, 2k, 16:9 (fichas 3:4), web en escala de grises 1600 px"}
+{
+ "modelo": "seed_audio (Seed Audio 1.0), voice_type preset, mp3 44.1 kHz",
+ "NARRADOR": "Emmett 3c7d32be-0182-5c5e-aa6a-663409bfbb26 (reutilizada; speech_rate -5/-10)",
+ "GENARO": "Caspian ef70cc83-3015-4bad-9359-0ea968c43ec0 (reutilizada; speech_rate -10)",
+ "SILVA": "Andre f1e8226e-2248-4d5f-b43c-0a79e9949dbf",
+ "GENARO NIÑO": "Leo 73a45c18-0c56-4642-a61e-f6b303f8ded1",
+ "JUAN VICENTE": "Gideon 1ad38ba4-9cc4-4f2f-9fde-b0fefdf67ae5 (en la cama: speech_rate -10, rehecha; la -30 quedaba arrastrada)",
+ "MARÍA PAULA": "Marisol 75e72cd5-011b-4130-a474-e8b1ab341f04",
+ "VOZ DE MARÍA PAULA": "Marisol, speech_rate -20",
+ "imagen": "gpt_image_2, quality medium, 2k, 16:9 (fichas 3:4), web en escala de grises 1600 px",
+ "ACREEDOR": "Bob ca12fd00-218c-5198-b10c-7d36e768c12c (voces v2; la misma del capitán del cap. 2)",
+ "FUNCIONARIO": "Alistair d9d5c263-f84e-4752-97b5-3750fcc6fd2f (voces v2; la misma del diputado del cap. 2)",
+ "VECINO": "Arthur 30fc8796-ceb6-4a66-b3a7-4a145ef7f346 (voces v2; speech_rate -5)",
+ "voces v2": "Líneas nuevas en audio/v2_uNN_k.mp3, generadas con animatic-ae/voces-v2/generar.py; silencio final recortado (originales en audio/raw/*_original.mp3)"
+}

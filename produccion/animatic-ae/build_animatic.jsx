@@ -300,6 +300,19 @@
       }
     }
 
+    // 3b) pista vacía para la música del dueño: un segundo de silencio en bucle, todo el capítulo
+    var mf = File(sfxRuta(D, 'silencio_1s').charAt(0) === '/' ? sfxRuta(D, 'silencio_1s') : abs(sfxRuta(D, 'silencio_1s')));
+    if (mf.exists) {
+      var mu = app.project.importFile(new ImportOptions(mf));
+      mu.parentFolder = fAud;
+      mu.name = 'MÚSICA (del dueño) · silencio para reemplazar';
+      mu.mainSource.loop = Math.ceil(D.duracion) + 1;
+      var ml = comp.layers.add(mu);
+      ml.startTime = 0; ml.outPoint = D.duracion;
+      ml.name = 'MÚSICA (del dueño)';
+      ml.moveToEnd();
+    } else log('⚠ falta sfx/silencio_1s.wav: no se armó la pista «MÚSICA (del dueño)»');
+
     // 4) marcadores y guía
     for (i = 0; i < U.length; i++) {
       var resumen = U[i].placa ? 'Placa: ' + U[i].placa.titulo : U[i].plano;

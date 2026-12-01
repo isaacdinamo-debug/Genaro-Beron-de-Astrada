@@ -126,3 +126,24 @@ original de alta resolución), los MP4 en `Render/`, los scripts y datos en `Scr
 (copia en `animatic-ae/LEEME_entregable.txt`). Antes de comprimir, copia el paquete a una carpeta
 temporal, esconde el original y abre la copia en After Effects: si un recurso falta o apunta fuera
 de la copia, no sigue. Las fuentes (Baskerville y Helvetica Neue de macOS) no se incluyen por licencia.
+
+## Voces v2 (1/12/2026)
+
+Ronda de voces que lleva cada capítulo de 12 % y 27 % de tiempo con voz a 47 % (cap. 1: +36 líneas;
+cap. 2: +21), sin tocar el montaje ni las duraciones. Todo está en `voces-v2/`:
+
+| Archivo | Qué hace |
+|---|---|
+| `voces-v2/lineas.py` | Las líneas nuevas: unidad, segundo de entrada (`at`), quién, texto y evidencia en los tomos. |
+| `voces-v2/generar.py` | Las genera con `seed_audio` en Higgsfield (0,5 créditos por línea) con la voz de cada personaje. `--plan` muestra qué haría; `--rehacer <id>` rehace una. |
+| `voces-v2/recortar.py` | Recorta el silencio final que deja seed_audio (el original queda en `audio/raw/*_original.mp3`). |
+| `voces-v2/encajar.py` | Mide los MP3, comprueba que ninguna unidad se estire y, con `--escribir`, agrega las líneas a los dos `index.html` (las versiones anteriores quedaron como `index-voces-v1.html`). |
+| `voces-v2/pagina.py` | Arma `revision/voces-v2.html`: cada línea con su audio, su evidencia y los botones Va / Cambiar / Sacar. |
+
+Para cambiar una línea: editala en `lineas.py`, `generar.py --rehacer <id>`, `recortar.py`,
+`encajar.py --escribir`, `pagina.py` y `node animatic-ae/armar.mjs`.
+
+Las líneas nuevas llevan `at`: no entran antes de ese segundo de la unidad (el reproductor del
+storyboard y `extraer_datos.py` lo respetan). Cada composición tiene además una capa de audio
+**«MÚSICA (del dueño)»**: un segundo de silencio en bucle que dura todo el capítulo, para reemplazarlo
+con la música (Alt/Opción + arrastrar el archivo sobre la capa) o pegarla en una capa nueva.

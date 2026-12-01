@@ -83,15 +83,16 @@ const copiar = () => {
       for (const q of u.cuadros) q.img = img(q.img, id);
       for (const v of u.voces) if (v.archivo) v.archivo = poner(v.archivo, `${id}/audio`);
     }
+    D.sfx_archivos = {silencio_1s: poner('animatic-ae/sfx/silencio_1s.wav', `${id}/audio`)};
     if (D.finales) {
       const e = D.finales.entrada;
       e.img = img(e.img, id);
       e.audio = poner(e.audio, `${id}/audio`);
       for (const f of Object.values(D.finales.finales)) for (const s of f.secuencia) if (s.img) s.img = img(s.img, id);
-      D.sfx_archivos = {
+      Object.assign(D.sfx_archivos, {
         tambor: poner('animatic-ae/sfx/tambor.wav', 'cap2/audio'),
         pluma: poner('animatic-ae/sfx/pluma.wav', 'finales_cap2/B'),
-      };
+      });
     }
     D.origen_paquete = 'Rutas relativas a la carpeta del paquete (generado por animatic-ae/empaquetar.mjs).';
     fs.writeFileSync(path.join(PKG, 'Scripts', 'datos', `${id}.json`), JSON.stringify(D, null, 1));

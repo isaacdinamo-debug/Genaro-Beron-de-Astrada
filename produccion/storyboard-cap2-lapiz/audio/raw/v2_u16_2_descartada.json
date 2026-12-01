@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-12-01T19:57:52.53056Z",
+    "display_name": "Seed Audio 1.0",
+    "id": "5339bb4c-d51a-4add-aa9a-79bcad4bf144",
+    "job_type": "seed_audio",
+    "min_result_url": null,
+    "params": {
+      "batch_size": 1,
+      "expression_intensity": 5,
+      "format": "mp3",
+      "loudness_rate": 0,
+      "mood": 0,
+      "pitch_rate": 0,
+      "prompt": "Para eso vine.",
+      "sample_rate": 44100,
+      "speaker": "S_1EbFZzEZ1",
+      "speech_rate": 0,
+      "voice": {
+        "age": "middle_aged",
+        "gender": "male",
+        "id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+        "name": "Vlad",
+        "source": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice_preset/preview/55118fe8-5390-4bb2-b0d4-9fef14d91f2b.mp3",
+        "supported_models": [
+          "elevenlabs",
+          "minimax",
+          "seed_speech",
+          "qwen_audio"
+        ],
+        "thumbnail_url": "https://d1xarpci4ikg0w.cloudfront.net/audio_voice/thumbnail/2416f3cc-7f62-4546-ae33-819e87be39ef.webp",
+        "type": "preset",
+        "waveform_url": "https://d1xarpci4ikg0w.cloudfront.net/waveform/7b15e5bb-9b45-4130-992e-991c618e578f.json"
+      },
+      "voice_as_reference": false,
+      "voice_id": "e5666b9c-99a2-4fac-8b4e-abee078b186d",
+      "voice_type": "preset"
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261201_195752_5339bb4c-d51a-4add-aa9a-79bcad4bf144.mp3",
+    "status": "completed"
+  }
+]
