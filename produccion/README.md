@@ -12,6 +12,7 @@ Todas las páginas son HTML local: se abren con doble clic en el navegador.
 | `storyboard-flashback/` | Storyboard a lápiz con voces del cap. 1 en flashback |
 | `storyboard-cap2-lapiz/` | Storyboard a lápiz con voces del cap. 2, «Lo que se reclama». `index.html` es la versión 7, con tres finales; las versiones anteriores están en `index-v*.html` |
 | `cap2-metaforas/`, `cap2-rosas/` | Propuestas visuales del cap. 2 |
+| `storyboard-pdf/` | [Storyboard y guion de los caps. 1 y 2 en PDF](storyboard-pdf/Storyboard_La_decision_de_Genaro_caps1-2.pdf) (A4 apaisado, con los finales B y C en anexo). Se regenera con `python3 storyboard-pdf/generar.py` desde los datos del animatic y los storyboards |
 | `storyboard-cap1/` | Primer storyboard, en color, de la versión cronológica |
 | `vestuario/` | Página de vestuario y fisonomía con retratos de referencia |
 | `investigacion/` | Dossier de hechos, investigación de vestuario y Brújula creativa (copias al 30/11/2026) |

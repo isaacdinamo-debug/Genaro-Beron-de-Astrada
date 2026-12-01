@@ -23,7 +23,7 @@ Archivo de trabajo del proyecto sobre Genaro Berón de Astrada: los libros de ba
 
 ## Producción, lo principal
 
-- Guion completo de los capítulos 1 y 2: [produccion/guion/Guion_La_decision_de_Genaro_caps1-2.pdf](produccion/guion/Guion_La_decision_de_Genaro_caps1-2.pdf)
+- Storyboard y guion de los capítulos 1 y 2 (PDF): [produccion/storyboard-pdf/Storyboard_La_decision_de_Genaro_caps1-2.pdf](produccion/storyboard-pdf/Storyboard_La_decision_de_Genaro_caps1-2.pdf)
 - Storyboard a lápiz del capítulo 1, «El hijo de la viuda»: [produccion/storyboard-flashback/index.html](produccion/storyboard-flashback/index.html)
 - Storyboard a lápiz del capítulo 2, «Lo que se reclama»: [produccion/storyboard-cap2-lapiz/index.html](produccion/storyboard-cap2-lapiz/index.html)
 - Animatic en After Effects: [produccion/animatic-ae/](produccion/animatic-ae/). El paquete completo para abrirlo está en `produccion/entregables/`, que queda solo en esta computadora porque pesa demasiado para GitHub.
