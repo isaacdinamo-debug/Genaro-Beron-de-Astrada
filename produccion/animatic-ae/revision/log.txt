@@ -4,4 +4,4 @@
 · final A: 19 s
 · final B: 18 s
 · final C: 17 s
-· guardado /Users/isaac/Documents/Beron de Astrada - Produccion/animatic-ae/Beron_animatic.aep
+· guardado /Users/isaac/Documents/Genaro Beron de Astrada/produccion/animatic-ae/Beron_animatic.aep

@@ -36,7 +36,7 @@ Requisitos: After Effects 2026, Node 22 o más nuevo, Python 3 y ffmpeg/ffprobe.
 acceso a la red»** tiene que estar tildado (si no, `armar.mjs` dice que AE «no responde»).
 
 ```bash
-cd "/Users/isaac/Documents/Beron de Astrada - Produccion"
+cd "/Users/isaac/Documents/Genaro Beron de Astrada/produccion"
 node animatic-ae/armar.mjs                # datos → .aep → hojas de contacto → MP4 de los dos capítulos
 node animatic-ae/armar.mjs --finales      # lo mismo y además los tres finales con su entrada
 node animatic-ae/armar.mjs --solo-armar   # sólo el .aep (sin render)
