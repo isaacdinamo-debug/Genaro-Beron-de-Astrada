@@ -196,3 +196,28 @@ de texto por subtítulo, editable, que entra como una sola capa «SUBTÍTULOS» 
 Estilo: Helvetica Neue Medium de 54 px (≈ 5 % del alto), blanco con contorno oscuro de 7 px y sombra
 suave, centrado abajo dentro del área segura. Las fechas pasaron arriba del cuadro para no chocar con
 los subtítulos.
+
+## Recorte (1/12/2026)
+
+El dueño pidió capítulos más fluidos. Cap. 1: 8:00 → 6:09. Cap. 2: 9:09 → 7:18 (con el final A).
+El mapa, unidad por unidad, está en `revision/recorte.html`.
+
+| Archivo | Qué hace |
+|---|---|
+| `recorte_plan.py` | El plan: duración nueva de cada unidad y por qué (0 = se saca). Escribe `recorte.json`. |
+| `recorte.json` | Lo aplica `extraer_datos.py`: los cuadros se reparten el tiempo nuevo y las voces se acercan en proporción, sin pisarse ni cortarse. `--sin-recorte` arma el montaje completo. |
+| `musica.py recortar` | Edita la música del dueño para que dure lo mismo que el montaje (corre solo desde `armar.mjs`). Escribe `musica/capN_musica_recortada.wav` y `musica_edicion` en los datos. |
+| `recorte_mapa.py` | Arma `revision/recorte.html` desde el plan y los datos. |
+
+**La música:** una programación dinámica sobre una grilla alineada con el pulso (136 BPM en el
+cap. 1, 117 BPM en el cap. 2, detectados con librosa) saca frases enteras de 2, 4 u 8 compases, de un
+punto a otro parecido en armonía (croma) y timbre (MFCC) y de poca energía, con fundidos cruzados de
+1 s de igual potencia. Minimiza la cantidad de cortes y el desfase con la imagen, y hace que la música
+termine donde termina el capítulo. Los cortes en tramos donde la música del dueño ya estaba en silencio
+no se oyen. Cap. 1: 11 cortes (8 con música sonando), desfase máximo de 6 s. Cap. 2: 14 cortes (4 con
+música sonando), desfase máximo de 4,9 s.
+
+**Voces:** subieron 2,5 dB en el cap. 1 (−4,8 → −2,3 dB) y 3,5 dB en el cap. 2 (−8,2 → −4,7 dB) y
+quedan unos 1,6–1,8 dB debajo de los picos de la música. La música del cap. 2 se separa ahora dos
+veces con Demucs (`DOBLE_PASADA` en `musica.py`): con eso desaparecieron los restos de las voces viejas,
+que con el recorte ya no coincidían con las líneas nuevas.

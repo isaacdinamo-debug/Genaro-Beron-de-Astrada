@@ -112,16 +112,50 @@ def arranques(u):
     return out
 
 
-def unidades(data, base):
-    out, t = [], 0.0
+def reubicar(u, st, D, Dn):
+    """Arranques de las voces en una unidad acortada de D a Dn segundos: las que tienen `at` se corren
+    en proporción, todas en orden, sin pisarse (GAP) y terminando antes de Dn − TAIL."""
+    s = Dn / D if D else 1
+    for _ in range(60):
+        out, prev = [], None
+        for k, v in enumerate(u['voz']):
+            t = LEAD if prev is None else prev + GAP
+            if v.get('at') is not None:
+                t = max(t, min(v['at'], st[k]) * s)
+            out.append(t)
+            prev = t + dur_linea(v)
+        if prev is None or prev + TAIL <= Dn + 1e-6:
+            return out
+        s *= 0.95
+    return out
+
+
+def unidades(data, base, recorte=None):
+    out, t, t_orig = [], 0.0, 0.0
     avisos = []
     for u in data:
         st = arranques(u)
         a = (st[-1] + dur_linea(u['voz'][-1]) + TAIL) if u['voz'] else 0
-        D = max(u['dur'], a)
+        D0 = max(u['dur'], a)
+        if D0 > u['dur'] + 0.2:
+            avisos.append(f"unidad {u['n']}: se estira de {u['dur']} s a {D0:.2f} s por la voz")
+        r = (recorte or {}).get(str(u['n']))
+        D = D0
+        if r is not None:
+            if r['dur'] <= 0:
+                if u['voz']:
+                    avisos.append(f"unidad {u['n']}: se saca con {len(u['voz'])} líneas de voz")
+                out.append(dict(n=u['n'], sacada=True, dur_original=round(D0, 4), entra_original=snap(t_orig),
+                                sale_original=snap(t_orig + D0), plano=u.get('plano', ''), tc=u['t']))
+                t_orig += D0
+                continue
+            minimo = (LEAD + sum(dur_linea(v) for v in u['voz']) + GAP * (len(u['voz']) - 1) + TAIL) if u['voz'] else 1
+            D = max(float(r['dur']), minimo)
+            if D > r['dur'] + 0.01:
+                avisos.append(f"unidad {u['n']}: el recorte pedía {r['dur']} s; la voz necesita {D:.2f} s")
+            if D < D0:
+                st = reubicar(u, st, D0, D)
         ini, fin = snap(t), snap(t + D)
-        if D > u['dur'] + 0.2:
-            avisos.append(f"unidad {u['n']}: se estira de {u['dur']} s a {D:.2f} s por la voz")
         # cuadros
         cuadros = []
         if not u.get('title'):
@@ -150,10 +184,13 @@ def unidades(data, base):
                   dur_escaleta=u['dur'], transicion=transicion(u.get('tr'), u.get('final')),
                   empuje=bool(u.get('push')), cuadros=cuadros, voces=voces, fecha=u.get('date') or '',
                   placa=placa_txt(u['txt']) if u.get('title') else None,
-                  sfx=[dict(tipo='tambor', entra=snap(fin - 1.4 + 0.5))] if u.get('drum') else [])
+                  sfx=[dict(tipo='tambor', entra=snap(fin - 1.4 + 0.5))] if u.get('drum') else [],
+                  dur_original=round(D0, 4), entra_original=snap(t_orig), sale_original=snap(t_orig + D0),
+                  recorte=(r or {}).get('por_que', ''))
         out.append(un)
         t += D
-    return out, snap(t), avisos
+        t_orig += D0
+    return [x for x in out if not x.get('sacada')], snap(t), avisos, [x for x in out if x.get('sacada')], snap(t_orig)
 
 
 def finales(html, base):
@@ -280,18 +317,26 @@ def srt(subs, path):
             fh.write(f"{i}\n{tc(s['entra'])} --> {tc(s['sale'])}\n{txt}\n\n")
 
 
+# Recorte (pedido del 1/12/2026): animatic-ae/recorte.json, generado por recorte_plan.py. Con
+# --sin-recorte se arma el montaje completo de los storyboards.
+_RP = os.path.join(AQUI, 'recorte.json')
+RECORTE = None if ('--sin-recorte' in sys.argv or not os.path.exists(_RP)) else json.load(open(_RP, encoding='utf-8'))
+
+
 def main():
     os.makedirs(os.path.join(AQUI, 'datos'), exist_ok=True)
     for c in CAPS:
         base = os.path.join(REPO, c['carpeta'])
         html = open(os.path.join(base, 'index.html'), encoding='utf-8').read()
         data = grab(html, 'DATA')
-        us, total, avisos = unidades(data, base)
+        rec = RECORTE.get(c['id']) if RECORTE else None
+        us, total, avisos, sacadas, total_orig = unidades(data, base, rec)
         faltan = [p for u in us for p in [q['img'] for q in u['cuadros']] + [v['archivo'] for v in u['voces'] if v['archivo']]
                   if not os.path.exists(os.path.join(REPO, p))]
         out = dict(id=c['id'], nombre=c['nombre'], comp=c['comp'], render=c['render'],
                    origen=os.path.relpath(os.path.join(base, 'index.html'), REPO),
-                   ancho=1920, alto=1080, fps=FPS, duracion=total, unidades=us)
+                   ancho=1920, alto=1080, fps=FPS, duracion=total, unidades=us,
+                   duracion_original=total_orig, sacadas=sacadas, recortado=bool(rec))
         fin = finales(html, base)
         if fin:
             out['finales'] = fin
@@ -322,7 +367,7 @@ def main():
         with open(dest, 'w', encoding='utf-8') as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)
         mm, ss = divmod(total, 60)
-        print(f"✓ {os.path.relpath(dest, REPO)}: {len(us)} unidades, {total:.2f} s ({int(mm)}:{ss:05.2f}), "
+        print(f"✓ {os.path.relpath(dest, REPO)}: {len(us)} unidades, {total:.2f} s ({int(mm)}:{ss:05.2f}; antes {total_orig:.0f} s), "
               f"{len(out['subtitulos'])} subtítulos → render/{c['render']}.srt")
         for a in avisos:
             print('   · ' + a)

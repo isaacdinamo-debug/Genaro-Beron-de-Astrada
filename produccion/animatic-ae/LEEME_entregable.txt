@@ -12,14 +12,14 @@ CÓMO ABRIRLO
      igual que un proyecto hecho con «Archivo › Dependencias › Recopilar archivos».
   2. Doble clic en Beron_animatic.aep.
   3. Si avisa que falta una fuente, leé la sección TIPOGRAFÍA.
-  Se verificó abriéndolo desde otra carpeta, con el original escondido: 215 recursos y
+  Se verificó abriéndolo desde otra carpeta, con el original escondido: 213 recursos y
   0 faltantes.
 
 COMPOSICIONES (1920×1080, 24 fps)
   Cap1 · El hijo de la viuda
-      8:00.0  ·  Capítulo 1, versión en flashback.
+      6:09.0  ·  Capítulo 1, versión en flashback.
   Cap2 · Lo que se reclama (final A)
-      9:09.0  ·  Capítulo 2, guion v7, con el final A (el recomendado).
+      7:18.1  ·  Capítulo 2, guion v7, con el final A (el recomendado).
   Final A · Las lanzas en el horizonte
       0:19.0  ·  El final A solo.
   Final B · La respuesta que llega
@@ -33,9 +33,9 @@ COMPOSICIONES (1920×1080, 24 fps)
   Comparar · Final C con entrada
       0:20.6  ·  La entrada («Ahora le toca contestar.», U49) + el final C.
   Cap2 · Lo que se reclama (final B)
-      9:08.0  ·  El capítulo 2 completo con el final B.
+      7:18.1  ·  El capítulo 2 completo con el final B.
   Cap2 · Lo que se reclama (final C)
-      9:07.0  ·  El capítulo 2 completo con el final C.
+      7:17.1  ·  El capítulo 2 completo con el final C.
 
   En cada capítulo: un marcador de composición por unidad (número, código de tiempo y plano), las
   imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, la música del dueño en la
@@ -68,14 +68,14 @@ CARPETAS
   Fuentes/                    sólo una nota: la fuente no se incluye (ver TIPOGRAFÍA).
   Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto y
                               normalizados a −16 LUFS integrados, pico −1,5 dBTP):
-  cap1_hijo_de_la_viuda.mp4           8:00.0  625M
-  cap2_lo_que_se_reclama.mp4          9:09.1  497M
-  cap2_final_A_con_entrada.mp4        0:22.6   16M
+  cap1_hijo_de_la_viuda.mp4           6:09.1  352M
+  cap2_lo_que_se_reclama.mp4          7:18.2  416M
+  cap2_final_A_con_entrada.mp4        0:22.6   17M
   cap2_final_B_con_entrada.mp4        0:21.6   16M
   cap2_final_C_con_entrada.mp4        0:20.6   17M
   Scripts/                    build_animatic.jsx y los datos (cap1.json, cap2.json) con las rutas del
                               paquete, para regenerar el proyecto.
-  En total, 215 recursos: 118 imágenes y 98 audios.
+  En total, 213 recursos: 116 imágenes y 98 audios.
 
 TIPOGRAFÍA
   Placas, fechas y rótulos: Baskerville (Baskerville-Italic para la bajada y el rótulo en cursiva).

@@ -7,7 +7,7 @@
  "ancho": 1920,
  "alto": 1080,
  "fps": 24,
- "duracion": 480.0,
+ "duracion": 369.0,
  "unidades": [
   {
    "n": 1,
@@ -18,8 +18,8 @@
    "sonido": "Cascos lejanos, gritos ahogados, viento entre los espinillos.",
    "tr": "Corte",
    "entra": 0.0,
-   "sale": 15.0,
-   "dur": 15.0,
+   "sale": 13.0,
+   "dur": 13.0,
    "dur_escaleta": 15,
    "transicion": {
     "tipo": "corte",
@@ -30,7 +30,7 @@
     {
      "img": "storyboard-flashback/img/u01a.jpg",
      "entra": 0.0,
-     "sale": 15.0,
+     "sale": 13.0,
      "raccord": false,
      "texto": ""
     }
@@ -40,7 +40,7 @@
      "quien": "NARRADOR",
      "texto": "Juan Genaro Berón de Astrada, gobernador de Corrientes.",
      "archivo": "storyboard-flashback/audio/v2_u01_1.mp3",
-     "entra": 4.5,
+     "entra": 3.1667,
      "dur": 4.6498,
      "dur_mp3": 4.6498,
      "nueva": true,
@@ -51,15 +51,15 @@
       ]
      ],
      "audible": [
-      4.912,
-      9.15
+      3.579,
+      7.816
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Había salido a pelear contra el poder de Rosas.",
      "archivo": "storyboard-flashback/audio/v2_u01_2.mp3",
-     "entra": 9.5833,
+     "entra": 8.1667,
      "dur": 4.08,
      "dur_mp3": 4.08,
      "nueva": true,
@@ -70,14 +70,18 @@
       ]
      ],
      "audible": [
-      9.583,
-      13.363
+      8.167,
+      11.947
      ]
     }
    ],
    "fecha": "31 de marzo de 1839 · Pago Largo",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 15,
+   "entra_original": 0.0,
+   "sale_original": 15.0,
+   "recorte": "Se acorta la espera antes de la primera voz; la fecha sigue entrando a 0,9 s."
   },
   {
    "n": 2,
@@ -87,9 +91,9 @@
    "accion": "Silva le tiende la rienda. Genaro la mira y no la toma. Golpea el anca del caballo de Silva para que se vaya.",
    "sonido": "El caballo de Silva que se aleja al galope.",
    "tr": "Corte",
-   "entra": 15.0,
-   "sale": 40.0,
-   "dur": 25.0,
+   "entra": 13.0,
+   "sale": 34.0,
+   "dur": 21.0,
    "dur_escaleta": 25,
    "transicion": {
     "tipo": "corte",
@@ -99,15 +103,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u02a.jpg",
-     "entra": 15.0,
-     "sale": 27.5,
+     "entra": 13.0,
+     "sale": 23.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u02b.jpg",
-     "entra": 27.5,
-     "sale": 40.0,
+     "entra": 23.5,
+     "sale": 34.0,
      "raccord": false,
      "texto": ""
     }
@@ -117,35 +121,35 @@
      "quien": "SILVA",
      "texto": "¡Suba! La provincia lo necesita vivo.",
      "archivo": "storyboard-flashback/audio/u02_0.mp3",
-     "entra": 15.5,
+     "entra": 13.5,
      "dur": 3.6571,
      "dur_mp3": 3.6571,
      "nueva": false,
      "ev": [],
      "audible": [
-      15.879,
-      18.892
+      13.879,
+      16.892
      ]
     },
     {
      "quien": "GENARO",
      "texto": "No, Silva. Alguien tiene que contarlo.",
      "archivo": "storyboard-flashback/audio/u02_1.mp3",
-     "entra": 19.5,
+     "entra": 17.5,
      "dur": 5.6686,
      "dur_mp3": 5.6686,
      "nueva": false,
      "ev": [],
      "audible": [
-      20.001,
-      24.765
+      18.001,
+      22.765
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Fue su última orden.",
      "archivo": "storyboard-flashback/audio/v2_u02_1.mp3",
-     "entra": 26.5833,
+     "entra": 23.5417,
      "dur": 2.163,
      "dur_mp3": 2.163,
      "nueva": true,
@@ -156,15 +160,15 @@
       ]
      ],
      "audible": [
-      26.583,
-      28.446
+      23.542,
+      25.405
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Su ejército ya se había deshecho alrededor de él.",
      "archivo": "storyboard-flashback/audio/v2_u02_2.mp3",
-     "entra": 29.5833,
+     "entra": 26.0417,
      "dur": 5.6947,
      "dur_mp3": 5.6947,
      "nueva": true,
@@ -175,14 +179,18 @@
       ]
      ],
      "audible": [
-      29.583,
-      35.081
+      26.042,
+      31.54
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 25,
+   "entra_original": 15.0,
+   "sale_original": 40.0,
+   "recorte": "Silva y Genaro intactos; se quita el plano sostenido después de «Su ejército ya se había deshecho»."
   },
   {
    "n": 3,
@@ -192,9 +200,9 @@
    "accion": "No se muestra el impacto. Genaro retrocede un paso y alza la vista.",
    "sonido": "Se apaga todo salvo su respiración.",
    "tr": "Corte a contraplano",
-   "entra": 40.0,
-   "sale": 65.0,
-   "dur": 25.0,
+   "entra": 34.0,
+   "sale": 52.0,
+   "dur": 18.0,
    "dur_escaleta": 25,
    "transicion": {
     "tipo": "corte",
@@ -204,15 +212,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u03a.jpg",
-     "entra": 40.0,
-     "sale": 52.5,
+     "entra": 34.0,
+     "sale": 43.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u03b.jpg",
-     "entra": 52.5,
-     "sale": 65.0,
+     "entra": 43.0,
+     "sale": 52.0,
      "raccord": false,
      "texto": ""
     }
@@ -220,7 +228,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 25,
+   "entra_original": 40.0,
+   "sale_original": 65.0,
+   "recorte": "La caída (momento clave) pierde 7 s de plano sostenido sin información nueva; sigue en silencio."
   },
   {
    "n": 4,
@@ -230,9 +242,9 @@
    "accion": "Sus ojos quedan fijos en la luz.",
    "sonido": "Silencio total.",
    "tr": "Corte por raccord de mirada",
-   "entra": 65.0,
-   "sale": 75.0,
-   "dur": 10.0,
+   "entra": 52.0,
+   "sale": 61.0,
+   "dur": 9.0,
    "dur_escaleta": 10,
    "transicion": {
     "tipo": "corte",
@@ -242,15 +254,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u04a.jpg",
-     "entra": 65.0,
-     "sale": 70.0,
+     "entra": 52.0,
+     "sale": 56.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u04b.jpg",
-     "entra": 70.0,
-     "sale": 75.0,
+     "entra": 56.5,
+     "sale": 61.0,
      "raccord": false,
      "texto": ""
     }
@@ -258,7 +270,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 10,
+   "entra_original": 65.0,
+   "sale_original": 75.0,
+   "recorte": "El cielo y los ojos (clave) se acortan apenas."
   },
   {
    "n": 5,
@@ -268,9 +284,9 @@
    "accion": "Placa en edición: «Corrientes, hacia 1811». Un caballo resopla cerca.",
    "sonido": "Pájaros, viento suave, un caballo.",
    "tr": "Corte",
-   "entra": 75.0,
-   "sale": 90.0,
-   "dur": 15.0,
+   "entra": 61.0,
+   "sale": 72.0,
+   "dur": 11.0,
    "dur_escaleta": 15,
    "transicion": {
     "tipo": "corte",
@@ -280,15 +296,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u05a.jpg",
-     "entra": 75.0,
-     "sale": 82.5,
+     "entra": 61.0,
+     "sale": 66.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u05b.jpg",
-     "entra": 82.5,
-     "sale": 90.0,
+     "entra": 66.5,
+     "sale": 72.0,
      "raccord": false,
      "texto": ""
     }
@@ -298,7 +314,7 @@
      "quien": "NARRADOR",
      "texto": "Muchos años antes, esos mismos ojos eran los de un chico de siete años.",
      "archivo": "storyboard-flashback/audio/v2_u05_1.mp3",
-     "entra": 78.0,
+     "entra": 63.2083,
      "dur": 7.189,
      "dur_mp3": 7.189,
      "nueva": true,
@@ -313,14 +329,18 @@
       ]
      ],
      "audible": [
-      78.456,
-      84.889
+      63.664,
+      70.097
      ]
     }
    ],
    "fecha": "Corrientes · hacia 1811",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 15,
+   "entra_original": 75.0,
+   "sale_original": 90.0,
+   "recorte": "Raccord de los ojos (clave): la voz del narrador entra antes y el plano se cierra al terminarla."
   },
   {
    "n": 6,
@@ -330,9 +350,9 @@
    "accion": "El padre lo deja tocar la crin. El chico apoya la frente en el cuello del animal.",
    "sonido": "Cepillo sobre el pelo del caballo, cascos sobre la tierra.",
    "tr": "Fundido",
-   "entra": 90.0,
-   "sale": 130.0,
-   "dur": 40.0,
+   "entra": 72.0,
+   "sale": 106.0,
+   "dur": 34.0,
    "dur_escaleta": 40,
    "transicion": {
     "tipo": "fundido",
@@ -342,15 +362,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u06a.jpg",
-     "entra": 90.0,
-     "sale": 110.0,
+     "entra": 72.0,
+     "sale": 89.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u06b.jpg",
-     "entra": 110.0,
-     "sale": 130.0,
+     "entra": 89.0,
+     "sale": 106.0,
      "raccord": false,
      "texto": ""
     }
@@ -360,35 +380,35 @@
      "quien": "GENARO NIÑO",
      "texto": "¿Son para el general?",
      "archivo": "storyboard-flashback/audio/u06_0.mp3",
-     "entra": 90.5,
+     "entra": 72.5,
      "dur": 2.9518,
      "dur_mp3": 2.9518,
      "nueva": false,
      "ev": [],
      "audible": [
-      91.717,
-      92.889
+      73.717,
+      74.889
      ]
     },
     {
      "quien": "JUAN VICENTE",
      "texto": "Para que otros puedan ser libres.",
      "archivo": "storyboard-flashback/audio/u06_1.mp3",
-     "entra": 93.7917,
+     "entra": 75.7917,
      "dur": 4.049,
      "dur_mp3": 4.049,
      "nueva": false,
      "ev": [],
      "audible": [
-      93.792,
-      97.431
+      75.792,
+      79.431
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Su padre, Juan Vicente, era un hombre de campo.",
      "archivo": "storyboard-flashback/audio/v2_u06_1.mp3",
-     "entra": 99.5833,
+     "entra": 80.2083,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -399,15 +419,15 @@
       ]
      ],
      "audible": [
-      100.041,
-      104.713
+      80.666,
+      85.338
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Sus mejores caballos iban para el ejército del general Belgrano.",
      "archivo": "storyboard-flashback/audio/v2_u06_2.mp3",
-     "entra": 105.4167,
+     "entra": 85.9167,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -422,15 +442,15 @@
       ]
      ],
      "audible": [
-      105.886,
-      110.772
+      86.386,
+      91.272
      ]
     },
     {
      "quien": "JUAN VICENTE",
      "texto": "Ellos pelean por todos nosotros.",
      "archivo": "storyboard-flashback/audio/v2_u06_3.mp3",
-     "entra": 111.2083,
+     "entra": 91.625,
      "dur": 4.049,
      "dur_mp3": 4.049,
      "nueva": true,
@@ -441,15 +461,15 @@
       ]
      ],
      "audible": [
-      111.745,
-      115.257
+      92.162,
+      95.674
      ]
     },
     {
      "quien": "GENARO NIÑO",
      "texto": "Entonces que sean los más rápidos.",
      "archivo": "storyboard-flashback/audio/v2_u06_4.mp3",
-     "entra": 115.5833,
+     "entra": 96.0,
      "dur": 2.646,
      "dur_mp3": 2.646,
      "nueva": true,
@@ -460,15 +480,15 @@
       ]
      ],
      "audible": [
-      115.856,
-      117.929
+      96.273,
+      98.346
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Eran los años de la Revolución de Mayo.",
      "archivo": "storyboard-flashback/audio/v2_u06_5.mp3",
-     "entra": 120.0,
+     "entra": 99.0,
      "dur": 3.004,
      "dur_mp3": 3.004,
      "nueva": true,
@@ -479,14 +499,18 @@
       ]
      ],
      "audible": [
-      120.0,
-      122.726
+      99.0,
+      101.726
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 40,
+   "entra_original": 90.0,
+   "sale_original": 130.0,
+   "recorte": "La chacra: las líneas se acercan entre sí; sale el tramo final del cepillado sin diálogo."
   },
   {
    "n": 7,
@@ -496,9 +520,9 @@
    "accion": "El chico se acerca despacio y le toma la mano. El padre aprieta la suya.",
    "sonido": "Respiración pesada, una vela que chisporrotea.",
    "tr": "Corte a negro breve",
-   "entra": 130.0,
-   "sale": 185.0,
-   "dur": 55.0,
+   "entra": 106.0,
+   "sale": 146.0,
+   "dur": 40.0,
    "dur_escaleta": 55,
    "transicion": {
     "tipo": "negro",
@@ -508,15 +532,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u07a.jpg",
-     "entra": 130.0,
-     "sale": 157.5,
+     "entra": 106.0,
+     "sale": 126.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u07b.jpg",
-     "entra": 157.5,
-     "sale": 185.0,
+     "entra": 126.0,
+     "sale": 146.0,
      "raccord": false,
      "texto": ""
     }
@@ -526,35 +550,35 @@
      "quien": "JUAN VICENTE",
      "texto": "Sé valiente, Genaro.",
      "archivo": "storyboard-flashback/audio/u07_0.mp3",
-     "entra": 130.5,
+     "entra": 106.5,
      "dur": 3.7878,
      "dur_mp3": 3.7878,
      "nueva": false,
      "ev": [],
      "audible": [
-      130.927,
-      134.288
+      106.927,
+      110.288
      ]
     },
     {
      "quien": "GENARO NIÑO",
      "texto": "Voy a cuidar a mamá.",
      "archivo": "storyboard-flashback/audio/u07_1.mp3",
-     "entra": 134.625,
+     "entra": 110.625,
      "dur": 3.6571,
      "dur_mp3": 3.6571,
      "nueva": false,
      "ev": [],
      "audible": [
-      135.157,
-      136.512
+      111.157,
+      112.512
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "La enfermedad lo tomó por sorpresa.",
      "archivo": "storyboard-flashback/audio/v2_u07_1.mp3",
-     "entra": 139.5,
+     "entra": 114.625,
      "dur": 4.6498,
      "dur_mp3": 4.6498,
      "nueva": true,
@@ -565,15 +589,15 @@
       ]
      ],
      "audible": [
-      139.5,
-      144.15
+      114.625,
+      119.275
      ]
     },
     {
      "quien": "JUAN VICENTE",
      "texto": "La libertad es más que una palabra, Genaro.",
      "archivo": "storyboard-flashback/audio/v2_u07_2.mp3",
-     "entra": 144.5,
+     "entra": 119.625,
      "dur": 4.911,
      "dur_mp3": 4.911,
      "nueva": true,
@@ -584,15 +608,15 @@
       ]
      ],
      "audible": [
-      145.052,
-      149.152
+      120.177,
+      124.277
      ]
     },
     {
      "quien": "GENARO NIÑO",
      "texto": "Te lo prometo.",
      "archivo": "storyboard-flashback/audio/v2_u07_3.mp3",
-     "entra": 150.5,
+     "entra": 124.9167,
      "dur": 1.474,
      "dur_mp3": 1.474,
      "nueva": true,
@@ -603,15 +627,15 @@
       ]
      ],
      "audible": [
-      150.794,
-      151.67
+      125.211,
+      126.087
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Genaro tenía siete años. En la casa quedaban su madre y sus hermanas.",
      "archivo": "storyboard-flashback/audio/v2_u07_4.mp3",
-     "entra": 157.0,
+     "entra": 126.75,
      "dur": 6.1127,
      "dur_mp3": 6.1127,
      "nueva": true,
@@ -622,14 +646,18 @@
       ]
      ],
      "audible": [
-      157.45,
-      163.113
+      127.2,
+      132.863
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 55,
+   "entra_original": 130.0,
+   "sale_original": 185.0,
+   "recorte": "Muerte del padre (clave): se conservan las cuatro voces y un silencio después; sale el final sostenido antes del negro."
   },
   {
    "n": 8,
@@ -639,9 +667,9 @@
    "accion": "El chico camina al lado de la madre y no llora.",
    "sonido": "Una campana lejana, pasos sobre la tierra.",
    "tr": "Corte",
-   "entra": 185.0,
-   "sale": 210.0,
-   "dur": 25.0,
+   "entra": 146.0,
+   "sale": 165.0,
+   "dur": 19.0,
    "dur_escaleta": 25,
    "transicion": {
     "tipo": "corte",
@@ -651,8 +679,8 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u08a.jpg",
-     "entra": 185.0,
-     "sale": 210.0,
+     "entra": 146.0,
+     "sale": 165.0,
      "raccord": false,
      "texto": ""
     }
@@ -662,21 +690,21 @@
      "quien": "NARRADOR",
      "texto": "Murió sin testar. Dejó deudas.",
      "archivo": "storyboard-flashback/audio/u08_0.mp3",
-     "entra": 185.5,
+     "entra": 146.5,
      "dur": 2.351,
      "dur_mp3": 2.351,
      "nueva": false,
      "ev": [],
      "audible": [
-      185.5,
-      187.851
+      146.5,
+      148.851
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "En aquella Corrientes, una viuda con deudas podía perderlo todo.",
      "archivo": "storyboard-flashback/audio/v2_u08_1.mp3",
-     "entra": 189.5833,
+     "entra": 149.5,
      "dur": 6.038,
      "dur_mp3": 6.038,
      "nueva": true,
@@ -687,15 +715,15 @@
       ]
      ],
      "audible": [
-      189.583,
-      195.321
+      149.5,
+      155.238
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "María Paula Camelo quedó sola frente a los reclamos.",
      "archivo": "storyboard-flashback/audio/v2_u08_2.mp3",
-     "entra": 197.0,
+     "entra": 155.875,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -706,14 +734,18 @@
       ]
      ],
      "audible": [
-      197.474,
-      202.155
+      156.349,
+      161.03
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 25,
+   "entra_original": 185.0,
+   "sale_original": 210.0,
+   "recorte": "El entierro: las dos líneas del narrador se acercan; sale el plano final de la marcha."
   },
   {
    "n": 9,
@@ -723,9 +755,9 @@
    "accion": "La madre le habla al hijastro. Él no la escucha y se va. El chico mira la marca de la mesa en el piso.",
    "sonido": "Muebles arrastrados, una puerta que golpea.",
    "tr": "Corte",
-   "entra": 210.0,
-   "sale": 260.0,
-   "dur": 50.0,
+   "entra": 165.0,
+   "sale": 203.0,
+   "dur": 38.0,
    "dur_escaleta": 50,
    "transicion": {
     "tipo": "corte",
@@ -735,15 +767,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u09a.jpg",
-     "entra": 210.0,
-     "sale": 235.0,
+     "entra": 165.0,
+     "sale": 184.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u09b.jpg",
-     "entra": 235.0,
-     "sale": 260.0,
+     "entra": 184.0,
+     "sale": 203.0,
      "raccord": false,
      "texto": ""
     }
@@ -753,21 +785,21 @@
      "quien": "MARÍA PAULA",
      "texto": "Podemos arreglarlo entre nosotros.",
      "archivo": "storyboard-flashback/audio/u09_0.mp3",
-     "entra": 210.5,
+     "entra": 165.5,
      "dur": 3.8139,
      "dur_mp3": 3.8139,
      "nueva": false,
      "ev": [],
      "audible": [
-      211.003,
-      212.948
+      166.003,
+      167.948
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "El reclamo más duro vino de su propio hijastro.",
      "archivo": "storyboard-flashback/audio/v2_u09_1.mp3",
-     "entra": 215.5833,
+     "entra": 169.6667,
      "dur": 4.2318,
      "dur_mp3": 4.2318,
      "nueva": true,
@@ -782,15 +814,15 @@
       ]
      ],
      "audible": [
-      215.583,
-      219.552
+      169.667,
+      173.636
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Ella le pidió un arreglo. Él no quiso oírla y le hizo juicio.",
      "archivo": "storyboard-flashback/audio/v2_u09_2.mp3",
-     "entra": 220.5833,
+     "entra": 174.25,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -801,15 +833,15 @@
       ]
      ],
      "audible": [
-      220.583,
-      225.696
+      174.25,
+      179.363
      ]
     },
     {
      "quien": "ACREEDOR",
      "texto": "Son órdenes, señora. La deuda es la deuda.",
      "archivo": "storyboard-flashback/audio/v2_u09_3.mp3",
-     "entra": 229.5,
+     "entra": 179.9583,
      "dur": 5.433,
      "dur_mp3": 5.433,
      "nueva": true,
@@ -824,15 +856,15 @@
       ]
      ],
      "audible": [
-      229.87,
-      234.933
+      180.328,
+      185.391
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Llévense la mesa. La casa no.",
      "archivo": "storyboard-flashback/audio/v2_u09_4.mp3",
-     "entra": 235.2917,
+     "entra": 185.75,
      "dur": 4.17,
      "dur_mp3": 4.17,
      "nueva": true,
@@ -843,15 +875,15 @@
       ]
      ],
      "audible": [
-      235.292,
-      239.162
+      185.75,
+      189.62
      ]
     },
     {
      "quien": "GENARO NIÑO",
      "texto": "¿Qué más se van a llevar?",
      "archivo": "storyboard-flashback/audio/v2_u09_5.mp3",
-     "entra": 240.5,
+     "entra": 190.25,
      "dur": 4.049,
      "dur_mp3": 4.049,
      "nueva": true,
@@ -862,15 +894,15 @@
       ]
      ],
      "audible": [
-      240.985,
-      244.549
+      190.735,
+      194.299
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Nada que no podamos perder, hijo.",
      "archivo": "storyboard-flashback/audio/v2_u09_6.mp3",
-     "entra": 245.0,
+     "entra": 194.6667,
      "dur": 1.985,
      "dur_mp3": 1.985,
      "nueva": true,
@@ -881,14 +913,18 @@
       ]
      ],
      "audible": [
-      245.276,
-      246.985
+      194.943,
+      196.652
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 50,
+   "entra_original": 210.0,
+   "sale_original": 260.0,
+   "recorte": "Los muebles y el hijastro: se conservan las siete líneas; se acortan las pausas entre ellas."
   },
   {
    "n": 10,
@@ -898,9 +934,9 @@
    "accion": "Ella se detiene, se seca los ojos y sigue escribiendo.",
    "sonido": "Pluma, vela, grillos.",
    "tr": "Corte",
-   "entra": 260.0,
-   "sale": 310.0,
-   "dur": 50.0,
+   "entra": 203.0,
+   "sale": 239.0,
+   "dur": 36.0,
    "dur_escaleta": 50,
    "transicion": {
     "tipo": "corte",
@@ -910,8 +946,8 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u10a.jpg",
-     "entra": 260.0,
-     "sale": 310.0,
+     "entra": 203.0,
+     "sale": 239.0,
      "raccord": false,
      "texto": ""
     }
@@ -921,21 +957,21 @@
      "quien": "VOZ DE MARÍA PAULA",
      "texto": "…mis pobres criaturas huérfanas, en mi compañía, han estado careciendo de un todo.",
      "archivo": "storyboard-flashback/audio/u10_0.mp3",
-     "entra": 260.5,
+     "entra": 203.5,
      "dur": 7.2882,
      "dur_mp3": 7.2882,
      "nueva": false,
      "ev": [],
      "audible": [
-      260.5,
-      267.788
+      203.5,
+      210.788
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Le escribió al alcalde para defender lo poco que quedaba.",
      "archivo": "storyboard-flashback/audio/v2_u10_1.mp3",
-     "entra": 269.0,
+     "entra": 211.125,
      "dur": 5.477,
      "dur_mp3": 5.477,
      "nueva": true,
@@ -946,15 +982,15 @@
       ]
      ],
      "audible": [
-      269.0,
-      274.177
+      211.125,
+      216.302
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Era su palabra contra la de los acreedores, en un juicio que recién empezaba.",
      "archivo": "storyboard-flashback/audio/v2_u10_2.mp3",
-     "entra": 275.5,
+     "entra": 216.9583,
      "dur": 7.549,
      "dur_mp3": 7.549,
      "nueva": true,
@@ -965,15 +1001,15 @@
       ]
      ],
      "audible": [
-      275.985,
-      282.749
+      217.443,
+      224.207
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Para una mujer sola, cada papel era una batalla.",
      "archivo": "storyboard-flashback/audio/v2_u10_3.mp3",
-     "entra": 285.0,
+     "entra": 224.875,
      "dur": 5.6947,
      "dur_mp3": 5.6947,
      "nueva": true,
@@ -984,14 +1020,18 @@
       ]
      ],
      "audible": [
-      286.247,
-      290.695
+      226.122,
+      230.57
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 50,
+   "entra_original": 260.0,
+   "sale_original": 310.0,
+   "recorte": "La carta de la madre (clave): sale el tramo final de pluma y vela sin voz."
   },
   {
    "n": 11,
@@ -1001,9 +1041,9 @@
    "accion": "Él la abraza. Ella le toma la cara con las dos manos y después le acaricia el pelo.",
    "sonido": "La vela, el río a lo lejos.",
    "tr": "Elipsis: fundido largo",
-   "entra": 310.0,
-   "sale": 360.0,
-   "dur": 50.0,
+   "entra": 239.0,
+   "sale": 275.0,
+   "dur": 36.0,
    "dur_escaleta": 50,
    "transicion": {
     "tipo": "fundido",
@@ -1013,15 +1053,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u11a.jpg",
-     "entra": 310.0,
-     "sale": 335.0,
+     "entra": 239.0,
+     "sale": 257.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u11b.jpg",
-     "entra": 335.0,
-     "sale": 360.0,
+     "entra": 257.0,
+     "sale": 275.0,
      "raccord": false,
      "texto": ""
     }
@@ -1031,35 +1071,35 @@
      "quien": "GENARO NIÑO",
      "texto": "Yo te voy a ayudar.",
      "archivo": "storyboard-flashback/audio/u11_0.mp3",
-     "entra": 310.5,
+     "entra": 239.5,
      "dur": 3.4482,
      "dur_mp3": 3.4482,
      "nueva": false,
      "ev": [],
      "audible": [
-      310.99,
-      312.012
+      239.99,
+      241.012
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Sos un niño. Estudiá. Eso nos va a salvar.",
      "archivo": "storyboard-flashback/audio/u11_1.mp3",
-     "entra": 314.2917,
+     "entra": 243.2917,
      "dur": 5.7208,
      "dur_mp3": 5.7208,
      "nueva": false,
      "ev": [],
      "audible": [
-      314.749,
-      320.012
+      243.749,
+      249.012
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Tu padre estaría orgulloso de vos.",
      "archivo": "storyboard-flashback/audio/v2_u11_1.mp3",
-     "entra": 321.5,
+     "entra": 249.375,
      "dur": 4.692,
      "dur_mp3": 4.692,
      "nueva": true,
@@ -1070,15 +1110,15 @@
       ]
      ],
      "audible": [
-      323.454,
-      325.892
+      251.329,
+      253.767
      ]
     },
     {
      "quien": "GENARO NIÑO",
      "texto": "Cuando crezca, no nos va a faltar nada.",
      "archivo": "storyboard-flashback/audio/v2_u11_2.mp3",
-     "entra": 326.5833,
+     "entra": 254.4167,
      "dur": 2.9257,
      "dur_mp3": 2.9257,
      "nueva": true,
@@ -1089,15 +1129,15 @@
       ]
      ],
      "audible": [
-      326.909,
-      329.22
+      254.743,
+      257.054
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Prometeme que vas a estudiar.",
      "archivo": "storyboard-flashback/audio/v2_u11_3.mp3",
-     "entra": 330.5,
+     "entra": 257.6667,
      "dur": 3.7878,
      "dur_mp3": 3.7878,
      "nueva": true,
@@ -1108,15 +1148,15 @@
       ]
      ],
      "audible": [
-      332.593,
-      334.288
+      259.76,
+      261.454
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Años después, esa promesa lo llevaría a estudiar a Buenos Aires.",
      "archivo": "storyboard-flashback/audio/v2_u11_4.mp3",
-     "entra": 336.0,
+     "entra": 261.8333,
      "dur": 5.532,
      "dur_mp3": 5.532,
      "nueva": true,
@@ -1127,14 +1167,18 @@
       ]
      ],
      "audible": [
-      336.0,
-      341.232
+      261.833,
+      267.065
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 50,
+   "entra_original": 310.0,
+   "sale_original": 360.0,
+   "recorte": "Madre e hijo: diálogo completo; sale el abrazo sostenido antes del fundido largo."
   },
   {
    "n": 12,
@@ -1144,9 +1188,9 @@
    "accion": "La familia carga las cosas por la calle. Los vecinos se asoman. Un vecino se quita el sombrero.",
    "sonido": "Carro, pasos, murmullo de vecinos.",
    "tr": "Corte",
-   "entra": 360.0,
-   "sale": 410.0,
-   "dur": 50.0,
+   "entra": 275.0,
+   "sale": 315.0,
+   "dur": 40.0,
    "dur_escaleta": 50,
    "transicion": {
     "tipo": "corte",
@@ -1156,15 +1200,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u12a.jpg",
-     "entra": 360.0,
-     "sale": 385.0,
+     "entra": 275.0,
+     "sale": 295.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u12b.jpg",
-     "entra": 385.0,
-     "sale": 410.0,
+     "entra": 295.0,
+     "sale": 315.0,
      "raccord": false,
      "texto": ""
     }
@@ -1174,21 +1218,21 @@
      "quien": "NARRADOR",
      "texto": "Dos años y medio de pleito. Esto fue lo que quedó.",
      "archivo": "storyboard-flashback/audio/u12_0.mp3",
-     "entra": 360.5,
+     "entra": 275.5,
      "dur": 6.1127,
      "dur_mp3": 6.1127,
      "nueva": false,
      "ev": [],
      "audible": [
-      360.946,
-      366.241
+      275.946,
+      281.241
      ]
     },
     {
      "quien": "FUNCIONARIO",
      "texto": "Esto es lo que le corresponde, señora, saldadas las deudas.",
      "archivo": "storyboard-flashback/audio/v2_u12_1.mp3",
-     "entra": 368.0,
+     "entra": 281.9583,
      "dur": 5.12,
      "dur_mp3": 5.12,
      "nueva": true,
@@ -1207,15 +1251,15 @@
       ]
      ],
      "audible": [
-      368.481,
-      372.998
+      282.439,
+      286.956
      ]
     },
     {
      "quien": "MARÍA PAULA",
      "texto": "Son los santos de la casa.",
      "archivo": "storyboard-flashback/audio/v2_u12_2.mp3",
-     "entra": 373.5,
+     "entra": 287.4167,
      "dur": 3.165,
      "dur_mp3": 3.165,
      "nueva": true,
@@ -1226,15 +1270,15 @@
       ]
      ],
      "audible": [
-      373.725,
-      376.358
+      287.642,
+      290.275
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Un nicho con tres imágenes: Santa Ana, San Sebastián y San Lorenzo. Algo de ropa. Unos pocos muebles.",
      "archivo": "storyboard-flashback/audio/v2_u12_3.mp3",
-     "entra": 378.0,
+     "entra": 290.9583,
      "dur": 8.751,
      "dur_mp3": 8.751,
      "nueva": true,
@@ -1245,15 +1289,15 @@
       ]
      ],
      "audible": [
-      378.485,
-      386.751
+      291.443,
+      299.709
      ]
     },
     {
      "quien": "VECINO",
      "texto": "Dios la acompañe, señora.",
      "archivo": "storyboard-flashback/audio/v2_u12_4.mp3",
-     "entra": 388.5,
+     "entra": 300.0417,
      "dur": 2.058,
      "dur_mp3": 2.058,
      "nueva": true,
@@ -1268,15 +1312,15 @@
       ]
      ],
      "audible": [
-      388.5,
-      390.258
+      300.042,
+      301.8
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Genaro tenía casi diez años. No iba a olvidar lo que había visto.",
      "archivo": "storyboard-flashback/audio/v2_u12_5.mp3",
-     "entra": 392.5,
+     "entra": 302.4583,
      "dur": 6.1388,
      "dur_mp3": 6.1388,
      "nueva": true,
@@ -1291,14 +1335,18 @@
       ]
      ],
      "audible": [
-      392.922,
-      398.639
+      302.88,
+      308.597
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 50,
+   "entra_original": 360.0,
+   "sale_original": 410.0,
+   "recorte": "El nicho (clave): se acortan el carro y los vecinos al final."
   },
   {
    "n": 13,
@@ -1308,9 +1356,9 @@
    "accion": "Se queda mirando la imagen del mártir. Primer plano de sus ojos claros, iluminados por la vela.",
    "sonido": "La llama de la vela. Muy de lejos, un eco de cascos.",
    "tr": "Corte a negro",
-   "entra": 410.0,
-   "sale": 460.0,
-   "dur": 50.0,
+   "entra": 315.0,
+   "sale": 351.0,
+   "dur": 36.0,
    "dur_escaleta": 50,
    "transicion": {
     "tipo": "negro",
@@ -1320,15 +1368,15 @@
    "cuadros": [
     {
      "img": "storyboard-flashback/img/u13a.jpg",
-     "entra": 410.0,
-     "sale": 435.0,
+     "entra": 315.0,
+     "sale": 333.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-flashback/img/u13b.jpg",
-     "entra": 435.0,
-     "sale": 460.0,
+     "entra": 333.0,
+     "sale": 351.0,
      "raccord": false,
      "texto": ""
     }
@@ -1336,7 +1384,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 50,
+   "entra_original": 410.0,
+   "sale_original": 460.0,
+   "recorte": "La vela ante San Sebastián (clave): sigue en silencio, pero 14 s más corta."
   },
   {
    "n": 14,
@@ -1346,9 +1398,9 @@
    "accion": "«El hijo de la viuda». Continuará.",
    "sonido": "Silencio, una sola nota que queda sonando.",
    "tr": "Fin",
-   "entra": 460.0,
-   "sale": 480.0,
-   "dur": 20.0,
+   "entra": 351.0,
+   "sale": 369.0,
+   "dur": 18.0,
    "dur_escaleta": 20,
    "transicion": {
     "tipo": "final_negro",
@@ -1361,21 +1413,21 @@
      "quien": "NARRADOR",
      "texto": "En el barrio le decían el hijo de la viuda.",
      "archivo": "storyboard-flashback/audio/u14_0.mp3",
-     "entra": 460.5,
+     "entra": 351.5,
      "dur": 3.2131,
      "dur_mp3": 3.2131,
      "nueva": false,
      "ev": [],
      "audible": [
-      460.778,
-      463.713
+      351.778,
+      354.713
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Años después, ese chico iba a gobernar Corrientes.",
      "archivo": "storyboard-flashback/audio/v2_u14_1.mp3",
-     "entra": 465.5,
+     "entra": 355.9583,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -1386,15 +1438,15 @@
       ]
      ],
      "audible": [
-      465.987,
-      470.639
+      356.445,
+      361.097
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Y a morir en Pago Largo por lo que su padre le había enseñado.",
      "archivo": "storyboard-flashback/audio/v2_u14_2.mp3",
-     "entra": 471.2917,
+     "entra": 361.6667,
      "dur": 6.1127,
      "dur_mp3": 6.1127,
      "nueva": true,
@@ -1409,8 +1461,8 @@
       ]
      ],
      "audible": [
-      471.292,
-      477.262
+      361.667,
+      367.637
      ]
     }
    ],
@@ -1420,13 +1472,20 @@
     "titulo": "El hijo de la viuda",
     "bajada": "Continuará"
    },
-   "sfx": []
+   "sfx": [],
+   "dur_original": 20,
+   "entra_original": 460.0,
+   "sale_original": 480.0,
+   "recorte": "Placa final y las tres voces del narrador; el negro final se mantiene."
   }
  ],
+ "duracion_original": 480.0,
+ "sacadas": [],
+ "recortado": true,
  "subtitulos": [
   {
-   "entra": 4.912,
-   "sale": 9.15,
+   "entra": 3.579,
+   "sale": 7.816,
    "lineas": [
     "Juan Genaro Berón de Astrada,",
     "gobernador de Corrientes."
@@ -1435,8 +1494,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 9.583,
-   "sale": 13.363,
+   "entra": 8.167,
+   "sale": 11.947,
    "lineas": [
     "Había salido a pelear",
     "contra el poder de Rosas."
@@ -1445,8 +1504,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 15.879,
-   "sale": 18.892,
+   "entra": 13.879,
+   "sale": 16.892,
    "lineas": [
     "¡Suba! La provincia lo necesita vivo."
    ],
@@ -1454,8 +1513,8 @@
    "quien": "SILVA"
   },
   {
-   "entra": 20.001,
-   "sale": 24.765,
+   "entra": 18.001,
+   "sale": 22.765,
    "lineas": [
     "No, Silva. Alguien tiene que contarlo."
    ],
@@ -1463,8 +1522,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 26.583,
-   "sale": 28.446,
+   "entra": 23.542,
+   "sale": 25.405,
    "lineas": [
     "Fue su última orden."
    ],
@@ -1472,8 +1531,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 29.583,
-   "sale": 35.081,
+   "entra": 26.042,
+   "sale": 31.54,
    "lineas": [
     "Su ejército ya se había",
     "deshecho alrededor de él."
@@ -1482,8 +1541,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 78.456,
-   "sale": 84.889,
+   "entra": 63.664,
+   "sale": 70.097,
    "lineas": [
     "Muchos años antes, esos mismos ojos",
     "eran los de un chico de siete años."
@@ -1492,8 +1551,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 91.717,
-   "sale": 92.889,
+   "entra": 73.717,
+   "sale": 74.889,
    "lineas": [
     "¿Son para el general?"
    ],
@@ -1501,8 +1560,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 93.792,
-   "sale": 97.431,
+   "entra": 75.792,
+   "sale": 79.431,
    "lineas": [
     "Para que otros puedan ser libres."
    ],
@@ -1510,8 +1569,8 @@
    "quien": "JUAN VICENTE"
   },
   {
-   "entra": 100.041,
-   "sale": 104.713,
+   "entra": 80.666,
+   "sale": 85.338,
    "lineas": [
     "Su padre, Juan Vicente,",
     "era un hombre de campo."
@@ -1520,8 +1579,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 105.886,
-   "sale": 110.772,
+   "entra": 86.386,
+   "sale": 91.272,
    "lineas": [
     "Sus mejores caballos iban para",
     "el ejército del general Belgrano."
@@ -1530,8 +1589,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 111.745,
-   "sale": 115.257,
+   "entra": 92.162,
+   "sale": 95.674,
    "lineas": [
     "Ellos pelean por todos nosotros."
    ],
@@ -1539,8 +1598,8 @@
    "quien": "JUAN VICENTE"
   },
   {
-   "entra": 115.856,
-   "sale": 117.929,
+   "entra": 96.273,
+   "sale": 98.346,
    "lineas": [
     "Entonces que sean los más rápidos."
    ],
@@ -1548,8 +1607,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 120.0,
-   "sale": 122.726,
+   "entra": 99.0,
+   "sale": 101.726,
    "lineas": [
     "Eran los años de la Revolución de Mayo."
    ],
@@ -1557,8 +1616,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 130.927,
-   "sale": 134.288,
+   "entra": 106.927,
+   "sale": 110.288,
    "lineas": [
     "Sé valiente, Genaro."
    ],
@@ -1566,8 +1625,8 @@
    "quien": "JUAN VICENTE"
   },
   {
-   "entra": 135.157,
-   "sale": 136.512,
+   "entra": 111.157,
+   "sale": 112.512,
    "lineas": [
     "Voy a cuidar a mamá."
    ],
@@ -1575,8 +1634,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 139.5,
-   "sale": 144.15,
+   "entra": 114.625,
+   "sale": 119.275,
    "lineas": [
     "La enfermedad lo tomó por sorpresa."
    ],
@@ -1584,8 +1643,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 145.052,
-   "sale": 149.152,
+   "entra": 120.177,
+   "sale": 124.277,
    "lineas": [
     "La libertad es más que",
     "una palabra, Genaro."
@@ -1594,8 +1653,8 @@
    "quien": "JUAN VICENTE"
   },
   {
-   "entra": 150.794,
-   "sale": 151.67,
+   "entra": 125.211,
+   "sale": 126.087,
    "lineas": [
     "Te lo prometo."
    ],
@@ -1603,8 +1662,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 157.45,
-   "sale": 163.113,
+   "entra": 127.2,
+   "sale": 132.863,
    "lineas": [
     "Genaro tenía siete años. En la casa",
     "quedaban su madre y sus hermanas."
@@ -1613,8 +1672,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 185.5,
-   "sale": 187.851,
+   "entra": 146.5,
+   "sale": 148.851,
    "lineas": [
     "Murió sin testar. Dejó deudas."
    ],
@@ -1622,8 +1681,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 189.583,
-   "sale": 195.321,
+   "entra": 149.5,
+   "sale": 155.238,
    "lineas": [
     "En aquella Corrientes, una viuda",
     "con deudas podía perderlo todo."
@@ -1632,8 +1691,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 197.474,
-   "sale": 202.155,
+   "entra": 156.349,
+   "sale": 161.03,
    "lineas": [
     "María Paula Camelo quedó",
     "sola frente a los reclamos."
@@ -1642,8 +1701,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 211.003,
-   "sale": 212.948,
+   "entra": 166.003,
+   "sale": 167.948,
    "lineas": [
     "Podemos arreglarlo entre nosotros."
    ],
@@ -1651,8 +1710,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 215.583,
-   "sale": 219.552,
+   "entra": 169.667,
+   "sale": 173.636,
    "lineas": [
     "El reclamo más duro vino",
     "de su propio hijastro."
@@ -1661,8 +1720,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 220.583,
-   "sale": 225.696,
+   "entra": 174.25,
+   "sale": 179.363,
    "lineas": [
     "Ella le pidió un arreglo. Él no",
     "quiso oírla y le hizo juicio."
@@ -1671,8 +1730,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 229.87,
-   "sale": 234.933,
+   "entra": 180.328,
+   "sale": 185.391,
    "lineas": [
     "Son órdenes, señora. La deuda es la deuda."
    ],
@@ -1680,8 +1739,8 @@
    "quien": "ACREEDOR"
   },
   {
-   "entra": 235.292,
-   "sale": 239.162,
+   "entra": 185.75,
+   "sale": 189.62,
    "lineas": [
     "Llévense la mesa. La casa no."
    ],
@@ -1689,8 +1748,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 240.985,
-   "sale": 244.549,
+   "entra": 190.735,
+   "sale": 194.299,
    "lineas": [
     "¿Qué más se van a llevar?"
    ],
@@ -1698,8 +1757,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 245.276,
-   "sale": 246.985,
+   "entra": 194.943,
+   "sale": 196.652,
    "lineas": [
     "Nada que no podamos perder, hijo."
    ],
@@ -1707,8 +1766,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 260.5,
-   "sale": 264.779,
+   "entra": 203.5,
+   "sale": 207.779,
    "lineas": [
     "…mis pobres criaturas",
     "huérfanas, en mi compañía,"
@@ -1717,8 +1776,8 @@
    "quien": "VOZ DE MARÍA PAULA"
   },
   {
-   "entra": 264.819,
-   "sale": 267.788,
+   "entra": 207.819,
+   "sale": 210.788,
    "lineas": [
     "han estado careciendo de un todo."
    ],
@@ -1726,8 +1785,8 @@
    "quien": "VOZ DE MARÍA PAULA"
   },
   {
-   "entra": 269.0,
-   "sale": 274.177,
+   "entra": 211.125,
+   "sale": 216.302,
    "lineas": [
     "Le escribió al alcalde para",
     "defender lo poco que quedaba."
@@ -1736,8 +1795,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 275.985,
-   "sale": 279.772,
+   "entra": 217.443,
+   "sale": 221.23,
    "lineas": [
     "Era su palabra contra",
     "la de los acreedores,"
@@ -1746,8 +1805,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 279.812,
-   "sale": 282.749,
+   "entra": 221.27,
+   "sale": 224.207,
    "lineas": [
     "en un juicio que recién empezaba."
    ],
@@ -1755,8 +1814,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 286.247,
-   "sale": 290.695,
+   "entra": 226.122,
+   "sale": 230.57,
    "lineas": [
     "Para una mujer sola, cada",
     "papel era una batalla."
@@ -1765,8 +1824,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 310.99,
-   "sale": 312.012,
+   "entra": 239.99,
+   "sale": 241.012,
    "lineas": [
     "Yo te voy a ayudar."
    ],
@@ -1774,8 +1833,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 314.749,
-   "sale": 320.012,
+   "entra": 243.749,
+   "sale": 249.012,
    "lineas": [
     "Sos un niño. Estudiá. Eso nos va a salvar."
    ],
@@ -1783,8 +1842,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 323.454,
-   "sale": 325.892,
+   "entra": 251.329,
+   "sale": 253.767,
    "lineas": [
     "Tu padre estaría orgulloso de vos."
    ],
@@ -1792,8 +1851,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 326.909,
-   "sale": 329.22,
+   "entra": 254.743,
+   "sale": 257.054,
    "lineas": [
     "Cuando crezca, no nos va a faltar nada."
    ],
@@ -1801,8 +1860,8 @@
    "quien": "GENARO NIÑO"
   },
   {
-   "entra": 332.593,
-   "sale": 334.288,
+   "entra": 259.76,
+   "sale": 261.454,
    "lineas": [
     "Prometeme que vas a estudiar."
    ],
@@ -1810,8 +1869,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 336.0,
-   "sale": 341.232,
+   "entra": 261.833,
+   "sale": 267.065,
    "lineas": [
     "Años después, esa promesa lo",
     "llevaría a estudiar a Buenos Aires."
@@ -1820,8 +1879,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 360.946,
-   "sale": 366.241,
+   "entra": 275.946,
+   "sale": 281.241,
    "lineas": [
     "Dos años y medio de pleito.",
     "Esto fue lo que quedó."
@@ -1830,8 +1889,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 368.481,
-   "sale": 372.998,
+   "entra": 282.439,
+   "sale": 286.956,
    "lineas": [
     "Esto es lo que le corresponde,",
     "señora, saldadas las deudas."
@@ -1840,8 +1899,8 @@
    "quien": "FUNCIONARIO"
   },
   {
-   "entra": 373.725,
-   "sale": 376.358,
+   "entra": 287.642,
+   "sale": 290.275,
    "lineas": [
     "Son los santos de la casa."
    ],
@@ -1849,8 +1908,8 @@
    "quien": "MARÍA PAULA"
   },
   {
-   "entra": 378.485,
-   "sale": 383.983,
+   "entra": 291.443,
+   "sale": 296.941,
    "lineas": [
     "Un nicho con tres imágenes: Santa",
     "Ana, San Sebastián y San Lorenzo."
@@ -1859,8 +1918,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 384.023,
-   "sale": 386.751,
+   "entra": 296.981,
+   "sale": 299.709,
    "lineas": [
     "Algo de ropa. Unos pocos muebles."
    ],
@@ -1868,8 +1927,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 388.5,
-   "sale": 390.258,
+   "entra": 300.042,
+   "sale": 301.8,
    "lineas": [
     "Dios la acompañe, señora."
    ],
@@ -1877,8 +1936,8 @@
    "quien": "VECINO"
   },
   {
-   "entra": 392.922,
-   "sale": 398.639,
+   "entra": 302.88,
+   "sale": 308.597,
    "lineas": [
     "Genaro tenía casi diez años. No",
     "iba a olvidar lo que había visto."
@@ -1887,8 +1946,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 460.778,
-   "sale": 463.713,
+   "entra": 351.778,
+   "sale": 354.713,
    "lineas": [
     "En el barrio le decían",
     "el hijo de la viuda."
@@ -1897,8 +1956,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 465.987,
-   "sale": 470.639,
+   "entra": 356.445,
+   "sale": 361.097,
    "lineas": [
     "Años después, ese chico",
     "iba a gobernar Corrientes."
@@ -1907,8 +1966,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 471.292,
-   "sale": 477.262,
+   "entra": 361.667,
+   "sale": 367.637,
    "lineas": [
     "Y a morir en Pago Largo por lo",
     "que su padre le había enseñado."
@@ -1917,710 +1976,463 @@
    "quien": "NARRADOR"
   }
  ],
+ "musica_edicion": {
+  "original": "animatic-ae/musica/cap1_musica.wav",
+  "recortada": "animatic-ae/musica/cap1_musica_recortada.wav",
+  "fundido_s": 1.0,
+  "cortes": [
+   {
+    "desde": 36.386,
+    "hasta": 50.503,
+    "salto": 14.118,
+    "en_silencio": false,
+    "compases": 8,
+    "costo": 1.54,
+    "nuevo": 36.386,
+    "deriva_antes": -6.93
+   },
+   {
+    "desde": 91.533,
+    "hasta": 98.592,
+    "salto": 7.059,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 1.33,
+    "nuevo": 77.415,
+    "deriva_antes": -4.84
+   },
+   {
+    "desde": 138.739,
+    "hasta": 152.857,
+    "salto": 14.118,
+    "en_silencio": false,
+    "compases": 8,
+    "costo": 1.29,
+    "nuevo": 117.562,
+    "deriva_antes": -7.16
+   },
+   {
+    "desde": 183.74,
+    "hasta": 190.798,
+    "salto": 7.059,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": -2.35,
+    "nuevo": 148.445,
+    "deriva_antes": -4.48
+   },
+   {
+    "desde": 221.24,
+    "hasta": 235.357,
+    "salto": 14.118,
+    "en_silencio": false,
+    "compases": 8,
+    "costo": 0.66,
+    "nuevo": 178.886,
+    "deriva_antes": -7.03
+   },
+   {
+    "desde": 275.505,
+    "hasta": 289.622,
+    "salto": 14.118,
+    "en_silencio": false,
+    "compases": 8,
+    "costo": 1.69,
+    "nuevo": 219.033,
+    "deriva_antes": -6.76
+   },
+   {
+    "desde": 325.799,
+    "hasta": 339.917,
+    "salto": 14.118,
+    "en_silencio": false,
+    "compases": 8,
+    "costo": 1.94,
+    "nuevo": 255.209,
+    "deriva_antes": -6.71
+   },
+   {
+    "desde": 379.623,
+    "hasta": 386.682,
+    "salto": 7.059,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 0.75,
+    "nuevo": 294.915,
+    "deriva_antes": -5.27
+   },
+   {
+    "desde": 410.947,
+    "hasta": 418.006,
+    "salto": 7.059,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 319.18,
+    "deriva_antes": -4.86
+   },
+   {
+    "desde": 436.094,
+    "hasta": 443.153,
+    "salto": 7.059,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 337.268,
+    "deriva_antes": -4.83
+   },
+   {
+    "desde": 473.594,
+    "hasta": 477.124,
+    "salto": 3.529,
+    "en_silencio": true,
+    "compases": 2,
+    "costo": -6.0,
+    "nuevo": 367.709,
+    "deriva_antes": -4.97
+   }
+  ],
+  "tempo": 136.0,
+  "deriva_por_unidad": {
+   "1": 0.0,
+   "2": -2.0,
+   "3": -6.0,
+   "4": 1.12,
+   "5": 0.12,
+   "6": -3.88,
+   "7": -2.82,
+   "8": -3.7,
+   "9": -2.65,
+   "10": -0.53,
+   "11": -0.41,
+   "12": -0.29,
+   "13": -3.23,
+   "14": -3.12
+  },
+  "deriva_max": 6.0,
+  "fin_musica_original": 478.42
+ },
  "musica": {
-  "archivo": "animatic-ae/musica/cap1_musica.wav",
+  "archivo": "animatic-ae/musica/cap1_musica_recortada.wav",
   "ganancia_db": 0.0,
-  "voz_db": -4.8,
+  "voz_db": -2.3,
   "voz_bajo_musica_db": 3.5,
+  "voz_db_sin_subida": -4.2,
+  "voz_subida_db": 2.5,
+  "restos_nuevo": [],
   "ducking": [
    [
     0.0,
     0.0
    ],
    [
-    4.2,
+    2.867,
     0.0
    ],
    [
-    4.5,
+    3.167,
     -2.5
    ],
    [
-    13.663,
+    12.247,
     -2.5
    ],
    [
-    13.963,
+    12.547,
     0.0
    ],
    [
-    15.2,
+    13.2,
     0.0
    ],
    [
-    15.5,
+    13.5,
     -2.5
    ],
    [
-    25.169,
+    31.736,
     -2.5
    ],
    [
-    25.469,
+    32.036,
     0.0
    ],
    [
-    26.283,
+    62.908,
     0.0
    ],
    [
-    26.583,
+    63.208,
     -2.5
    ],
    [
-    35.278,
+    70.397,
     -2.5
    ],
    [
-    35.578,
+    70.697,
     0.0
    ],
    [
-    77.7,
+    72.2,
     0.0
    ],
    [
-    78.0,
+    72.5,
     -2.5
    ],
    [
-    85.189,
+    102.004,
     -2.5
    ],
    [
-    85.489,
+    102.304,
     0.0
    ],
    [
-    90.2,
+    106.2,
     0.0
    ],
    [
-    90.5,
+    106.5,
     -2.5
    ],
    [
-    97.841,
+    132.863,
     -2.5
    ],
    [
-    98.141,
+    133.163,
     0.0
    ],
    [
-    99.283,
+    146.2,
     0.0
    ],
    [
-    99.583,
+    146.5,
     -2.5
    ],
    [
-    118.229,
+    152.15,
     -2.5
    ],
    [
-    118.529,
-    0.0
-   ],
-   [
-    119.7,
-    0.0
-   ],
-   [
-    120.0,
-    -2.5
-   ],
-   [
-    123.004,
-    -2.5
-   ],
-   [
-    123.304,
-    0.0
-   ],
-   [
-    130.2,
-    0.0
-   ],
-   [
-    130.5,
-    -2.5
-   ],
-   [
-    138.282,
-    -2.5
-   ],
-   [
-    138.582,
-    0.0
-   ],
-   [
-    139.2,
-    0.0
-   ],
-   [
-    139.5,
-    -2.5
-   ],
-   [
-    151.974,
-    -2.5
-   ],
-   [
-    152.274,
-    0.0
-   ],
-   [
-    156.7,
-    0.0
-   ],
-   [
-    157.0,
-    -2.5
-   ],
-   [
-    163.113,
-    -2.5
-   ],
-   [
-    163.413,
-    0.0
-   ],
-   [
-    185.2,
-    0.0
-   ],
-   [
-    185.5,
-    -2.5
-   ],
-   [
-    187.851,
-    -2.5
-   ],
-   [
-    188.151,
-    0.0
-   ],
-   [
-    189.283,
-    0.0
-   ],
-   [
-    189.583,
-    -2.5
-   ],
-   [
-    194.5,
-    -2.5
-   ],
-   [
-    194.55,
+    152.2,
     -0.0
    ],
    [
-    195.621,
+    153.3,
     -0.0
    ],
    [
-    195.921,
-    0.0
-   ],
-   [
-    196.7,
-    0.0
-   ],
-   [
-    197.0,
+    153.6,
     -2.5
    ],
    [
-    202.355,
+    161.23,
     -2.5
    ],
    [
-    202.655,
+    161.53,
     0.0
    ],
    [
-    210.2,
+    165.2,
     0.0
    ],
    [
-    210.5,
+    165.5,
     -2.5
    ],
    [
-    214.314,
+    196.652,
     -2.5
    ],
    [
-    214.614,
+    196.952,
     0.0
    ],
    [
-    215.283,
+    203.2,
     0.0
    ],
    [
-    215.583,
+    203.5,
     -2.5
    ],
    [
-    225.938,
+    230.57,
     -2.5
    ],
    [
-    226.238,
+    230.87,
     0.0
    ],
    [
-    229.2,
+    239.2,
     0.0
    ],
    [
-    229.5,
+    239.5,
     -2.5
    ],
    [
-    230.8,
+    267.365,
     -2.5
    ],
    [
-    230.85,
+    267.665,
+    0.0
+   ],
+   [
+    275.2,
+    0.0
+   ],
+   [
+    275.5,
+    -2.5
+   ],
+   [
+    276.0,
+    -2.5
+   ],
+   [
+    276.05,
     -0.0
    ],
    [
-    231.95,
+    277.15,
     -0.0
    ],
    [
-    232.25,
+    277.45,
     -2.5
    ],
    [
-    246.985,
+    308.597,
     -2.5
    ],
    [
-    247.285,
+    308.897,
     0.0
    ],
    [
-    260.2,
+    351.2,
     0.0
    ],
    [
-    260.5,
-    -2.5
-   ],
-   [
-    267.788,
-    -2.5
-   ],
-   [
-    268.088,
-    0.0
-   ],
-   [
-    268.7,
-    0.0
-   ],
-   [
-    269.0,
-    -2.5
-   ],
-   [
-    283.049,
-    -2.5
-   ],
-   [
-    283.349,
-    0.0
-   ],
-   [
-    284.7,
-    0.0
-   ],
-   [
-    285.0,
-    -2.5
-   ],
-   [
-    290.695,
-    -2.5
-   ],
-   [
-    290.995,
-    0.0
-   ],
-   [
-    310.2,
-    0.0
-   ],
-   [
-    310.5,
-    -2.5
-   ],
-   [
-    320.012,
-    -2.5
-   ],
-   [
-    320.312,
-    0.0
-   ],
-   [
-    321.2,
-    0.0
-   ],
-   [
-    321.5,
-    -2.5
-   ],
-   [
-    334.288,
-    -2.5
-   ],
-   [
-    334.588,
-    0.0
-   ],
-   [
-    335.7,
-    0.0
-   ],
-   [
-    336.0,
-    -2.5
-   ],
-   [
-    341.532,
-    -2.5
-   ],
-   [
-    341.832,
-    0.0
-   ],
-   [
-    360.2,
-    0.0
-   ],
-   [
-    360.5,
-    -2.5
-   ],
-   [
-    360.7,
-    -2.5
-   ],
-   [
-    360.75,
+    351.5,
     -0.0
    ],
    [
-    361.85,
+    354.713,
     -0.0
    ],
    [
-    362.15,
-    -2.5
-   ],
-   [
-    366.613,
-    -2.5
-   ],
-   [
-    366.913,
+    355.013,
     0.0
    ],
    [
-    367.7,
+    355.658,
     0.0
    ],
    [
-    368.0,
-    -2.5
-   ],
-   [
-    376.665,
-    -2.5
-   ],
-   [
-    376.965,
-    0.0
-   ],
-   [
-    377.7,
-    0.0
-   ],
-   [
-    378.0,
-    -2.5
-   ],
-   [
-    386.751,
-    -2.5
-   ],
-   [
-    387.051,
-    0.0
-   ],
-   [
-    388.2,
-    0.0
-   ],
-   [
-    388.5,
-    -2.5
-   ],
-   [
-    390.558,
-    -2.5
-   ],
-   [
-    390.858,
-    0.0
-   ],
-   [
-    392.2,
-    0.0
-   ],
-   [
-    392.5,
+    355.958,
     -0.0
    ],
    [
-    398.639,
+    367.779,
     -0.0
    ],
    [
-    398.939,
-    0.0
-   ],
-   [
-    460.2,
-    0.0
-   ],
-   [
-    460.5,
-    -0.0
-   ],
-   [
-    463.713,
-    -0.0
-   ],
-   [
-    464.013,
-    0.0
-   ],
-   [
-    465.2,
-    0.0
-   ],
-   [
-    465.5,
-    -0.0
-   ],
-   [
-    477.404,
-    -0.0
-   ],
-   [
-    477.704,
+    368.079,
     0.0
    ]
   ],
   "tramos": [
    {
-    "desde": 4.5,
-    "hasta": 13.66,
+    "desde": 3.17,
+    "hasta": 12.25,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 15.5,
-    "hasta": 25.17,
+    "desde": 13.5,
+    "hasta": 31.74,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 26.58,
-    "hasta": 35.28,
+    "desde": 63.21,
+    "hasta": 70.4,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 78.0,
-    "hasta": 85.19,
+    "desde": 72.5,
+    "hasta": 102.0,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 90.5,
-    "hasta": 97.84,
+    "desde": 106.5,
+    "hasta": 132.86,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 99.58,
-    "hasta": 118.23,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 120.0,
-    "hasta": 123.0,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 130.5,
-    "hasta": 138.28,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 139.5,
-    "hasta": 151.97,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 157.0,
-    "hasta": 163.11,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 185.5,
-    "hasta": 187.85,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 189.58,
-    "hasta": 195.62,
+    "desde": 146.5,
+    "hasta": 161.23,
     "db": -2.5,
     "golpes": [
-     194.65
+     152.3
     ]
    },
    {
-    "desde": 197.0,
-    "hasta": 202.35,
+    "desde": 165.5,
+    "hasta": 196.65,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 210.5,
-    "hasta": 214.31,
+    "desde": 203.5,
+    "hasta": 230.57,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 215.58,
-    "hasta": 225.94,
+    "desde": 239.5,
+    "hasta": 267.37,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 229.5,
-    "hasta": 246.99,
+    "desde": 275.5,
+    "hasta": 308.6,
     "db": -2.5,
     "golpes": [
-     230.95000000000002
+     276.15000000000003
     ]
    },
    {
-    "desde": 260.5,
-    "hasta": 267.79,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 269.0,
-    "hasta": 283.05,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 285.0,
-    "hasta": 290.69,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 310.5,
-    "hasta": 320.01,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 321.5,
-    "hasta": 334.29,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 336.0,
-    "hasta": 341.53,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 360.5,
-    "hasta": 366.61,
-    "db": -2.5,
-    "golpes": [
-     360.85
-    ]
-   },
-   {
-    "desde": 368.0,
-    "hasta": 376.67,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 378.0,
-    "hasta": 386.75,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 388.5,
-    "hasta": 390.56,
-    "db": -2.5,
-    "golpes": []
-   },
-   {
-    "desde": 392.5,
-    "hasta": 398.64,
+    "desde": 351.5,
+    "hasta": 354.71,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 460.5,
-    "hasta": 463.71,
-    "db": -0.0,
-    "golpes": []
-   },
-   {
-    "desde": 465.5,
-    "hasta": 477.4,
+    "desde": 355.96,
+    "hasta": 367.78,
     "db": -0.0,
     "golpes": []
    }
   ],
   "golpes": [
    0.4,
-   184.4,
-   194.65,
-   230.95000000000002,
-   360.85
+   152.3,
+   276.15000000000003
   ],
-  "nota": "Ducking leve de 2.5 dB bajo la voz (0 dB si la música ya es baja o sobre un golpe; 6 dB donde quedan restos de voces viejas), rampas de 0.3 s; voces a -4.8 dB para quedar 3.5 dB debajo de los picos de la música."
+  "nota": "Ducking leve de 2.5 dB bajo la voz (0 dB si la música ya es baja o sobre un golpe; 6 dB donde quedan restos de voces viejas), rampas de 0.3 s; voces a -2.3 dB (-4.2 dB para quedar 3.5 dB debajo de los picos de la música, subidas 2.5 dB respecto del render anterior: quedan 1.6 dB debajo de los picos de la música)."
  }
 }

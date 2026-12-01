@@ -1,0 +1,266 @@
+{
+ "cap1": {
+  "1": {
+   "dur": 13,
+   "por_que": "Se acorta la espera antes de la primera voz; la fecha sigue entrando a 0,9 s."
+  },
+  "2": {
+   "dur": 21,
+   "por_que": "Silva y Genaro intactos; se quita el plano sostenido después de «Su ejército ya se había deshecho»."
+  },
+  "3": {
+   "dur": 18,
+   "por_que": "La caída (momento clave) pierde 7 s de plano sostenido sin información nueva; sigue en silencio."
+  },
+  "4": {
+   "dur": 9,
+   "por_que": "El cielo y los ojos (clave) se acortan apenas."
+  },
+  "5": {
+   "dur": 11,
+   "por_que": "Raccord de los ojos (clave): la voz del narrador entra antes y el plano se cierra al terminarla."
+  },
+  "6": {
+   "dur": 34,
+   "por_que": "La chacra: las líneas se acercan entre sí; sale el tramo final del cepillado sin diálogo."
+  },
+  "7": {
+   "dur": 40,
+   "por_que": "Muerte del padre (clave): se conservan las cuatro voces y un silencio después; sale el final sostenido antes del negro."
+  },
+  "8": {
+   "dur": 19,
+   "por_que": "El entierro: las dos líneas del narrador se acercan; sale el plano final de la marcha."
+  },
+  "9": {
+   "dur": 38,
+   "por_que": "Los muebles y el hijastro: se conservan las siete líneas; se acortan las pausas entre ellas."
+  },
+  "10": {
+   "dur": 36,
+   "por_que": "La carta de la madre (clave): sale el tramo final de pluma y vela sin voz."
+  },
+  "11": {
+   "dur": 36,
+   "por_que": "Madre e hijo: diálogo completo; sale el abrazo sostenido antes del fundido largo."
+  },
+  "12": {
+   "dur": 40,
+   "por_que": "El nicho (clave): se acortan el carro y los vecinos al final."
+  },
+  "13": {
+   "dur": 36,
+   "por_que": "La vela ante San Sebastián (clave): sigue en silencio, pero 14 s más corta."
+  },
+  "14": {
+   "dur": 18,
+   "por_que": "Placa final y las tres voces del narrador; el negro final se mantiene."
+  }
+ },
+ "cap2": {
+  "1": {
+   "dur": 11,
+   "por_que": "Apertura (clave): el chasque al galope se acorta."
+  },
+  "2": {
+   "dur": 9,
+   "por_que": "La partida que espera: la línea del narrador intacta, menos espera."
+  },
+  "3": {
+   "dur": 6,
+   "por_que": "La rienda sujeta: plano sostenido."
+  },
+  "4": {
+   "dur": 9,
+   "por_que": "El corte antes del lacre (clave) se mantiene; se acorta la mano en alto."
+  },
+  "5": {
+   "dur": 6,
+   "por_que": "Placa del título."
+  },
+  "6": {
+   "dur": 3,
+   "por_que": "«Meses antes» (clave)."
+  },
+  "7": {
+   "dur": 12,
+   "por_que": "La soga y el río: sale el final del plano después de la voz."
+  },
+  "8": {
+   "dur": 15.5,
+   "por_que": "El mercado (clave): las dos voces enteras, pausas más cortas."
+  },
+  "9": {
+   "dur": 8,
+   "por_que": "Raccord con el capítulo 1: los tres cuadros se acortan."
+  },
+  "10": {
+   "dur": 15.6,
+   "por_que": "La caja (clave): voces enteras; casi no se toca."
+  },
+  "11": {
+   "dur": 4,
+   "por_que": "Contraste 1, la moneda: se mantiene, más seco."
+  },
+  "12": {
+   "dur": 12,
+   "por_que": "La ventana: sale el plano final después de «Primero voy a pedir»."
+  },
+  "13": {
+   "dur": 6,
+   "por_que": "Escasez: se queda como el primer paso de la progresión (cueros, monedas, fila)."
+  },
+  "14": {
+   "dur": 15.5,
+   "por_que": "Llegada de Leiva (clave): voces enteras."
+  },
+  "15": {
+   "dur": 3,
+   "por_que": "La soga se afloja: inserto breve."
+  },
+  "16": {
+   "dur": 14,
+   "por_que": "Leiva y Genaro (clave): voces enteras, menos pausa final."
+  },
+  "17": {
+   "dur": 13,
+   "por_que": "El congreso: menos plano sostenido del río."
+  },
+  "18": {
+   "dur": 15,
+   "por_que": "Leiva pide escribir la carta (clave): voces enteras."
+  },
+  "19": {
+   "dur": 4,
+   "por_que": "Genaro apaga la vela: el gesto se ve en 4 s."
+  },
+  "20": {
+   "dur": 3,
+   "por_que": "Contraste 2, la luz: inserto breve."
+  },
+  "21": {
+   "dur": 7.5,
+   "por_que": "Leiva escribe y lacra la carta."
+  },
+  "22": {
+   "dur": 5.5,
+   "por_que": "La entrega al chasque."
+  },
+  "23": {
+   "dur": 3,
+   "por_que": "Regreso a la intercepción (clave): bisagra breve."
+  },
+  "24": {
+   "dur": 7,
+   "por_que": "La cadena de manos."
+  },
+  "25": {
+   "dur": 7,
+   "por_que": "Palermo: el lacre roto y «Constitución»."
+  },
+  "26": {
+   "dur": 3,
+   "por_que": "Montaje paralelo (clave): el sello de Genaro."
+  },
+  "27": {
+   "dur": 9,
+   "por_que": "El salón y la carta que se guarda: el travelling se acorta."
+  },
+  "28": {
+   "dur": 15.5,
+   "por_que": "La nota de Buenos Aires: voces enteras."
+  },
+  "29": {
+   "dur": 6,
+   "por_que": "La soga suma una vuelta."
+  },
+  "30": {
+   "dur": 6,
+   "por_que": "El mapa: la línea del narrador ocupa todo el plano."
+  },
+  "31": {
+   "dur": 12,
+   "por_que": "Cullen huye: sale el plano sostenido de la capa olvidada."
+  },
+  "32": {
+   "dur": 7,
+   "por_que": "Tercera vuelta de la soga."
+  },
+  "33": {
+   "dur": 4,
+   "por_que": "El mapa se cierra."
+  },
+  "34": {
+   "dur": 5,
+   "por_que": "Contraste 3, los cueros: segundo paso de la progresión de escasez."
+  },
+  "35": {
+   "dur": 0,
+   "por_que": "SE SACA. Repetía la caja con una moneda y la fila, que ya se ven en la unidad 13 y en los insertos de la escena de la soledad."
+  },
+  "36": {
+   "dur": 15,
+   "por_que": "Soledad (clave): diálogo intacto; solo se ajusta la pausa final."
+  },
+  "37": {
+   "dur": 12,
+   "por_que": "Soledad: diálogo intacto; sale el primer plano sostenido final."
+  },
+  "38": {
+   "dur": 6,
+   "por_que": "Soledad: el silencio a tres se mantiene, más breve."
+  },
+  "39": {
+   "dur": 9,
+   "por_que": "Soledad: «Si callamos…» intacto."
+  },
+  "40": {
+   "dur": 9,
+   "por_que": "Soledad: «Que responda la Legislatura…» intacto."
+  },
+  "41": {
+   "dur": 9,
+   "por_que": "Soledad: la salida de Ferré, en silencio."
+  },
+  "42": {
+   "dur": 9,
+   "por_que": "Soledad: Genaro solo, en silencio; la cámara se queda 9 s."
+  },
+  "43": {
+   "dur": 7,
+   "por_que": "La ventana y el puerto."
+  },
+  "44": {
+   "dur": 9,
+   "por_que": "La Legislatura."
+  },
+  "45": {
+   "dur": 11,
+   "por_que": "El lacre en la caja: sale el viento sostenido después de la voz."
+  },
+  "46": {
+   "dur": 9,
+   "por_que": "La lectura de la respuesta (clave)."
+  },
+  "47": {
+   "dur": 13,
+   "por_que": "1 de diciembre de 1838 (clave)."
+  },
+  "48": {
+   "dur": 8,
+   "por_que": "La soga se suelta."
+  },
+  "49": {
+   "dur": 12,
+   "por_que": "«Ahora le toca contestar»: voces enteras."
+  },
+  "50": {
+   "dur": 14,
+   "por_que": "Final A (clave): las lanzas en el horizonte."
+  },
+  "51": {
+   "dur": 4,
+   "por_que": "Placa «3 · El precio»."
+  }
+ }
+}

@@ -1,10 +1,10 @@
 · tipografía serif: Baskerville / Baskerville-Italic
-· Cap1 · El hijo de la viuda: música con 127 claves de ducking
+· Cap1 · El hijo de la viuda: música con 57 claves de ducking
 · Cap1 · El hijo de la viuda: 52 subtítulos (HelveticaNeue-Medium, 54 px)
-· Cap1 · El hijo de la viuda: 14 unidades, 23 cuadros, 49 voces, 3 placas y fechas, 480 s
-· Cap2 · Lo que se reclama (final A): música con 161 claves de ducking
+· Cap1 · El hijo de la viuda: 14 unidades, 23 cuadros, 49 voces, 3 placas y fechas, 369 s
+· Cap2 · Lo que se reclama (final A): música con 157 claves de ducking
 · Cap2 · Lo que se reclama (final A): 50 subtítulos (HelveticaNeue-Medium, 54 px)
-· Cap2 · Lo que se reclama (final A): 51 unidades, 93 cuadros, 44 voces, 4 placas y fechas, 549 s
+· Cap2 · Lo que se reclama (final A): 50 unidades, 91 cuadros, 44 voces, 4 placas y fechas, 438.125 s
 · final A: 19 s
 · final B: 18 s
 · final C: 17 s

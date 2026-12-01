@@ -98,7 +98,10 @@ export const ducking = () => {
     console.log('· sin musica/*.wav: la pista «MÚSICA (del dueño)» queda con silencio');
     return;
   }
-  execFileSync(fs.existsSync(venv) ? venv : 'python3', [path.join(AQUI, 'musica.py'), 'ducking'], {stdio: 'inherit'});
+  const py = fs.existsSync(venv) ? venv : 'python3';
+  // si hay recorte (recorte.json), la música se edita primero para que dure lo mismo que el montaje
+  execFileSync(py, [path.join(AQUI, 'musica.py'), 'recortar'], {stdio: 'inherit'});
+  execFileSync(py, [path.join(AQUI, 'musica.py'), 'ducking'], {stdio: 'inherit'});
 };
 
 /**

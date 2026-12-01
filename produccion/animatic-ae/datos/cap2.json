@@ -7,7 +7,7 @@
  "ancho": 1920,
  "alto": 1080,
  "fps": 24,
- "duracion": 549.0,
+ "duracion": 438.125,
  "unidades": [
   {
    "n": 1,
@@ -18,8 +18,8 @@
    "sonido": "Cascos sobre tierra, agua del arroyo contra la balsa, el pulso grave sigue.",
    "tr": "Corte al recodo del camino.",
    "entra": 0.0,
-   "sale": 14.0,
-   "dur": 14.0,
+   "sale": 11.0,
+   "dur": 11.0,
    "dur_escaleta": 14,
    "transicion": {
     "tipo": "corte",
@@ -30,14 +30,14 @@
     {
      "img": "storyboard-cap2-lapiz/img/v4_i2a.jpg",
      "entra": 0.0,
-     "sale": 7.0,
+     "sale": 5.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_i2b.jpg",
-     "entra": 7.0,
-     "sale": 14.0,
+     "entra": 5.5,
+     "sale": 11.0,
      "raccord": false,
      "texto": ""
     }
@@ -45,7 +45,11 @@
    "voces": [],
    "fecha": "1838",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 14,
+   "entra_original": 0.0,
+   "sale_original": 14.0,
+   "recorte": "Apertura (clave): el chasque al galope se acorta."
   },
   {
    "n": 2,
@@ -55,9 +59,9 @@
    "accion": "Nadie se mueve. El chasque los ve demasiado tarde.",
    "sonido": "El galope se corta en seco. Respiración de caballos, cuero de la alforja. El pulso se detiene.",
    "tr": "Corte a la cadena de manos.",
-   "entra": 14.0,
-   "sale": 26.0,
-   "dur": 12.0,
+   "entra": 11.0,
+   "sale": 20.0,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -67,8 +71,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_i3a.jpg",
-     "entra": 14.0,
-     "sale": 26.0,
+     "entra": 11.0,
+     "sale": 20.0,
      "raccord": false,
      "texto": ""
     }
@@ -78,7 +82,7 @@
      "quien": "NARRADOR",
      "texto": "Esa alforja llevaba una carta para el gobernador de Santa Fe.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u02_1.mp3",
-     "entra": 15.5,
+     "entra": 12.125,
      "dur": 5.7208,
      "dur_mp3": 5.7208,
      "nueva": true,
@@ -93,14 +97,18 @@
       ]
      ],
      "audible": [
-      16.003,
-      21.036
+      12.628,
+      17.661
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 14.0,
+   "sale_original": 26.0,
+   "recorte": "La partida que espera: la línea del narrador intacta, menos espera."
   },
   {
    "n": 3,
@@ -110,9 +118,9 @@
    "accion": "Lo detienen sin golpes.",
    "sonido": "El galope se corta en seco. Respiración de caballos.",
    "tr": "Corte a la cadena de manos.",
-   "entra": 26.0,
-   "sale": 36.0,
-   "dur": 10.0,
+   "entra": 20.0,
+   "sale": 26.0,
+   "dur": 6.0,
    "dur_escaleta": 10,
    "transicion": {
     "tipo": "corte",
@@ -122,8 +130,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_i3b.jpg",
-     "entra": 26.0,
-     "sale": 36.0,
+     "entra": 20.0,
+     "sale": 26.0,
      "raccord": false,
      "texto": ""
     }
@@ -131,7 +139,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 10,
+   "entra_original": 26.0,
+   "sale_original": 36.0,
+   "recorte": "La rienda sujeta: plano sostenido."
   },
   {
    "n": 4,
@@ -141,9 +153,9 @@
    "accion": "Punto de máxima tensión. El lacre sigue entero. Negro.",
    "sonido": "Cuero de la alforja; el pulso grave sube y se corta de golpe con el negro.",
    "tr": "Corte a negro y título.",
-   "entra": 36.0,
-   "sale": 48.0,
-   "dur": 12.0,
+   "entra": 26.0,
+   "sale": 35.0,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "final_negro",
@@ -153,15 +165,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_i3c.jpg",
-     "entra": 36.0,
-     "sale": 42.0,
+     "entra": 26.0,
+     "sale": 30.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v5_corte.jpg",
-     "entra": 42.0,
-     "sale": 48.0,
+     "entra": 30.5,
+     "sale": 35.0,
      "raccord": false,
      "texto": ""
     }
@@ -169,7 +181,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 36.0,
+   "sale_original": 48.0,
+   "recorte": "El corte antes del lacre (clave) se mantiene; se acorta la mano en alto."
   },
   {
    "n": 5,
@@ -179,9 +195,9 @@
    "accion": "2 · Lo que se reclama",
    "sonido": "Silencio.",
    "tr": "Corte",
-   "entra": 48.0,
-   "sale": 56.0,
-   "dur": 8.0,
+   "entra": 35.0,
+   "sale": 41.0,
+   "dur": 6.0,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -195,7 +211,11 @@
     "kicker": "Capítulo 2",
     "titulo": "Lo que se reclama"
    },
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 48.0,
+   "sale_original": 56.0,
+   "recorte": "Placa del título."
   },
   {
    "n": 6,
@@ -205,9 +225,9 @@
    "accion": "Meses antes",
    "sonido": "Silencio.",
    "tr": "Corte",
-   "entra": 56.0,
-   "sale": 60.0,
-   "dur": 4.0,
+   "entra": 41.0,
+   "sale": 44.0,
+   "dur": 3.0,
    "dur_escaleta": 4,
    "transicion": {
     "tipo": "corte",
@@ -222,7 +242,11 @@
     "titulo": "Meses antes",
     "bajada": ""
    },
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 56.0,
+   "sale_original": 60.0,
+   "recorte": "«Meses antes» (clave)."
   },
   {
    "n": 7,
@@ -232,9 +256,9 @@
    "accion": "Una mano prueba el cabo. No cede. Es la primera vuelta de la soga.",
    "sonido": "Agua mínima, madera que golpea; sin música.",
    "tr": "Corte por sonido del cabo.",
-   "entra": 60.0,
-   "sale": 76.0,
-   "dur": 16.0,
+   "entra": 44.0,
+   "sale": 56.0,
+   "dur": 12.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -244,15 +268,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u01a.jpg",
-     "entra": 60.0,
-     "sale": 68.0,
+     "entra": 44.0,
+     "sale": 50.0,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u01b.jpg",
-     "entra": 68.0,
-     "sale": 76.0,
+     "entra": 50.0,
+     "sale": 56.0,
      "raccord": false,
      "texto": ""
     }
@@ -262,20 +286,24 @@
      "quien": "NARRADOR",
      "texto": "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje.",
      "archivo": "storyboard-cap2-lapiz/audio/u02_0.mp3",
-     "entra": 60.5,
+     "entra": 44.5,
      "dur": 10.2139,
      "dur_mp3": 10.1878,
      "nueva": false,
      "ev": [],
      "audible": [
-      60.911,
-      70.403
+      44.911,
+      54.403
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 60.0,
+   "sale_original": 76.0,
+   "recorte": "La soga y el río: sale el final del plano después de la voz."
   },
   {
    "n": 8,
@@ -285,9 +313,9 @@
    "accion": "La mujer mira la sal que cae en su pañuelo. El vendedor niega con la cabeza y cierra la bolsa.",
    "sonido": "Mercado apagado, balanza que oscila, sal que cae.",
    "tr": "Corte a la ventana de Genaro.",
-   "entra": 76.0,
-   "sale": 92.0,
-   "dur": 16.0,
+   "entra": 56.0,
+   "sale": 71.5,
+   "dur": 15.5,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -297,15 +325,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u06a.jpg",
-     "entra": 76.0,
-     "sale": 84.0,
+     "entra": 56.0,
+     "sale": 63.75,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_u06b.jpg",
-     "entra": 84.0,
-     "sale": 92.0,
+     "entra": 63.75,
+     "sale": 71.5,
      "raccord": false,
      "texto": ""
     }
@@ -315,34 +343,38 @@
      "quien": "VENDEDOR",
      "texto": "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?",
      "archivo": "storyboard-cap2-lapiz/audio/v3_u06_0.mp3",
-     "entra": 76.5,
+     "entra": 56.5,
      "dur": 5.4596,
      "dur_mp3": 5.4335,
      "nueva": false,
      "ev": [],
      "audible": [
-      77.367,
-      81.811
+      57.367,
+      61.811
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "En junio se abrieron pasos por tierra. El río siguió cerrado.",
      "archivo": "storyboard-cap2-lapiz/audio/v3_u06_1.mp3",
-     "entra": 82.2917,
+     "entra": 62.2917,
      "dur": 8.0196,
      "dur_mp3": 7.9935,
      "nueva": false,
      "ev": [],
      "audible": [
-      82.292,
-      88.185
+      62.292,
+      68.185
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 76.0,
+   "sale_original": 92.0,
+   "recorte": "El mercado (clave): las dos voces enteras, pausas más cortas."
   },
   {
    "n": 9,
@@ -352,9 +384,9 @@
    "accion": "Raccord de mano: vela → botón. Se detiene al abrochar un botón. Oye golpes en la puerta.",
    "sonido": "Tela, dos golpes secos; entra el ruido del puerto.",
    "tr": "Corte a la puerta.",
-   "entra": 92.0,
-   "sale": 104.0,
-   "dur": 12.0,
+   "entra": 71.5,
+   "sale": 79.5,
+   "dur": 8.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -364,22 +396,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u04r.jpg",
-     "entra": 92.0,
-     "sale": 95.0,
+     "entra": 71.5,
+     "sale": 73.5,
      "raccord": true,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u04a.jpg",
-     "entra": 95.0,
-     "sale": 99.5,
+     "entra": 73.5,
+     "sale": 76.5,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u04b.jpg",
-     "entra": 99.5,
-     "sale": 104.0,
+     "entra": 76.5,
+     "sale": 79.5,
      "raccord": false,
      "texto": ""
     }
@@ -389,7 +421,7 @@
      "quien": "NARRADOR",
      "texto": "El hijo de la viuda era ahora el gobernador de Corrientes.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u09_1.mp3",
-     "entra": 95.0,
+     "entra": 73.5,
      "dur": 4.604,
      "dur_mp3": 4.604,
      "nueva": true,
@@ -404,14 +436,18 @@
       ]
      ],
      "audible": [
-      95.0,
-      99.304
+      73.5,
+      77.804
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 92.0,
+   "sale_original": 104.0,
+   "recorte": "Raccord con el capítulo 1: los tres cuadros se acortan."
   },
   {
    "n": 10,
@@ -421,9 +457,9 @@
    "accion": "Genaro toma una moneda, la mira y la deja caer. Suena sola contra la madera de la caja casi vacía.",
    "sonido": "Bisagra del cofre, una moneda que cae y rebota; silencio.",
    "tr": "Corte directo por el sonido de la moneda a la aduana de Buenos Aires.",
-   "entra": 104.0,
-   "sale": 120.0,
-   "dur": 16.0,
+   "entra": 79.5,
+   "sale": 95.0833,
+   "dur": 15.5833,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -433,15 +469,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u05a.jpg",
-     "entra": 104.0,
-     "sale": 112.0,
+     "entra": 79.5,
+     "sale": 87.2917,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_u05b.jpg",
-     "entra": 112.0,
-     "sale": 120.0,
+     "entra": 87.2917,
+     "sale": 95.0833,
      "raccord": false,
      "texto": ""
     }
@@ -451,21 +487,21 @@
      "quien": "NARRADOR",
      "texto": "Meses antes, ante Rosas, había elegido la cautela. La caja de la provincia no daba para otra cosa.",
      "archivo": "storyboard-cap2-lapiz/audio/v3_u05_0.mp3",
-     "entra": 104.5,
+     "entra": 80.0,
      "dur": 9.2212,
      "dur_mp3": 9.1951,
      "nueva": false,
      "ev": [],
      "audible": [
-      104.896,
-      113.425
+      80.396,
+      88.925
      ]
     },
     {
      "quien": "TESORERO",
      "texto": "Es todo lo que hay, gobernador. Y los sueldos vencen.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u10_1.mp3",
-     "entra": 114.2917,
+     "entra": 89.5833,
      "dur": 4.728,
      "dur_mp3": 4.728,
      "nueva": true,
@@ -480,14 +516,18 @@
       ]
      ],
      "audible": [
-      114.292,
-      119.02
+      89.583,
+      94.311
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 104.0,
+   "sale_original": 120.0,
+   "recorte": "La caja (clave): voces enteras; casi no se toca."
   },
   {
    "n": 11,
@@ -497,9 +537,9 @@
    "accion": "Las manos apilan monedas sin mirar. Nadie cuenta: sobra.",
    "sonido": "Sin narrador. El mismo tintineo de la última moneda de Corrientes, ahora multiplicado: decenas de monedas que se apilan, como un murmullo metálico.",
    "tr": "Corte seco de vuelta a Corrientes: la ventana de Genaro.",
-   "entra": 120.0,
-   "sale": 125.0,
-   "dur": 5.0,
+   "entra": 95.0833,
+   "sale": 99.0833,
+   "dur": 4.0,
    "dur_escaleta": 5,
    "transicion": {
     "tipo": "corte",
@@ -509,8 +549,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v7_aduana.jpg",
-     "entra": 120.0,
-     "sale": 125.0,
+     "entra": 95.0833,
+     "sale": 99.0833,
      "raccord": false,
      "texto": ""
     }
@@ -518,7 +558,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 5,
+   "entra_original": 120.0,
+   "sale_original": 125.0,
+   "recorte": "Contraste 1, la moneda: se mantiene, más seco."
   },
   {
    "n": 12,
@@ -528,9 +572,9 @@
    "accion": "Genaro no responde enseguida. Vuelve a cerrar apenas la hoja de la ventana.",
    "sonido": "Bisagra, corriente leve, respiración.",
    "tr": "Corte al papel en mesa.",
-   "entra": 125.0,
-   "sale": 141.0,
-   "dur": 16.0,
+   "entra": 99.0833,
+   "sale": 111.0833,
+   "dur": 12.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -540,22 +584,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u07a.jpg",
-     "entra": 125.0,
-     "sale": 130.3333,
+     "entra": 99.0833,
+     "sale": 103.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u07b.jpg",
-     "entra": 130.3333,
-     "sale": 135.6667,
+     "entra": 103.0833,
+     "sale": 107.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_p7.jpg",
-     "entra": 135.6667,
-     "sale": 141.0,
+     "entra": 107.0833,
+     "sale": 111.0833,
      "raccord": false,
      "texto": ""
     }
@@ -565,20 +609,24 @@
      "quien": "GENARO",
      "texto": "Primero voy a pedir. Todavía hay un camino para pedir.",
      "archivo": "storyboard-cap2-lapiz/audio/u07_0.mp3",
-     "entra": 125.5,
+     "entra": 99.5833,
      "dur": 9.5869,
      "dur_mp3": 9.5608,
      "nueva": false,
      "ev": [],
      "audible": [
-      126.032,
-      133.05
+      100.115,
+      107.133
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 125.0,
+   "sale_original": 141.0,
+   "recorte": "La ventana: sale el plano final después de «Primero voy a pedir»."
   },
   {
    "n": 13,
@@ -588,8 +636,8 @@
    "accion": "Nadie se mueve. La pila sube; la caja baja.",
    "sonido": "Sin narrador. Moscas sobre los cueros, una moneda que gira y se detiene, murmullo bajo en la puerta.",
    "tr": "Corte seco.",
-   "entra": 141.0,
-   "sale": 147.0,
+   "entra": 111.0833,
+   "sale": 117.0833,
    "dur": 6.0,
    "dur_escaleta": 6,
    "transicion": {
@@ -600,22 +648,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_e1a.jpg",
-     "entra": 141.0,
-     "sale": 143.0,
+     "entra": 111.0833,
+     "sale": 113.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_e1b.jpg",
-     "entra": 143.0,
-     "sale": 145.0,
+     "entra": 113.0833,
+     "sale": 115.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_e1c.jpg",
-     "entra": 145.0,
-     "sale": 147.0,
+     "entra": 115.0833,
+     "sale": 117.0833,
      "raccord": false,
      "texto": ""
     }
@@ -625,7 +673,7 @@
      "quien": "NARRADOR",
      "texto": "Todo pagaba en la aduana de Buenos Aires.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u13_1.mp3",
-     "entra": 141.5,
+     "entra": 111.5833,
      "dur": 4.472,
      "dur_mp3": 4.472,
      "nueva": true,
@@ -636,14 +684,18 @@
       ]
      ],
      "audible": [
-      142.024,
-      145.672
+      112.107,
+      115.755
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 141.0,
+   "sale_original": 147.0,
+   "recorte": "Escasez: se queda como el primer paso de la progresión (cueros, monedas, fila)."
   },
   {
    "n": 14,
@@ -653,9 +705,9 @@
    "accion": "Genaro oye una voz desde fuera de campo y se vuelve.",
    "sonido": "Pasos, goteo de abrigo; nada de trueno.",
    "tr": "Corte a Genaro.",
-   "entra": 147.0,
-   "sale": 163.0,
-   "dur": 16.0,
+   "entra": 117.0833,
+   "sale": 132.5833,
+   "dur": 15.5,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -665,15 +717,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u10a.jpg",
-     "entra": 147.0,
-     "sale": 155.0,
+     "entra": 117.0833,
+     "sale": 124.8333,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u10b.jpg",
-     "entra": 155.0,
-     "sale": 163.0,
+     "entra": 124.8333,
+     "sale": 132.5833,
      "raccord": false,
      "texto": ""
     }
@@ -683,21 +735,21 @@
      "quien": "NARRADOR",
      "texto": "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen.",
      "archivo": "storyboard-cap2-lapiz/audio/u10_0.mp3",
-     "entra": 147.5,
+     "entra": 117.5833,
      "dur": 6.1388,
      "dur_mp3": 6.1127,
      "nueva": false,
      "ev": [],
      "audible": [
-      147.9,
-      153.375
+      117.983,
+      123.458
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Diputado de Santa Fe, había cruzado ríos desbordados para hacer una sola pregunta.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u14_1.mp3",
-     "entra": 154.2083,
+     "entra": 124.0833,
      "dur": 7.437,
      "dur_mp3": 7.437,
      "nueva": true,
@@ -708,14 +760,18 @@
       ]
      ],
      "audible": [
-      154.688,
-      161.345
+      124.563,
+      131.22
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 147.0,
+   "sale_original": 163.0,
+   "recorte": "Llegada de Leiva (clave): voces enteras."
   },
   {
    "n": 15,
@@ -725,9 +781,9 @@
    "accion": "La soga se afloja apenas. Nadie la toca.",
    "sonido": "Crujido de cáñamo; agua.",
    "tr": "Corte a Leiva.",
-   "entra": 163.0,
-   "sale": 167.0,
-   "dur": 4.0,
+   "entra": 132.5833,
+   "sale": 135.5833,
+   "dur": 3.0,
    "dur_escaleta": 4,
    "transicion": {
     "tipo": "corte",
@@ -737,8 +793,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u09a.jpg",
-     "entra": 163.0,
-     "sale": 167.0,
+     "entra": 132.5833,
+     "sale": 135.5833,
      "raccord": false,
      "texto": ""
     }
@@ -746,7 +802,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 163.0,
+   "sale_original": 167.0,
+   "recorte": "La soga se afloja: inserto breve."
   },
   {
    "n": 16,
@@ -756,9 +816,9 @@
    "accion": "Leiva deja un pliego cerrado, sin texto visible. Genaro no lo toca.",
    "sonido": "Papel deslizándose; patio casi mudo.",
    "tr": "Corte al pliego.",
-   "entra": 167.0,
-   "sale": 183.0,
-   "dur": 16.0,
+   "entra": 135.5833,
+   "sale": 149.5833,
+   "dur": 14.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -768,15 +828,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u11a.jpg",
-     "entra": 167.0,
-     "sale": 175.0,
+     "entra": 135.5833,
+     "sale": 142.5833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u11b.jpg",
-     "entra": 175.0,
-     "sale": 183.0,
+     "entra": 142.5833,
+     "sale": 149.5833,
      "raccord": false,
      "texto": ""
     }
@@ -786,21 +846,21 @@
      "quien": "LEIVA",
      "texto": "Cullen quiere saber si todavía hay una salida entre provincias.",
      "archivo": "storyboard-cap2-lapiz/audio/u11_0.mp3",
-     "entra": 167.5,
+     "entra": 136.0833,
      "dur": 5.8776,
      "dur_mp3": 5.8514,
      "nueva": false,
      "ev": [],
      "audible": [
-      167.5,
-      173.351
+      136.083,
+      141.934
      ]
     },
     {
      "quien": "GENARO",
      "texto": "Hay un remedio. Pero a Buenos Aires no le va a gustar.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u16_1.mp3",
-     "entra": 174.2083,
+     "entra": 142.3333,
      "dur": 5.836,
      "dur_mp3": 5.836,
      "nueva": true,
@@ -811,14 +871,18 @@
       ]
      ],
      "audible": [
-      174.677,
-      179.744
+      142.802,
+      147.869
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 167.0,
+   "sale_original": 183.0,
+   "recorte": "Leiva y Genaro (clave): voces enteras, menos pausa final."
   },
   {
    "n": 17,
@@ -828,9 +892,9 @@
    "accion": "Se decide a contestar, pero habla mirando a Leiva, no al papel.",
    "sonido": "Papel, primer soplo de viento.",
    "tr": "Corte al río.",
-   "entra": 183.0,
-   "sale": 199.0,
-   "dur": 16.0,
+   "entra": 149.5833,
+   "sale": 162.5833,
+   "dur": 13.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -840,15 +904,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u12a.jpg",
-     "entra": 183.0,
-     "sale": 191.0,
+     "entra": 149.5833,
+     "sale": 156.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u12b.jpg",
-     "entra": 191.0,
-     "sale": 199.0,
+     "entra": 156.0833,
+     "sale": 162.5833,
      "raccord": false,
      "texto": ""
     }
@@ -858,21 +922,21 @@
      "quien": "GENARO",
      "texto": "Un congreso. Que las provincias acuerden una constitución.",
      "archivo": "storyboard-cap2-lapiz/audio/u12_0.mp3",
-     "entra": 183.5,
+     "entra": 150.0833,
      "dur": 5.6163,
      "dur_mp3": 5.5902,
      "nueva": false,
      "ev": [],
      "audible": [
-      183.905,
-      189.09
+      150.488,
+      155.673
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Para Rosas, hablar de constitución era una herejía.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u17_1.mp3",
-     "entra": 190.2083,
+     "entra": 156.0833,
      "dur": 5.381,
      "dur_mp3": 5.381,
      "nueva": true,
@@ -883,14 +947,18 @@
       ]
      ],
      "audible": [
-      190.727,
-      195.589
+      156.602,
+      161.464
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 183.0,
+   "sale_original": 199.0,
+   "recorte": "El congreso: menos plano sostenido del río."
   },
   {
    "n": 18,
@@ -900,9 +968,9 @@
    "accion": "Leiva pregunta sin levantar la voz. Genaro tarda en responder.",
    "sonido": "Viento contra persiana, pausa larga.",
    "tr": "Corte al lacre.",
-   "entra": 199.0,
-   "sale": 215.0,
-   "dur": 16.0,
+   "entra": 162.5833,
+   "sale": 177.5833,
+   "dur": 15.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -912,15 +980,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u13a.jpg",
-     "entra": 199.0,
-     "sale": 207.0,
+     "entra": 162.5833,
+     "sale": 170.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u13b.jpg",
-     "entra": 207.0,
-     "sale": 215.0,
+     "entra": 170.0833,
+     "sale": 177.5833,
      "raccord": false,
      "texto": ""
     }
@@ -930,35 +998,35 @@
      "quien": "LEIVA",
      "texto": "¿Y si Buenos Aires no acepta?",
      "archivo": "storyboard-cap2-lapiz/audio/u13_0.mp3",
-     "entra": 199.5,
+     "entra": 163.0833,
      "dur": 4.0751,
      "dur_mp3": 4.049,
      "nueva": false,
      "ev": [],
      "audible": [
-      199.903,
-      203.232
+      163.486,
+      166.815
      ]
     },
     {
      "quien": "GENARO",
      "texto": "Entonces sabremos qué nos dejan hacer.",
      "archivo": "storyboard-cap2-lapiz/audio/u13_1.mp3",
-     "entra": 203.9167,
+     "entra": 167.5417,
      "dur": 5.1461,
      "dur_mp3": 5.12,
      "nueva": false,
      "ev": [],
      "audible": [
-      204.402,
-      209.037
+      168.027,
+      172.662
      ]
     },
     {
      "quien": "LEIVA",
      "texto": "Se lo escribo a Cullen esta misma noche.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u18_1.mp3",
-     "entra": 209.7083,
+     "entra": 173.0417,
      "dur": 3.363,
      "dur_mp3": 3.363,
      "nueva": true,
@@ -969,14 +1037,18 @@
       ]
      ],
      "audible": [
-      209.708,
-      212.765
+      173.042,
+      176.099
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 199.0,
+   "sale_original": 215.0,
+   "recorte": "Leiva pide escribir la carta (clave): voces enteras."
   },
   {
    "n": 19,
@@ -986,9 +1058,9 @@
    "accion": "Apaga una vela para ahorrar. Sigue trabajando.",
    "sonido": "Pabilo que se apaga; un silencio corto.",
    "tr": "Corte directo por el pabilo a Palermo.",
-   "entra": 215.0,
-   "sale": 221.0,
-   "dur": 6.0,
+   "entra": 177.5833,
+   "sale": 181.5833,
+   "dur": 4.0,
    "dur_escaleta": 6,
    "transicion": {
     "tipo": "corte",
@@ -998,15 +1070,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_aa.jpg",
-     "entra": 215.0,
-     "sale": 218.0,
+     "entra": 177.5833,
+     "sale": 179.5833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_ab.jpg",
-     "entra": 218.0,
-     "sale": 221.0,
+     "entra": 179.5833,
+     "sale": 181.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1014,7 +1086,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 215.0,
+   "sale_original": 221.0,
+   "recorte": "Genaro apaga la vela: el gesto se ve en 4 s."
   },
   {
    "n": 20,
@@ -1024,9 +1100,9 @@
    "accion": "Nadie está sentado. La luz sobra.",
    "sonido": "Sin narrador. El crepitar de muchas llamas a la vez, después del pabilo apagado.",
    "tr": "Corte a Leiva, que escribe a la luz de una sola vela.",
-   "entra": 221.0,
-   "sale": 225.0,
-   "dur": 4.0,
+   "entra": 181.5833,
+   "sale": 184.5833,
+   "dur": 3.0,
    "dur_escaleta": 4,
    "transicion": {
     "tipo": "corte",
@@ -1036,8 +1112,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v7_candelabro.jpg",
-     "entra": 221.0,
-     "sale": 225.0,
+     "entra": 181.5833,
+     "sale": 184.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1045,7 +1121,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 221.0,
+   "sale_original": 225.0,
+   "recorte": "Contraste 2, la luz: inserto breve."
   },
   {
    "n": 21,
@@ -1055,9 +1135,9 @@
    "accion": "Leiva escribe y sella la carta que lleva la propuesta de Genaro.",
    "sonido": "Lacre que chisporrotea, hebilla. Empieza un pulso grave, como un corazón.",
    "tr": "Corte por sonido de la hebilla al galope.",
-   "entra": 225.0,
-   "sale": 233.0,
-   "dur": 8.0,
+   "entra": 184.5833,
+   "sale": 192.0833,
+   "dur": 7.5,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -1067,22 +1147,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_leiva.jpg",
-     "entra": 225.0,
-     "sale": 227.6667,
+     "entra": 184.5833,
+     "sale": 187.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u14a.jpg",
-     "entra": 227.6667,
-     "sale": 230.3333,
+     "entra": 187.0833,
+     "sale": 189.5833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u14b.jpg",
-     "entra": 230.3333,
-     "sale": 233.0,
+     "entra": 189.5833,
+     "sale": 192.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1092,7 +1172,7 @@
      "quien": "NARRADOR",
      "texto": "Leiva escribió que el remedio existía: organizar el país.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u21_1.mp3",
-     "entra": 225.5,
+     "entra": 185.0833,
      "dur": 6.111,
      "dur_mp3": 6.111,
      "nueva": true,
@@ -1103,14 +1183,18 @@
       ]
      ],
      "audible": [
-      225.5,
-      231.31
+      185.083,
+      190.893
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 225.0,
+   "sale_original": 233.0,
+   "recorte": "Leiva escribe y lacra la carta."
   },
   {
    "n": 22,
@@ -1120,9 +1204,9 @@
    "accion": "Rima exacta con la apertura: el público ahora sabe qué lleva la alforja.",
    "sonido": "Cascos; vuelve el pulso grave de la apertura.",
    "tr": "Corte a la mano con la carta lacrada.",
-   "entra": 233.0,
-   "sale": 239.0,
-   "dur": 6.0,
+   "entra": 192.0833,
+   "sale": 197.5833,
+   "dur": 5.5,
    "dur_escaleta": 6,
    "transicion": {
     "tipo": "corte",
@@ -1132,15 +1216,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_entrega.jpg",
-     "entra": 233.0,
-     "sale": 236.0,
+     "entra": 192.0833,
+     "sale": 194.8333,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_i2a.jpg",
-     "entra": 236.0,
-     "sale": 239.0,
+     "entra": 194.8333,
+     "sale": 197.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1150,7 +1234,7 @@
      "quien": "NARRADOR",
      "texto": "En otras manos, esa carta era una prueba.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u22_1.mp3",
-     "entra": 233.5,
+     "entra": 192.5833,
      "dur": 4.16,
      "dur_mp3": 4.16,
      "nueva": true,
@@ -1161,14 +1245,18 @@
       ]
      ],
      "audible": [
-      233.967,
-      237.36
+      193.05,
+      196.443
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 233.0,
+   "sale_original": 239.0,
+   "recorte": "La entrega al chasque."
   },
   {
    "n": 23,
@@ -1178,9 +1266,9 @@
    "accion": "El pulgar sobre el lacre. La carta pasa a otra mano.",
    "sonido": "El mismo pulso grave de la apertura, que retoma donde se cortó.",
    "tr": "Corte a la cadena de manos.",
-   "entra": 239.0,
-   "sale": 243.0,
-   "dur": 4.0,
+   "entra": 197.5833,
+   "sale": 200.5833,
+   "dur": 3.0,
    "dur_escaleta": 4,
    "transicion": {
     "tipo": "corte",
@@ -1190,8 +1278,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v5_corte.jpg",
-     "entra": 239.0,
-     "sale": 243.0,
+     "entra": 197.5833,
+     "sale": 200.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1199,7 +1287,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 239.0,
+   "sale_original": 243.0,
+   "recorte": "Regreso a la intercepción (clave): bisagra breve."
   },
   {
    "n": 24,
@@ -1209,9 +1301,9 @@
    "accion": "La carta cambia de manos y se aleja por el río.",
    "sonido": "Cascos, una puerta, remos. Vuelve el pulso, más rápido.",
    "tr": "Montaje paralelo.",
-   "entra": 243.0,
-   "sale": 253.0,
-   "dur": 10.0,
+   "entra": 200.5833,
+   "sale": 207.5833,
+   "dur": 7.0,
    "dur_escaleta": 10,
    "transicion": {
     "tipo": "corte",
@@ -1221,15 +1313,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_i4a.jpg",
-     "entra": 243.0,
-     "sale": 248.0,
+     "entra": 200.5833,
+     "sale": 204.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_i4b.jpg",
-     "entra": 248.0,
-     "sale": 253.0,
+     "entra": 204.0833,
+     "sale": 207.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1239,7 +1331,7 @@
      "quien": "NARRADOR",
      "texto": "Nunca llegó a Santa Fe. Viajó hacia Buenos Aires.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u24_1.mp3",
-     "entra": 244.0,
+     "entra": 201.2917,
      "dur": 5.355,
      "dur_mp3": 5.355,
      "nueva": true,
@@ -1254,14 +1346,18 @@
       ]
      ],
      "audible": [
-      244.459,
-      249.216
+      201.751,
+      206.508
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 10,
+   "entra_original": 243.0,
+   "sale_original": 253.0,
+   "recorte": "La cadena de manos."
   },
   {
    "n": 25,
@@ -1271,9 +1367,9 @@
    "accion": "Rosas lee sin gritos ni golpes. La palma aplasta la carta; el dedo se detiene en «Constitución».",
    "sonido": "El crujido del lacre; la palma que se arrastra sobre el papel. Nadie habla.",
    "tr": "Corte por el sonido al sello de Genaro.",
-   "entra": 253.0,
-   "sale": 262.0,
-   "dur": 9.0,
+   "entra": 207.5833,
+   "sale": 214.5833,
+   "dur": 7.0,
    "dur_escaleta": 9,
    "transicion": {
     "tipo": "corte",
@@ -1283,15 +1379,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_i5a.jpg",
-     "entra": 253.0,
-     "sale": 257.5,
+     "entra": 207.5833,
+     "sale": 211.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v7_palma.jpg",
-     "entra": 257.5,
-     "sale": 262.0,
+     "entra": 211.0833,
+     "sale": 214.5833,
      "raccord": false,
      "texto": "Constitución"
     }
@@ -1299,7 +1395,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 9,
+   "entra_original": 253.0,
+   "sale_original": 262.0,
+   "recorte": "Palermo: el lacre roto y «Constitución»."
   },
   {
    "n": 26,
@@ -1309,9 +1409,9 @@
    "accion": "El sello cae justo sobre el eco del lacre roto: los dos suenan como un solo golpe.",
    "sonido": "El crujido del lacre roto y el golpe del sello suenan juntos, como un solo sonido. Silencio.",
    "tr": "Corte a Palermo: el salón.",
-   "entra": 262.0,
-   "sale": 266.0,
-   "dur": 4.0,
+   "entra": 214.5833,
+   "sale": 217.5833,
+   "dur": 3.0,
    "dur_escaleta": 4,
    "transicion": {
     "tipo": "corte",
@@ -1321,8 +1421,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_i5b.jpg",
-     "entra": 262.0,
-     "sale": 266.0,
+     "entra": 214.5833,
+     "sale": 217.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1330,7 +1430,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 262.0,
+   "sale_original": 266.0,
+   "recorte": "Montaje paralelo (clave): el sello de Genaro."
   },
   {
    "n": 27,
@@ -1340,9 +1444,9 @@
    "accion": "«Esta carta no se quema. Se guarda.» No se dice: se ve. La carta queda a pasos del fuego y sobrevive. Será la prueba.",
    "sonido": "El fuego crepita; la cera; un silencio denso. Ningún golpe. Sin narración.",
    "tr": "Corte por contraste: del fuego y los candelabros a la única vela de Genaro.",
-   "entra": 266.0,
-   "sale": 278.0,
-   "dur": 12.0,
+   "entra": 217.5833,
+   "sale": 226.5833,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -1352,15 +1456,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v7_salon_a.jpg",
-     "entra": 266.0,
-     "sale": 272.0,
+     "entra": 217.5833,
+     "sale": 222.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v6_salon_b.jpg",
-     "entra": 272.0,
-     "sale": 278.0,
+     "entra": 222.0833,
+     "sale": 226.5833,
      "raccord": false,
      "texto": ""
     }
@@ -1370,7 +1474,7 @@
      "quien": "NARRADOR",
      "texto": "Para Rosas, Cullen había escuchado demasiado.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u27_1.mp3",
-     "entra": 270.0,
+     "entra": 220.2917,
      "dur": 5.59,
      "dur_mp3": 5.59,
      "nueva": true,
@@ -1381,14 +1485,18 @@
       ]
      ],
      "audible": [
-      270.528,
-      275.376
+      220.82,
+      225.668
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 266.0,
+   "sale_original": 278.0,
+   "recorte": "El salón y la carta que se guarda: el travelling se acorta."
   },
   {
    "n": 28,
@@ -1398,9 +1506,9 @@
    "accion": "Reconoce sus propias palabras, que solo estaban en la carta privada. No dice nada.",
    "sonido": "Papel, el sello que se quiebra. Cuando lee, todo el sonido se va; solo queda el puerto lejos.",
    "tr": "Corte al bolardo: la soga suma la segunda vuelta.",
-   "entra": 278.0,
-   "sale": 294.0,
-   "dur": 16.0,
+   "entra": 226.5833,
+   "sale": 242.0833,
+   "dur": 15.5,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -1410,22 +1518,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v6_vela.jpg",
-     "entra": 278.0,
-     "sale": 283.3333,
+     "entra": 226.5833,
+     "sale": 231.75,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_i6b.jpg",
-     "entra": 283.3333,
-     "sale": 288.6667,
+     "entra": 231.75,
+     "sale": 236.9167,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v4_i6c.jpg",
-     "entra": 288.6667,
-     "sale": 294.0,
+     "entra": 236.9167,
+     "sale": 242.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1435,34 +1543,38 @@
      "quien": "VOZ LECTORA",
      "texto": "La convocación del Congreso al presente sería el toque de generala en toda la República para la guerra civil más sangrienta.",
      "archivo": "storyboard-cap2-lapiz/audio/v6_u24_0.mp3",
-     "entra": 278.5,
+     "entra": 227.0833,
      "dur": 8.3592,
      "dur_mp3": 8.3592,
      "nueva": false,
      "ev": [],
      "audible": [
-      278.729,
-      286.589
+      227.312,
+      235.172
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "La carta privada había llegado a Rosas.",
      "archivo": "storyboard-cap2-lapiz/audio/v4_i6_1.mp3",
-     "entra": 287.2083,
+     "entra": 235.7917,
      "dur": 5.3812,
      "dur_mp3": 5.3551,
      "nueva": false,
      "ev": [],
      "audible": [
-      287.732,
-      292.563
+      236.316,
+      241.147
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 278.0,
+   "sale_original": 294.0,
+   "recorte": "La nota de Buenos Aires: voces enteras."
   },
   {
    "n": 29,
@@ -1472,9 +1584,9 @@
    "accion": "La soga suma una vuelta después de la intercepción.",
    "sonido": "Cáñamo que se tensa; agua estancada.",
    "tr": "Corte al mapa.",
-   "entra": 294.0,
-   "sale": 302.0,
-   "dur": 8.0,
+   "entra": 242.0833,
+   "sale": 248.0833,
+   "dur": 6.0,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -1484,15 +1596,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u17a.jpg",
-     "entra": 294.0,
-     "sale": 298.0,
+     "entra": 242.0833,
+     "sale": 245.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_u17b.jpg",
-     "entra": 298.0,
-     "sale": 302.0,
+     "entra": 245.0833,
+     "sale": 248.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1502,7 +1614,7 @@
      "quien": "NARRADOR",
      "texto": "Desde ese día, Genaro supo que lo leían.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u29_1.mp3",
-     "entra": 295.0,
+     "entra": 242.8333,
      "dur": 4.559,
      "dur_mp3": 4.559,
      "nueva": true,
@@ -1513,14 +1625,18 @@
       ]
      ],
      "audible": [
-      295.483,
-      299.259
+      243.316,
+      247.092
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 294.0,
+   "sale_original": 302.0,
+   "recorte": "La soga suma una vuelta."
   },
   {
    "n": 30,
@@ -1530,8 +1646,8 @@
    "accion": "Los ríos se engrosan con el trazo hasta parecer muros.",
    "sonido": "Carbonilla sobre papel.",
    "tr": "Corte a la huida.",
-   "entra": 302.0,
-   "sale": 308.0,
+   "entra": 248.0833,
+   "sale": 254.0833,
    "dur": 6.0,
    "dur_escaleta": 6,
    "transicion": {
@@ -1542,8 +1658,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u18a.jpg",
-     "entra": 302.0,
-     "sale": 308.0,
+     "entra": 248.0833,
+     "sale": 254.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1553,7 +1669,7 @@
      "quien": "NARRADOR",
      "texto": "Entre dos ríos, Corrientes se quedaba sin caminos.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u30_1.mp3",
-     "entra": 302.5,
+     "entra": 248.5833,
      "dur": 4.556,
      "dur_mp3": 4.556,
      "nueva": true,
@@ -1568,14 +1684,18 @@
       ]
      ],
      "audible": [
-      302.5,
-      307.056
+      248.583,
+      253.139
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 302.0,
+   "sale_original": 308.0,
+   "recorte": "El mapa: la línea del narrador ocupa todo el plano."
   },
   {
    "n": 31,
@@ -1585,9 +1705,9 @@
    "accion": "No se identifica al jinete como Cullen con rostro o vestuario fijo.",
    "sonido": "Cascos que se alejan, puerta que queda abierta.",
    "tr": "Corte a Genaro.",
-   "entra": 308.0,
-   "sale": 324.0,
-   "dur": 16.0,
+   "entra": 254.0833,
+   "sale": 266.0833,
+   "dur": 12.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -1597,15 +1717,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u18a.jpg",
-     "entra": 308.0,
-     "sale": 316.0,
+     "entra": 254.0833,
+     "sale": 260.0833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u18b.jpg",
-     "entra": 316.0,
-     "sale": 324.0,
+     "entra": 260.0833,
+     "sale": 266.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1615,20 +1735,24 @@
      "quien": "NARRADOR",
      "texto": "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo.",
      "archivo": "storyboard-cap2-lapiz/audio/u18_0.mp3",
-     "entra": 308.5,
+     "entra": 254.5833,
      "dur": 9.9004,
      "dur_mp3": 9.8743,
      "nueva": false,
      "ev": [],
      "audible": [
-      308.5,
-      317.996
+      254.583,
+      264.079
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 308.0,
+   "sale_original": 324.0,
+   "recorte": "Cullen huye: sale el plano sostenido de la capa olvidada."
   },
   {
    "n": 32,
@@ -1638,9 +1762,9 @@
    "accion": "La soga suma la tercera vuelta después de la huida de Cullen.",
    "sonido": "Fibras que se rompen; un golpe sordo de madera.",
    "tr": "Corte al mapa.",
-   "entra": 324.0,
-   "sale": 332.0,
-   "dur": 8.0,
+   "entra": 266.0833,
+   "sale": 273.0833,
+   "dur": 7.0,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -1650,15 +1774,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u20a.jpg",
-     "entra": 324.0,
-     "sale": 328.0,
+     "entra": 266.0833,
+     "sale": 269.5833,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_u20b.jpg",
-     "entra": 328.0,
-     "sale": 332.0,
+     "entra": 269.5833,
+     "sale": 273.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1668,7 +1792,7 @@
      "quien": "NARRADOR",
      "texto": "Sin Cullen, Corrientes quedaba sola.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u32_1.mp3",
-     "entra": 325.0,
+     "entra": 266.6667,
      "dur": 5.6947,
      "dur_mp3": 5.6947,
      "nueva": true,
@@ -1683,14 +1807,18 @@
       ]
      ],
      "audible": [
-      325.0,
-      330.466
+      266.667,
+      272.133
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 324.0,
+   "sale_original": 332.0,
+   "recorte": "Tercera vuelta de la soga."
   },
   {
    "n": 33,
@@ -1700,9 +1828,9 @@
    "accion": "Solo queda abierto el trazo del río.",
    "sonido": "Carbonilla; silencio.",
    "tr": "Corte al despacho.",
-   "entra": 332.0,
-   "sale": 338.0,
-   "dur": 6.0,
+   "entra": 273.0833,
+   "sale": 277.0833,
+   "dur": 4.0,
    "dur_escaleta": 6,
    "transicion": {
     "tipo": "corte",
@@ -1712,8 +1840,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_u21a.jpg",
-     "entra": 332.0,
-     "sale": 338.0,
+     "entra": 273.0833,
+     "sale": 277.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1721,7 +1849,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 332.0,
+   "sale_original": 338.0,
+   "recorte": "El mapa se cierra."
   },
   {
    "n": 34,
@@ -1731,9 +1863,9 @@
    "accion": "Es la misma mercadería: allá se cuenta y se cobra; acá se pudre.",
    "sonido": "Sin narrador. El golpe sordo del cuero que cae en Corrientes se repite en el muelle de Buenos Aires: fardos que caen uno tras otro, voces de estibadores.",
    "tr": "Corte seco de vuelta a la caja de Corrientes.",
-   "entra": 338.0,
-   "sale": 344.0,
-   "dur": 6.0,
+   "entra": 277.0833,
+   "sale": 282.0833,
+   "dur": 5.0,
    "dur_escaleta": 6,
    "transicion": {
     "tipo": "corte",
@@ -1743,15 +1875,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_e3a.jpg",
-     "entra": 338.0,
-     "sale": 340.0833,
+     "entra": 277.0833,
+     "sale": 278.8333,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v7_cueros_ba.jpg",
-     "entra": 340.0833,
-     "sale": 344.0,
+     "entra": 278.8333,
+     "sale": 282.0833,
      "raccord": false,
      "texto": ""
     }
@@ -1759,45 +1891,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
-  },
-  {
-   "n": 35,
-   "tc": "5:44–5:48",
-   "acto": "Desenlace",
-   "plano": "Dos planos breves: en la caja queda una sola moneda; en la puerta esperan el soldado, la viuda y un peón.",
-   "accion": "La caja está vacía. La fila es más larga.",
-   "sonido": "Sin narrador. Una sola moneda, la fila en silencio.",
-   "tr": "Corte seco.",
-   "entra": 344.0,
-   "sale": 348.0,
-   "dur": 4.0,
-   "dur_escaleta": 4,
-   "transicion": {
-    "tipo": "corte",
-    "dur": 0
-   },
-   "empuje": false,
-   "cuadros": [
-    {
-     "img": "storyboard-cap2-lapiz/img/v4_e3b.jpg",
-     "entra": 344.0,
-     "sale": 346.0,
-     "raccord": false,
-     "texto": ""
-    },
-    {
-     "img": "storyboard-cap2-lapiz/img/v4_e3c.jpg",
-     "entra": 346.0,
-     "sale": 348.0,
-     "raccord": false,
-     "texto": ""
-    }
-   ],
-   "voces": [],
-   "fecha": "",
-   "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 6,
+   "entra_original": 338.0,
+   "sale_original": 344.0,
+   "recorte": "Contraste 3, los cueros: segundo paso de la progresión de escasez."
   },
   {
    "n": 36,
@@ -1807,9 +1905,9 @@
    "accion": "Ferré no toca el pliego. Genaro tarda en contestar.",
    "sonido": "Silencio de sala; el río casi inaudible.",
    "tr": "Corte al diputado.",
-   "entra": 348.0,
-   "sale": 364.0,
-   "dur": 16.0,
+   "entra": 282.0833,
+   "sale": 297.125,
+   "dur": 15.0417,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -1819,22 +1917,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u19a.jpg",
-     "entra": 348.0,
-     "sale": 349.9167,
+     "entra": 282.0833,
+     "sale": 283.9167,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v7_fila_puerta.jpg",
-     "entra": 349.9167,
-     "sale": 353.125,
+     "entra": 283.9167,
+     "sale": 286.9167,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_s22b.jpg",
-     "entra": 353.125,
-     "sale": 364.0,
+     "entra": 286.9167,
+     "sale": 297.125,
      "raccord": false,
      "texto": ""
     }
@@ -1844,35 +1942,35 @@
      "quien": "FERRÉ",
      "texto": "Podemos esperar otra respuesta.",
      "archivo": "storyboard-cap2-lapiz/audio/u19_0.mp3",
-     "entra": 348.5,
+     "entra": 282.5833,
      "dur": 3.6571,
      "dur_mp3": 3.631,
      "nueva": false,
      "ev": [],
      "audible": [
-      348.5,
-      352.131
+      282.583,
+      286.214
      ]
     },
     {
      "quien": "GENARO",
      "texto": "Ya vimos qué pasó con la primera.",
      "archivo": "storyboard-cap2-lapiz/audio/u19_1.mp3",
-     "entra": 352.5,
+     "entra": 286.625,
      "dur": 3.3698,
      "dur_mp3": 3.3437,
      "nueva": false,
      "ev": [],
      "audible": [
-      353.004,
-      355.53
+      287.129,
+      289.655
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Pedro Ferré ya había gobernado Corrientes. Conocía ese precio.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u36_1.mp3",
-     "entra": 356.7917,
+     "entra": 290.3333,
      "dur": 6.093,
      "dur_mp3": 6.093,
      "nueva": true,
@@ -1891,14 +1989,18 @@
       ]
      ],
      "audible": [
-      356.792,
-      362.585
+      290.333,
+      296.126
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 348.0,
+   "sale_original": 364.0,
+   "recorte": "Soledad (clave): diálogo intacto; solo se ajusta la pausa final."
   },
   {
    "n": 37,
@@ -1908,9 +2010,9 @@
    "accion": "El diputado se detiene a un paso del pliego.",
    "sonido": "Pasos sobre madera, una respiración.",
    "tr": "Corte a silencio.",
-   "entra": 364.0,
-   "sale": 380.0,
-   "dur": 16.0,
+   "entra": 297.125,
+   "sale": 309.125,
+   "dur": 12.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -1920,15 +2022,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u20a.jpg",
-     "entra": 364.0,
-     "sale": 372.0,
+     "entra": 297.125,
+     "sale": 303.125,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_s23b.jpg",
-     "entra": 372.0,
-     "sale": 380.0,
+     "entra": 303.125,
+     "sale": 309.125,
      "raccord": false,
      "texto": ""
     }
@@ -1938,34 +2040,38 @@
      "quien": "DIPUTADO",
      "texto": "Una carta privada se puede negar. Una respuesta de la Legislatura, no.",
      "archivo": "storyboard-cap2-lapiz/audio/u20_0.mp3",
-     "entra": 364.5,
+     "entra": 297.625,
      "dur": 6.5306,
      "dur_mp3": 6.5045,
      "nueva": false,
      "ev": [],
      "audible": [
-      364.994,
-      370.673
+      298.119,
+      303.798
      ]
     },
     {
      "quien": "GENARO",
      "texto": "Lo sé.",
      "archivo": "storyboard-cap2-lapiz/audio/u20_1.mp3",
-     "entra": 371.375,
+     "entra": 304.5,
      "dur": 2.5078,
      "dur_mp3": 2.4816,
      "nueva": false,
      "ev": [],
      "audible": [
-      372.936,
-      373.857
+      306.061,
+      306.982
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 364.0,
+   "sale_original": 380.0,
+   "recorte": "Soledad: diálogo intacto; sale el primer plano sostenido final."
   },
   {
    "n": 38,
@@ -1975,9 +2081,9 @@
    "accion": "Nadie se mueve.",
    "sonido": "Desde el puerto llega un golpe de madera contra el muelle.",
    "tr": "Corte al fardo.",
-   "entra": 380.0,
-   "sale": 388.0,
-   "dur": 8.0,
+   "entra": 309.125,
+   "sale": 315.125,
+   "dur": 6.0,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -1987,8 +2093,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_s24a.jpg",
-     "entra": 380.0,
-     "sale": 388.0,
+     "entra": 309.125,
+     "sale": 315.125,
      "raccord": false,
      "texto": ""
     }
@@ -1996,7 +2102,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 380.0,
+   "sale_original": 388.0,
+   "recorte": "Soledad: el silencio a tres se mantiene, más breve."
   },
   {
    "n": 39,
@@ -2006,9 +2116,9 @@
    "accion": "Genaro mira la soga floja del fardo.",
    "sonido": "Soga floja; el río apenas.",
    "tr": "Corte al pliego.",
-   "entra": 388.0,
-   "sale": 400.0,
-   "dur": 12.0,
+   "entra": 315.125,
+   "sale": 324.125,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -2018,22 +2128,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u22a.jpg",
-     "entra": 388.0,
-     "sale": 389.7917,
+     "entra": 315.125,
+     "sale": 316.4583,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v7_fila_esquina.jpg",
-     "entra": 389.7917,
-     "sale": 394.8333,
+     "entra": 316.4583,
+     "sale": 320.25,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_s25b.jpg",
-     "entra": 394.8333,
-     "sale": 400.0,
+     "entra": 320.25,
+     "sale": 324.125,
      "raccord": false,
      "texto": ""
     }
@@ -2043,20 +2153,24 @@
      "quien": "GENARO",
      "texto": "Si callamos para protegernos, esto queda igual.",
      "archivo": "storyboard-cap2-lapiz/audio/u22_0.mp3",
-     "entra": 388.5,
+     "entra": 315.625,
      "dur": 6.3739,
      "dur_mp3": 6.3478,
      "nueva": false,
      "ev": [],
      "audible": [
-      388.8,
-      393.046
+      315.925,
+      320.171
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 388.0,
+   "sale_original": 400.0,
+   "recorte": "Soledad: «Si callamos…» intacto."
   },
   {
    "n": 40,
@@ -2066,9 +2180,9 @@
    "accion": "Acerca el pliego al diputado, sin escribir ni mostrar texto.",
    "sonido": "Papel que se desliza sobre la mesa.",
    "tr": "Corte a la puerta.",
-   "entra": 400.0,
-   "sale": 412.0,
-   "dur": 12.0,
+   "entra": 324.125,
+   "sale": 333.125,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -2078,15 +2192,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v4_s26a.jpg",
-     "entra": 400.0,
-     "sale": 406.0,
+     "entra": 324.125,
+     "sale": 328.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_s26b.jpg",
-     "entra": 406.0,
-     "sale": 412.0,
+     "entra": 328.625,
+     "sale": 333.125,
      "raccord": false,
      "texto": ""
     }
@@ -2096,20 +2210,24 @@
      "quien": "GENARO",
      "texto": "Que responda la Legislatura. Pedimos un congreso y una constitución.",
      "archivo": "storyboard-cap2-lapiz/audio/u23_0.mp3",
-     "entra": 400.5,
+     "entra": 324.625,
      "dur": 6.0604,
      "dur_mp3": 6.0343,
      "nueva": false,
      "ev": [],
      "audible": [
-      400.5,
-      406.534
+      324.625,
+      330.659
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 400.0,
+   "sale_original": 412.0,
+   "recorte": "Soledad: «Que responda la Legislatura…» intacto."
   },
   {
    "n": 41,
@@ -2119,9 +2237,9 @@
    "accion": "Ferré mira a Genaro sin decir nada. Después sale.",
    "sonido": "Puerta que se abre; pasos de dos hombres.",
    "tr": "La cámara se queda.",
-   "entra": 412.0,
-   "sale": 424.0,
-   "dur": 12.0,
+   "entra": 333.125,
+   "sale": 342.125,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -2131,15 +2249,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u24a.jpg",
-     "entra": 412.0,
-     "sale": 418.0,
+     "entra": 333.125,
+     "sale": 337.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u24b.jpg",
-     "entra": 418.0,
-     "sale": 424.0,
+     "entra": 337.625,
+     "sale": 342.125,
      "raccord": false,
      "texto": ""
     }
@@ -2147,7 +2265,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 412.0,
+   "sale_original": 424.0,
+   "recorte": "Soledad: la salida de Ferré, en silencio."
   },
   {
    "n": 42,
@@ -2157,9 +2279,9 @@
    "accion": "Parece a punto de decir algo más, pero no habla.",
    "sonido": "Los pasos se alejan por el corredor hasta desaparecer.",
    "tr": "Sin corte; entra el sonido de la ventana.",
-   "entra": 424.0,
-   "sale": 436.0,
-   "dur": 12.0,
+   "entra": 342.125,
+   "sale": 351.125,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -2169,15 +2291,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_s28a.jpg",
-     "entra": 424.0,
-     "sale": 430.0,
+     "entra": 342.125,
+     "sale": 346.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_s28b.jpg",
-     "entra": 430.0,
-     "sale": 436.0,
+     "entra": 346.625,
+     "sale": 351.125,
      "raccord": false,
      "texto": ""
     }
@@ -2185,7 +2307,11 @@
    "voces": [],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 424.0,
+   "sale_original": 436.0,
+   "recorte": "Soledad: Genaro solo, en silencio; la cámara se queda 9 s."
   },
   {
    "n": 43,
@@ -2195,9 +2321,9 @@
    "accion": "Genaro escucha. Después se dirige hacia la puerta.",
    "sonido": "Voces del puerto, el crujido de una embarcación, el agua.",
    "tr": "Corte al umbral de la sala.",
-   "entra": 436.0,
-   "sale": 444.0,
-   "dur": 8.0,
+   "entra": 351.125,
+   "sale": 358.125,
+   "dur": 7.0,
    "dur_escaleta": 8,
    "transicion": {
     "tipo": "corte",
@@ -2207,8 +2333,8 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/v3_s29a.jpg",
-     "entra": 436.0,
-     "sale": 444.0,
+     "entra": 351.125,
+     "sale": 358.125,
      "raccord": false,
      "texto": ""
     }
@@ -2218,7 +2344,7 @@
      "quien": "NARRADOR",
      "texto": "Responder en público era firmar con el nombre de toda la provincia.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u43_1.mp3",
-     "entra": 436.7917,
+     "entra": 351.8333,
      "dur": 5.2506,
      "dur_mp3": 5.2506,
      "nueva": true,
@@ -2229,14 +2355,18 @@
       ]
      ],
      "audible": [
-      437.12,
-      441.776
+      352.161,
+      356.817
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 8,
+   "entra_original": 436.0,
+   "sale_original": 444.0,
+   "recorte": "La ventana y el puerto."
   },
   {
    "n": 44,
@@ -2246,9 +2376,9 @@
    "accion": "Una silla se mueve fuera de cuadro. Genaro espera afuera, solo en un clip separado.",
    "sonido": "Sillas y pasos, sin música; corte de ambiente.",
    "tr": "Corte por sonido de una silla.",
-   "entra": 444.0,
-   "sale": 456.0,
-   "dur": 12.0,
+   "entra": 358.125,
+   "sale": 367.125,
+   "dur": 9.0,
    "dur_escaleta": 12,
    "transicion": {
     "tipo": "corte",
@@ -2258,15 +2388,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u27a.jpg",
-     "entra": 444.0,
-     "sale": 450.0,
+     "entra": 358.125,
+     "sale": 362.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u27b.jpg",
-     "entra": 450.0,
-     "sale": 456.0,
+     "entra": 362.625,
+     "sale": 367.125,
      "raccord": false,
      "texto": ""
     }
@@ -2276,7 +2406,7 @@
      "quien": "NARRADOR",
      "texto": "En Corrientes se debatía en voz alta lo que en otras provincias se callaba.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u44_1.mp3",
-     "entra": 445.0,
+     "entra": 358.875,
      "dur": 6.4,
      "dur_mp3": 6.4,
      "nueva": true,
@@ -2287,14 +2417,18 @@
       ]
      ],
      "audible": [
-      445.0,
-      451.219
+      358.875,
+      365.094
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 12,
+   "entra_original": 444.0,
+   "sale_original": 456.0,
+   "recorte": "La Legislatura."
   },
   {
    "n": 45,
@@ -2304,9 +2438,9 @@
    "accion": "Deja caer el lacre en una caja, no en el río.",
    "sonido": "Viento, agua más fuerte, caja cerrándose.",
    "tr": "Corte a la sala.",
-   "entra": 456.0,
-   "sale": 472.0,
-   "dur": 16.0,
+   "entra": 367.125,
+   "sale": 378.125,
+   "dur": 11.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -2316,15 +2450,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u28a.jpg",
-     "entra": 456.0,
-     "sale": 464.0,
+     "entra": 367.125,
+     "sale": 372.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/v3_u28b.jpg",
-     "entra": 464.0,
-     "sale": 472.0,
+     "entra": 372.625,
+     "sale": 378.125,
      "raccord": false,
      "texto": ""
     }
@@ -2334,20 +2468,24 @@
      "quien": "NARRADOR",
      "texto": "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería.",
      "archivo": "storyboard-cap2-lapiz/audio/u28_0.mp3",
-     "entra": 456.5,
+     "entra": 367.625,
      "dur": 8.0196,
      "dur_mp3": 7.9935,
      "nueva": false,
      "ev": [],
      "audible": [
-      456.5,
-      464.149
+      367.625,
+      375.274
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 456.0,
+   "sale_original": 472.0,
+   "recorte": "El lacre en la caja: sale el viento sostenido después de la voz."
   },
   {
    "n": 46,
@@ -2357,9 +2495,9 @@
    "accion": "Se oye lectura de una síntesis, sin mostrar boca ni letras.",
    "sonido": "Papel, sala quieta; música tenue de tensión.",
    "tr": "Corte al sello.",
-   "entra": 472.0,
-   "sale": 488.0,
-   "dur": 16.0,
+   "entra": 378.125,
+   "sale": 387.125,
+   "dur": 9.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -2369,15 +2507,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u29a.jpg",
-     "entra": 472.0,
-     "sale": 480.0,
+     "entra": 378.125,
+     "sale": 382.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u29b.jpg",
-     "entra": 480.0,
-     "sale": 488.0,
+     "entra": 382.625,
+     "sale": 387.125,
      "raccord": false,
      "texto": ""
     }
@@ -2387,20 +2525,24 @@
      "quien": "VOZ LECTORA",
      "texto": "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución.",
      "archivo": "storyboard-cap2-lapiz/audio/u29_0.mp3",
-     "entra": 472.5,
+     "entra": 378.625,
      "dur": 5.982,
      "dur_mp3": 5.9559,
      "nueva": false,
      "ev": [],
      "audible": [
-      472.79,
-      478.456
+      378.915,
+      384.581
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 472.0,
+   "sale_original": 488.0,
+   "recorte": "La lectura de la respuesta (clave)."
   },
   {
    "n": 47,
@@ -2410,9 +2552,9 @@
    "accion": "El ruido del sello lo hace alzar la vista. No sonríe.",
    "sonido": "Golpe del sello; se apaga la música.",
    "tr": "Corte al pliego cerrado.",
-   "entra": 488.0,
-   "sale": 504.0,
-   "dur": 16.0,
+   "entra": 387.125,
+   "sale": 400.125,
+   "dur": 13.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -2422,15 +2564,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u30a.jpg",
-     "entra": 488.0,
-     "sale": 496.0,
+     "entra": 387.125,
+     "sale": 393.625,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u30b.jpg",
-     "entra": 496.0,
-     "sale": 504.0,
+     "entra": 393.625,
+     "sale": 400.125,
      "raccord": false,
      "texto": ""
     }
@@ -2440,21 +2582,21 @@
      "quien": "NARRADOR",
      "texto": "1 de diciembre de 1838. La Legislatura respondió a Rosas.",
      "archivo": "storyboard-cap2-lapiz/audio/u30_0.mp3",
-     "entra": 488.5,
+     "entra": 387.625,
      "dur": 8.1241,
      "dur_mp3": 8.098,
      "nueva": false,
      "ev": [],
      "audible": [
-      488.5,
-      496.598
+      387.625,
+      395.723
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Ya no había vuelta atrás.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u47_1.mp3",
-     "entra": 498.0,
+     "entra": 396.0833,
      "dur": 2.793,
      "dur_mp3": 2.793,
      "nueva": true,
@@ -2465,14 +2607,18 @@
       ]
      ],
      "audible": [
-      498.0,
-      500.493
+      396.083,
+      398.576
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 488.0,
+   "sale_original": 504.0,
+   "recorte": "1 de diciembre de 1838 (clave)."
   },
   {
    "n": 48,
@@ -2482,9 +2628,9 @@
    "accion": "Las tres vueltas se sueltan y el nudo se libera. La barcaza queda libre junto al muelle.",
    "sonido": "Cabo que corre, madera que se libera, agua más presente.",
    "tr": "Corte al rostro de Genaro.",
-   "entra": 504.0,
-   "sale": 514.0,
-   "dur": 10.0,
+   "entra": 400.125,
+   "sale": 408.125,
+   "dur": 8.0,
    "dur_escaleta": 10,
    "transicion": {
     "tipo": "corte",
@@ -2494,15 +2640,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u31a.jpg",
-     "entra": 504.0,
-     "sale": 509.0,
+     "entra": 400.125,
+     "sale": 404.125,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u31b.jpg",
-     "entra": 509.0,
-     "sale": 514.0,
+     "entra": 404.125,
+     "sale": 408.125,
      "raccord": false,
      "texto": ""
     }
@@ -2512,7 +2658,7 @@
      "quien": "NARRADOR",
      "texto": "La respuesta de Corrientes salió hacia Buenos Aires.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u48_1.mp3",
-     "entra": 504.7917,
+     "entra": 400.75,
      "dur": 5.192,
      "dur_mp3": 5.192,
      "nueva": true,
@@ -2523,14 +2669,18 @@
       ]
      ],
      "audible": [
-      505.245,
-      509.684
+      401.203,
+      405.642
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 10,
+   "entra_original": 504.0,
+   "sale_original": 514.0,
+   "recorte": "La soga se suelta."
   },
   {
    "n": 49,
@@ -2540,9 +2690,9 @@
    "accion": "Oye cascos alejándose. Abre la mano: no queda lacre.",
    "sonido": "Cascos que se pierden; voces lejanas del puerto y el agua.",
    "tr": "Corte al río (final A). Los finales B y C, en la pestaña «Elegí el final».",
-   "entra": 514.0,
-   "sale": 530.0,
-   "dur": 16.0,
+   "entra": 408.125,
+   "sale": 420.125,
+   "dur": 12.0,
    "dur_escaleta": 16,
    "transicion": {
     "tipo": "corte",
@@ -2552,15 +2702,15 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/u32a.jpg",
-     "entra": 514.0,
-     "sale": 522.0,
+     "entra": 408.125,
+     "sale": 414.125,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/u32b.jpg",
-     "entra": 522.0,
-     "sale": 530.0,
+     "entra": 414.125,
+     "sale": 420.125,
      "raccord": false,
      "texto": ""
     }
@@ -2570,21 +2720,21 @@
      "quien": "GENARO",
      "texto": "Ahora le toca contestar.",
      "archivo": "storyboard-cap2-lapiz/audio/u32_0.mp3",
-     "entra": 514.5,
+     "entra": 408.625,
      "dur": 2.5861,
      "dur_mp3": 2.56,
      "nueva": false,
      "ev": [],
      "audible": [
-      515.01,
-      516.76
+      409.135,
+      410.885
      ]
     },
     {
      "quien": "NARRADOR",
      "texto": "Lo que Rosas contestara iba a decidir la suerte de Corrientes.",
      "archivo": "storyboard-cap2-lapiz/audio/v2_u49_1.mp3",
-     "entra": 519.5,
+     "entra": 412.25,
      "dur": 6.1127,
      "dur_mp3": 6.1127,
      "nueva": true,
@@ -2595,14 +2745,18 @@
       ]
      ],
      "audible": [
-      519.959,
-      525.487
+      412.709,
+      418.237
      ]
     }
    ],
    "fecha": "",
    "placa": null,
-   "sfx": []
+   "sfx": [],
+   "dur_original": 16,
+   "entra_original": 514.0,
+   "sale_original": 530.0,
+   "recorte": "«Ahora le toca contestar»: voces enteras."
   },
   {
    "n": 50,
@@ -2612,9 +2766,9 @@
    "accion": "Nadie se mueve en la otra orilla. Corte a negro, un solo golpe de tambor.",
    "sonido": "Sin narrador y sin música. Agua y viento; el viento se corta al aparecer las lanzas. Negro: un solo golpe de tambor.",
    "tr": "Negro → «3 · El precio».",
-   "entra": 530.0,
-   "sale": 545.0,
-   "dur": 15.0,
+   "entra": 420.125,
+   "sale": 434.125,
+   "dur": 14.0,
    "dur_escaleta": 15,
    "transicion": {
     "tipo": "final_negro",
@@ -2624,22 +2778,22 @@
    "cuadros": [
     {
      "img": "storyboard-cap2-lapiz/img/vA_rio.jpg",
-     "entra": 530.0,
-     "sale": 534.5,
+     "entra": 420.125,
+     "sale": 424.3333,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/vA_orilla.jpg",
-     "entra": 534.5,
-     "sale": 538.7083,
+     "entra": 424.3333,
+     "sale": 428.25,
      "raccord": false,
      "texto": ""
     },
     {
      "img": "storyboard-cap2-lapiz/img/vA_lanzas.jpg",
-     "entra": 538.7083,
-     "sale": 545.0,
+     "entra": 428.25,
+     "sale": 434.125,
      "raccord": false,
      "texto": ""
     }
@@ -2650,9 +2804,13 @@
    "sfx": [
     {
      "tipo": "tambor",
-     "entra": 544.0833
+     "entra": 433.2083
     }
-   ]
+   ],
+   "dur_original": 15,
+   "entra_original": 530.0,
+   "sale_original": 545.0,
+   "recorte": "Final A (clave): las lanzas en el horizonte."
   },
   {
    "n": 51,
@@ -2662,8 +2820,8 @@
    "accion": "",
    "sonido": "Silencio después del tambor.",
    "tr": "",
-   "entra": 545.0,
-   "sale": 549.0,
+   "entra": 434.125,
+   "sale": 438.125,
    "dur": 4.0,
    "dur_escaleta": 4,
    "transicion": {
@@ -2678,9 +2836,26 @@
     "kicker": "Capítulo 3",
     "titulo": "EL PRECIO"
    },
-   "sfx": []
+   "sfx": [],
+   "dur_original": 4,
+   "entra_original": 545.0,
+   "sale_original": 549.0,
+   "recorte": "Placa «3 · El precio»."
   }
  ],
+ "duracion_original": 549.0,
+ "sacadas": [
+  {
+   "n": 35,
+   "sacada": true,
+   "dur_original": 4,
+   "entra_original": 344.0,
+   "sale_original": 348.0,
+   "plano": "Dos planos breves: en la caja queda una sola moneda; en la puerta esperan el soldado, la viuda y un peón.",
+   "tc": "5:44–5:48"
+  }
+ ],
+ "recortado": true,
  "finales": {
   "entrada": {
    "img": "storyboard-cap2-lapiz/img/u32a.jpg",
@@ -2834,12 +3009,12 @@
     ]
    }
   },
-  "corte_en": 530.0
+  "corte_en": 420.125
  },
  "subtitulos": [
   {
-   "entra": 16.003,
-   "sale": 21.036,
+   "entra": 12.628,
+   "sale": 17.661,
    "lineas": [
     "Esa alforja llevaba una carta",
     "para el gobernador de Santa Fe."
@@ -2848,8 +3023,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 60.911,
-   "sale": 62.644,
+   "entra": 44.911,
+   "sale": 46.644,
    "lineas": [
     "Corrientes, 1838."
    ],
@@ -2857,8 +3032,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 62.684,
-   "sale": 70.403,
+   "entra": 46.684,
+   "sale": 54.403,
    "lineas": [
     "Para vender por el río, el puerto de",
     "Buenos Aires pesaba sobre cada viaje."
@@ -2867,8 +3042,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 77.367,
-   "sale": 81.811,
+   "entra": 57.367,
+   "sale": 61.811,
    "lineas": [
     "Puedo esperar otra semana.",
     "¿Cuántas puede esperar Corrientes?"
@@ -2877,8 +3052,8 @@
    "quien": "VENDEDOR"
   },
   {
-   "entra": 82.292,
-   "sale": 88.185,
+   "entra": 62.292,
+   "sale": 68.185,
    "lineas": [
     "En junio se abrieron pasos por",
     "tierra. El río siguió cerrado."
@@ -2887,8 +3062,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 95.0,
-   "sale": 99.304,
+   "entra": 73.5,
+   "sale": 77.804,
    "lineas": [
     "El hijo de la viuda era ahora",
     "el gobernador de Corrientes."
@@ -2897,8 +3072,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 104.896,
-   "sale": 109.252,
+   "entra": 80.396,
+   "sale": 84.752,
    "lineas": [
     "Meses antes, ante Rosas,",
     "había elegido la cautela."
@@ -2907,8 +3082,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 109.292,
-   "sale": 113.425,
+   "entra": 84.792,
+   "sale": 88.925,
    "lineas": [
     "La caja de la provincia",
     "no daba para otra cosa."
@@ -2917,8 +3092,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 114.292,
-   "sale": 119.02,
+   "entra": 89.583,
+   "sale": 94.311,
    "lineas": [
     "Es todo lo que hay, gobernador.",
     "Y los sueldos vencen."
@@ -2927,8 +3102,8 @@
    "quien": "TESORERO"
   },
   {
-   "entra": 126.032,
-   "sale": 133.05,
+   "entra": 100.115,
+   "sale": 107.133,
    "lineas": [
     "Primero voy a pedir. Todavía",
     "hay un camino para pedir."
@@ -2937,8 +3112,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 142.024,
-   "sale": 145.672,
+   "entra": 112.107,
+   "sale": 115.755,
    "lineas": [
     "Todo pagaba en la aduana de Buenos Aires."
    ],
@@ -2946,8 +3121,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 147.9,
-   "sale": 153.375,
+   "entra": 117.983,
+   "sale": 123.458,
    "lineas": [
     "Manuel Leiva llegó desde Santa Fe",
     "en nombre del gobernador Cullen."
@@ -2956,8 +3131,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 154.688,
-   "sale": 156.374,
+   "entra": 124.563,
+   "sale": 126.249,
    "lineas": [
     "Diputado de Santa Fe,"
    ],
@@ -2965,8 +3140,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 156.414,
-   "sale": 161.345,
+   "entra": 126.289,
+   "sale": 131.22,
    "lineas": [
     "había cruzado ríos desbordados",
     "para hacer una sola pregunta."
@@ -2975,8 +3150,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 167.5,
-   "sale": 173.351,
+   "entra": 136.083,
+   "sale": 141.934,
    "lineas": [
     "Cullen quiere saber si todavía",
     "hay una salida entre provincias."
@@ -2985,8 +3160,8 @@
    "quien": "LEIVA"
   },
   {
-   "entra": 174.677,
-   "sale": 179.744,
+   "entra": 142.802,
+   "sale": 147.869,
    "lineas": [
     "Hay un remedio. Pero a Buenos",
     "Aires no le va a gustar."
@@ -2995,8 +3170,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 183.905,
-   "sale": 189.09,
+   "entra": 150.488,
+   "sale": 155.673,
    "lineas": [
     "Un congreso. Que las provincias",
     "acuerden una constitución."
@@ -3005,8 +3180,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 190.727,
-   "sale": 195.589,
+   "entra": 156.602,
+   "sale": 161.464,
    "lineas": [
     "Para Rosas, hablar de",
     "constitución era una herejía."
@@ -3015,8 +3190,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 199.903,
-   "sale": 203.232,
+   "entra": 163.486,
+   "sale": 166.815,
    "lineas": [
     "¿Y si Buenos Aires no acepta?"
    ],
@@ -3024,8 +3199,8 @@
    "quien": "LEIVA"
   },
   {
-   "entra": 204.402,
-   "sale": 209.037,
+   "entra": 168.027,
+   "sale": 172.662,
    "lineas": [
     "Entonces sabremos qué nos dejan hacer."
    ],
@@ -3033,8 +3208,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 209.708,
-   "sale": 212.765,
+   "entra": 173.042,
+   "sale": 176.099,
    "lineas": [
     "Se lo escribo a Cullen esta misma noche."
    ],
@@ -3042,8 +3217,8 @@
    "quien": "LEIVA"
   },
   {
-   "entra": 225.5,
-   "sale": 231.31,
+   "entra": 185.083,
+   "sale": 190.893,
    "lineas": [
     "Leiva escribió que el remedio",
     "existía: organizar el país."
@@ -3052,8 +3227,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 233.967,
-   "sale": 237.36,
+   "entra": 193.05,
+   "sale": 196.443,
    "lineas": [
     "En otras manos, esa carta era una prueba."
    ],
@@ -3061,8 +3236,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 244.459,
-   "sale": 249.216,
+   "entra": 201.751,
+   "sale": 206.508,
    "lineas": [
     "Nunca llegó a Santa Fe.",
     "Viajó hacia Buenos Aires."
@@ -3071,8 +3246,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 270.528,
-   "sale": 275.376,
+   "entra": 220.82,
+   "sale": 225.668,
    "lineas": [
     "Para Rosas, Cullen había",
     "escuchado demasiado."
@@ -3081,8 +3256,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 278.729,
-   "sale": 282.331,
+   "entra": 227.312,
+   "sale": 230.914,
    "lineas": [
     "La convocación del Congreso",
     "al presente sería el toque de"
@@ -3091,8 +3266,8 @@
    "quien": "VOZ LECTORA"
   },
   {
-   "entra": 282.371,
-   "sale": 286.589,
+   "entra": 230.954,
+   "sale": 235.172,
    "lineas": [
     "generala en toda la República para",
     "la guerra civil más sangrienta."
@@ -3101,8 +3276,8 @@
    "quien": "VOZ LECTORA"
   },
   {
-   "entra": 287.732,
-   "sale": 292.563,
+   "entra": 236.316,
+   "sale": 241.147,
    "lineas": [
     "La carta privada había llegado a Rosas."
    ],
@@ -3110,8 +3285,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 295.483,
-   "sale": 299.259,
+   "entra": 243.316,
+   "sale": 247.092,
    "lineas": [
     "Desde ese día, Genaro supo que lo leían."
    ],
@@ -3119,8 +3294,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 302.5,
-   "sale": 307.056,
+   "entra": 248.583,
+   "sale": 253.139,
    "lineas": [
     "Entre dos ríos, Corrientes",
     "se quedaba sin caminos."
@@ -3129,8 +3304,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 308.5,
-   "sale": 315.26,
+   "entra": 254.583,
+   "sale": 261.343,
    "lineas": [
     "Cullen perdió el gobierno de",
     "Santa Fe y huyó. Estaba vivo;"
@@ -3139,8 +3314,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 315.3,
-   "sale": 317.996,
+   "entra": 261.383,
+   "sale": 264.079,
    "lineas": [
     "Genaro perdía un apoyo."
    ],
@@ -3148,8 +3323,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 325.0,
-   "sale": 330.466,
+   "entra": 266.667,
+   "sale": 272.133,
    "lineas": [
     "Sin Cullen, Corrientes quedaba sola."
    ],
@@ -3157,8 +3332,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 348.5,
-   "sale": 352.131,
+   "entra": 282.583,
+   "sale": 286.214,
    "lineas": [
     "Podemos esperar otra respuesta."
    ],
@@ -3166,8 +3341,8 @@
    "quien": "FERRÉ"
   },
   {
-   "entra": 353.004,
-   "sale": 355.53,
+   "entra": 287.129,
+   "sale": 289.655,
    "lineas": [
     "Ya vimos qué pasó con la primera."
    ],
@@ -3175,8 +3350,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 356.792,
-   "sale": 362.585,
+   "entra": 290.333,
+   "sale": 296.126,
    "lineas": [
     "Pedro Ferré ya había gobernado",
     "Corrientes. Conocía ese precio."
@@ -3185,8 +3360,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 364.994,
-   "sale": 370.673,
+   "entra": 298.119,
+   "sale": 303.798,
    "lineas": [
     "Una carta privada se puede negar.",
     "Una respuesta de la Legislatura, no."
@@ -3195,8 +3370,8 @@
    "quien": "DIPUTADO"
   },
   {
-   "entra": 372.936,
-   "sale": 373.857,
+   "entra": 306.061,
+   "sale": 306.982,
    "lineas": [
     "Lo sé."
    ],
@@ -3204,8 +3379,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 388.8,
-   "sale": 393.046,
+   "entra": 315.925,
+   "sale": 320.171,
    "lineas": [
     "Si callamos para protegernos,",
     "esto queda igual."
@@ -3214,8 +3389,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 400.5,
-   "sale": 406.534,
+   "entra": 324.625,
+   "sale": 330.659,
    "lineas": [
     "Que responda la Legislatura. Pedimos",
     "un congreso y una constitución."
@@ -3224,8 +3399,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 437.12,
-   "sale": 441.776,
+   "entra": 352.161,
+   "sale": 356.817,
    "lineas": [
     "Responder en público era firmar",
     "con el nombre de toda la provincia."
@@ -3234,8 +3409,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 445.0,
-   "sale": 451.219,
+   "entra": 358.875,
+   "sale": 365.094,
    "lineas": [
     "En Corrientes se debatía en voz alta",
     "lo que en otras provincias se callaba."
@@ -3244,8 +3419,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 456.5,
-   "sale": 464.149,
+   "entra": 367.625,
+   "sale": 375.274,
    "lineas": [
     "La pregunta ya no era si Rosas conocería",
     "el reclamo. Era si respondería."
@@ -3254,8 +3429,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 472.79,
-   "sale": 475.337,
+   "entra": 378.915,
+   "sale": 381.462,
    "lineas": [
     "Corrientes reclama que las provincias sean"
    ],
@@ -3263,8 +3438,8 @@
    "quien": "VOZ LECTORA"
   },
   {
-   "entra": 475.377,
-   "sale": 478.456,
+   "entra": 381.502,
+   "sale": 384.581,
    "lineas": [
     "convocadas para organizarse",
     "bajo una constitución."
@@ -3273,8 +3448,8 @@
    "quien": "VOZ LECTORA"
   },
   {
-   "entra": 488.5,
-   "sale": 496.598,
+   "entra": 387.625,
+   "sale": 395.723,
    "lineas": [
     "1 de diciembre de 1838. La",
     "Legislatura respondió a Rosas."
@@ -3283,8 +3458,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 498.0,
-   "sale": 500.493,
+   "entra": 396.083,
+   "sale": 398.576,
    "lineas": [
     "Ya no había vuelta atrás."
    ],
@@ -3292,8 +3467,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 505.245,
-   "sale": 509.684,
+   "entra": 401.203,
+   "sale": 405.642,
    "lineas": [
     "La respuesta de Corrientes",
     "salió hacia Buenos Aires."
@@ -3302,8 +3477,8 @@
    "quien": "NARRADOR"
   },
   {
-   "entra": 515.01,
-   "sale": 516.76,
+   "entra": 409.135,
+   "sale": 410.885,
    "lineas": [
     "Ahora le toca contestar."
    ],
@@ -3311,8 +3486,8 @@
    "quien": "GENARO"
   },
   {
-   "entra": 519.959,
-   "sale": 525.487,
+   "entra": 412.709,
+   "sale": 418.237,
    "lineas": [
     "Lo que Rosas contestara iba a",
     "decidir la suerte de Corrientes."
@@ -3321,863 +3496,1032 @@
    "quien": "NARRADOR"
   }
  ],
+ "musica_edicion": {
+  "original": "animatic-ae/musica/cap2_musica.wav",
+  "recortada": "animatic-ae/musica/cap2_musica_recortada.wav",
+  "fundido_s": 1.0,
+  "cortes": [
+   {
+    "desde": 17.067,
+    "hasta": 25.24,
+    "salto": 8.173,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 3.15,
+    "nuevo": 17.067,
+    "deriva_antes": -5.02
+   },
+   {
+    "desde": 41.587,
+    "hasta": 49.76,
+    "salto": 8.173,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 4.0,
+    "nuevo": 33.414,
+    "deriva_antes": -4.3
+   },
+   {
+    "desde": 70.705,
+    "hasta": 78.878,
+    "salto": 8.173,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 3.63,
+    "nuevo": 54.359,
+    "deriva_antes": -3.11
+   },
+   {
+    "desde": 127.919,
+    "hasta": 136.092,
+    "salto": 8.173,
+    "en_silencio": false,
+    "compases": 4,
+    "costo": 3.57,
+    "nuevo": 103.4,
+    "deriva_antes": -2.84
+   },
+   {
+    "desde": 210.675,
+    "hasta": 218.848,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 177.983,
+    "deriva_antes": -4.92
+   },
+   {
+    "desde": 250.009,
+    "hasta": 258.183,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 209.144,
+    "deriva_antes": -5.0
+   },
+   {
+    "desde": 303.137,
+    "hasta": 311.31,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 254.099,
+    "deriva_antes": -4.88
+   },
+   {
+    "desde": 338.895,
+    "hasta": 347.069,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 281.684,
+    "deriva_antes": -4.63
+   },
+   {
+    "desde": 372.1,
+    "hasta": 380.273,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 306.716,
+    "deriva_antes": -4.69
+   },
+   {
+    "desde": 396.109,
+    "hasta": 400.196,
+    "salto": 4.087,
+    "en_silencio": true,
+    "compases": 2,
+    "costo": -6.0,
+    "nuevo": 322.552,
+    "deriva_antes": -1.79
+   },
+   {
+    "desde": 421.651,
+    "hasta": 429.825,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 344.007,
+    "deriva_antes": -4.86
+   },
+   {
+    "desde": 456.899,
+    "hasta": 465.072,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 371.082,
+    "deriva_antes": -4.86
+   },
+   {
+    "desde": 478.354,
+    "hasta": 486.528,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 384.364,
+    "deriva_antes": -4.74
+   },
+   {
+    "desde": 514.113,
+    "hasta": 522.286,
+    "salto": 8.173,
+    "en_silencio": true,
+    "compases": 4,
+    "costo": -6.0,
+    "nuevo": 411.95,
+    "deriva_antes": -4.99
+   }
+  ],
+  "tempo": 117.5,
+  "deriva_por_unidad": {
+   "1": 0.0,
+   "2": -3.0,
+   "3": 2.17,
+   "4": -1.83,
+   "5": 3.35,
+   "6": 1.35,
+   "7": 0.35,
+   "8": 4.52,
+   "9": 4.02,
+   "10": 0.02,
+   "11": -0.4,
+   "12": -1.4,
+   "13": 2.78,
+   "14": 2.78,
+   "15": 2.28,
+   "16": 1.28,
+   "17": -0.72,
+   "18": -3.72,
+   "19": -4.72,
+   "20": 1.45,
+   "21": 0.45,
+   "22": -0.05,
+   "23": -0.55,
+   "24": -1.55,
+   "25": -4.55,
+   "26": 1.62,
+   "27": 0.62,
+   "28": -2.38,
+   "29": -2.88,
+   "30": -4.88,
+   "31": -4.88,
+   "32": -0.71,
+   "33": -1.71,
+   "34": -3.71,
+   "36": -0.53,
+   "37": -1.49,
+   "38": 2.68,
+   "39": 0.68,
+   "40": 1.77,
+   "41": -1.23,
+   "42": -4.23,
+   "43": 0.94,
+   "44": -0.06,
+   "45": -3.06,
+   "46": 0.12,
+   "47": 1.29,
+   "48": -1.71,
+   "49": -3.71,
+   "50": 0.46,
+   "51": -0.54
+  },
+  "deriva_max": 4.88,
+  "fin_musica_original": 548.46
+ },
  "musica": {
-  "archivo": "animatic-ae/musica/cap2_musica.wav",
+  "archivo": "animatic-ae/musica/cap2_musica_recortada.wav",
   "ganancia_db": 0.0,
-  "voz_db": -8.2,
+  "voz_db": -4.7,
   "voz_bajo_musica_db": 3.5,
+  "voz_db_sin_subida": -6.4,
+  "voz_subida_db": 3.5,
+  "restos_nuevo": [],
   "ducking": [
    [
     0.0,
     0.0
    ],
    [
-    15.2,
+    11.825,
     0.0
    ],
    [
-    15.5,
+    12.125,
     -2.5
    ],
    [
-    21.221,
+    17.846,
     -2.5
    ],
    [
-    21.521,
+    18.146,
     0.0
    ],
    [
-    60.2,
+    44.2,
     0.0
    ],
    [
-    60.5,
+    44.5,
     -2.5
    ],
    [
-    70.714,
+    54.714,
     -2.5
    ],
    [
-    71.014,
+    55.014,
     0.0
    ],
    [
-    76.2,
+    56.2,
     0.0
    ],
    [
-    76.5,
+    56.5,
     -2.5
    ],
    [
-    90.311,
+    70.311,
     -2.5
    ],
    [
-    90.611,
+    70.611,
     0.0
    ],
    [
-    94.7,
+    73.2,
     0.0
    ],
    [
-    95.0,
+    73.5,
     -2.5
    ],
    [
-    99.604,
+    78.104,
     -2.5
    ],
    [
-    99.904,
+    78.404,
     0.0
    ],
    [
-    104.2,
+    79.7,
     0.0
    ],
    [
-    104.5,
+    80.0,
     -2.5
    ],
    [
-    119.02,
+    94.311,
     -2.5
    ],
    [
-    119.32,
+    94.611,
     0.0
    ],
    [
-    125.2,
+    99.283,
     0.0
    ],
    [
-    125.5,
+    99.583,
     -2.5
    ],
    [
-    135.087,
+    109.17,
     -2.5
    ],
    [
-    135.387,
+    109.47,
     0.0
    ],
    [
-    141.2,
+    111.283,
     0.0
    ],
    [
-    141.5,
+    111.583,
     -2.5
    ],
    [
-    145.972,
+    116.055,
     -2.5
    ],
    [
-    146.272,
+    116.355,
     0.0
    ],
    [
-    147.2,
+    117.283,
     0.0
    ],
    [
-    147.5,
+    117.583,
     -2.5
    ],
    [
-    161.645,
+    131.52,
     -2.5
    ],
    [
-    161.945,
+    131.82,
     0.0
    ],
    [
-    167.2,
+    135.783,
     0.0
    ],
    [
-    167.5,
+    136.083,
     -2.5
    ],
    [
-    180.044,
+    148.169,
     -2.5
    ],
    [
-    180.344,
+    148.469,
     0.0
    ],
    [
-    183.2,
+    149.783,
     0.0
    ],
    [
-    183.5,
+    150.083,
     -0.0
    ],
    [
-    183.8,
+    151.15,
     -0.0
    ],
    [
-    183.85,
+    151.2,
     -0.0
    ],
    [
-    184.95,
+    152.3,
     -0.0
    ],
    [
-    184.96,
+    152.31,
     -0.0
    ],
    [
-    186.0,
+    153.35,
     -0.0
    ],
    [
-    186.05,
+    153.4,
     -0.0
    ],
    [
-    187.15,
+    154.5,
     -0.0
    ],
    [
-    187.16,
+    154.8,
     -0.0
    ],
    [
-    187.55,
+    161.464,
     -0.0
    ],
    [
-    187.6,
-    -0.0
-   ],
-   [
-    188.7,
-    -0.0
-   ],
-   [
-    189.0,
-    -0.0
-   ],
-   [
-    195.589,
-    -0.0
-   ],
-   [
-    195.889,
+    161.764,
     0.0
    ],
    [
-    199.2,
+    162.783,
     0.0
    ],
    [
-    199.5,
-    -6.0
+    163.083,
+    -0.0
    ],
    [
-    213.071,
-    -6.0
+    167.1,
+    -0.0
    ],
    [
-    213.371,
+    167.15,
+    -0.0
+   ],
+   [
+    168.25,
+    -0.0
+   ],
+   [
+    168.26,
+    -0.0
+   ],
+   [
+    169.25,
+    -0.0
+   ],
+   [
+    169.3,
+    -0.0
+   ],
+   [
+    170.4,
+    -0.0
+   ],
+   [
+    170.41,
+    -0.0
+   ],
+   [
+    171.65,
+    -0.0
+   ],
+   [
+    171.7,
+    -0.0
+   ],
+   [
+    172.8,
+    -0.0
+   ],
+   [
+    172.81,
+    -0.0
+   ],
+   [
+    173.6,
+    -0.0
+   ],
+   [
+    173.65,
+    -0.0
+   ],
+   [
+    174.75,
+    -0.0
+   ],
+   [
+    174.76,
+    -0.0
+   ],
+   [
+    175.15,
+    -0.0
+   ],
+   [
+    175.2,
+    -0.0
+   ],
+   [
+    176.3,
+    -0.0
+   ],
+   [
+    176.6,
+    -0.0
+   ],
+   [
+    176.61,
+    -0.0
+   ],
+   [
+    176.705,
     0.0
    ],
    [
-    225.2,
+    184.783,
     0.0
    ],
    [
-    225.5,
+    185.083,
     -0.0
    ],
    [
-    231.611,
+    191.194,
     -0.0
    ],
    [
-    231.911,
+    191.494,
     0.0
    ],
    [
-    233.2,
+    192.283,
     0.0
    ],
    [
-    233.5,
+    192.583,
     -0.0
    ],
    [
-    237.66,
+    196.743,
     -0.0
    ],
    [
-    237.96,
+    197.043,
     0.0
    ],
    [
-    243.7,
+    200.992,
     0.0
    ],
    [
-    244.0,
+    201.292,
     -0.0
    ],
    [
-    249.355,
+    206.647,
     -0.0
    ],
    [
-    249.655,
+    206.947,
     0.0
    ],
    [
-    269.7,
+    219.992,
     0.0
    ],
    [
-    270.0,
+    220.292,
     -0.0
    ],
    [
-    275.59,
+    225.882,
     -0.0
    ],
    [
-    275.89,
+    226.182,
     0.0
    ],
    [
-    278.2,
+    226.783,
     0.0
    ],
    [
-    278.5,
-    -6.0
+    227.083,
+    -0.0
    ],
    [
-    292.589,
-    -6.0
+    241.173,
+    -0.0
    ],
    [
-    292.889,
+    241.473,
     0.0
    ],
    [
-    294.7,
+    242.533,
     0.0
    ],
    [
-    295.0,
+    242.833,
     -0.0
    ],
    [
-    299.559,
+    253.139,
     -0.0
    ],
    [
-    299.859,
+    253.439,
     0.0
    ],
    [
-    302.2,
+    254.283,
     0.0
    ],
    [
-    302.5,
+    254.583,
     -0.0
    ],
    [
-    307.056,
+    264.484,
     -0.0
    ],
    [
-    307.356,
+    264.784,
     0.0
    ],
    [
-    308.2,
+    266.367,
     0.0
    ],
    [
-    308.5,
+    266.667,
     -0.0
    ],
    [
-    318.4,
+    272.361,
     -0.0
    ],
    [
-    318.7,
+    272.661,
     0.0
    ],
    [
-    324.7,
+    282.283,
     0.0
    ],
    [
-    325.0,
+    282.583,
     -0.0
    ],
    [
-    330.695,
+    287.5,
     -0.0
    ],
    [
-    330.995,
+    287.55,
+    -0.0
+   ],
+   [
+    288.65,
+    -0.0
+   ],
+   [
+    288.95,
+    -0.0
+   ],
+   [
+    307.008,
+    -0.0
+   ],
+   [
+    307.308,
     0.0
    ],
    [
-    348.2,
+    315.325,
     0.0
    ],
    [
-    348.5,
-    -6.0
+    315.625,
+    -0.0
    ],
    [
-    362.885,
-    -6.0
+    321.999,
+    -0.0
    ],
    [
-    363.185,
+    322.299,
     0.0
    ],
    [
-    364.2,
+    324.325,
     0.0
    ],
    [
-    364.5,
-    -6.0
+    324.625,
+    -0.0
    ],
    [
-    373.883,
-    -6.0
+    325.6,
+    -0.0
    ],
    [
-    374.183,
+    325.65,
+    -0.0
+   ],
+   [
+    326.75,
+    -0.0
+   ],
+   [
+    326.76,
+    -0.0
+   ],
+   [
+    327.35,
+    -0.0
+   ],
+   [
+    327.4,
+    -0.0
+   ],
+   [
+    328.5,
+    -0.0
+   ],
+   [
+    328.8,
+    -0.0
+   ],
+   [
+    330.685,
+    -0.0
+   ],
+   [
+    330.985,
     0.0
    ],
    [
-    388.2,
+    351.533,
     0.0
    ],
    [
-    388.5,
+    351.833,
     -0.0
    ],
    [
-    394.874,
+    357.084,
     -0.0
    ],
    [
-    395.174,
+    357.384,
     0.0
    ],
    [
-    400.2,
+    358.575,
     0.0
    ],
    [
-    400.5,
+    358.875,
     -0.0
    ],
    [
-    400.95,
+    365.275,
     -0.0
    ],
    [
-    401.0,
-    -0.0
-   ],
-   [
-    402.1,
-    -0.0
-   ],
-   [
-    402.11,
-    -0.0
-   ],
-   [
-    403.25,
-    -0.0
-   ],
-   [
-    403.3,
-    -0.0
-   ],
-   [
-    404.4,
-    -0.0
-   ],
-   [
-    404.41,
-    -0.0
-   ],
-   [
-    404.95,
-    -0.0
-   ],
-   [
-    405.0,
-    -0.0
-   ],
-   [
-    406.1,
-    -0.0
-   ],
-   [
-    406.4,
-    -0.0
-   ],
-   [
-    406.56,
-    -0.0
-   ],
-   [
-    406.86,
+    365.575,
     0.0
    ],
    [
-    436.492,
+    367.325,
     0.0
    ],
    [
-    436.792,
+    367.625,
     -0.0
    ],
    [
-    442.042,
+    375.645,
     -0.0
    ],
    [
-    442.342,
+    375.945,
     0.0
    ],
    [
-    444.7,
+    378.325,
     0.0
    ],
    [
-    445.0,
+    378.625,
     -0.0
    ],
    [
-    451.4,
+    384.607,
     -0.0
    ],
    [
-    451.7,
+    384.907,
     0.0
    ],
    [
-    456.2,
+    387.325,
     0.0
    ],
    [
-    456.5,
-    -6.0
-   ],
-   [
-    464.52,
-    -6.0
-   ],
-   [
-    464.82,
-    0.0
-   ],
-   [
-    472.2,
-    0.0
-   ],
-   [
-    472.5,
-    -6.0
-   ],
-   [
-    478.482,
-    -6.0
-   ],
-   [
-    478.782,
-    0.0
-   ],
-   [
-    488.2,
-    0.0
-   ],
-   [
-    488.5,
-    -6.0
-   ],
-   [
-    496.624,
-    -6.0
-   ],
-   [
-    496.924,
-    0.0
-   ],
-   [
-    497.7,
-    0.0
-   ],
-   [
-    498.0,
+    387.625,
     -0.0
    ],
    [
-    500.793,
+    398.876,
     -0.0
    ],
    [
-    501.093,
+    399.176,
     0.0
    ],
    [
-    504.492,
+    400.45,
     0.0
    ],
    [
-    504.792,
+    400.75,
     -0.0
    ],
    [
-    509.984,
+    405.942,
     -0.0
    ],
    [
-    510.284,
+    406.242,
     0.0
    ],
    [
-    514.2,
+    408.325,
     0.0
    ],
    [
-    514.5,
+    408.625,
     -0.0
    ],
    [
-    515.0,
+    418.363,
     -0.0
    ],
    [
-    515.05,
-    -0.0
-   ],
-   [
-    516.15,
-    -0.0
-   ],
-   [
-    516.45,
-    -0.0
-   ],
-   [
-    517.086,
-    -0.0
-   ],
-   [
-    517.386,
-    0.0
-   ],
-   [
-    519.2,
-    0.0
-   ],
-   [
-    519.5,
-    -0.0
-   ],
-   [
-    525.613,
-    -0.0
-   ],
-   [
-    525.913,
+    418.663,
     0.0
    ]
   ],
   "tramos": [
    {
-    "desde": 15.5,
-    "hasta": 21.22,
+    "desde": 12.12,
+    "hasta": 17.85,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 60.5,
-    "hasta": 70.71,
+    "desde": 44.5,
+    "hasta": 54.71,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 76.5,
-    "hasta": 90.31,
+    "desde": 56.5,
+    "hasta": 70.31,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 95.0,
-    "hasta": 99.6,
+    "desde": 73.5,
+    "hasta": 78.1,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 104.5,
-    "hasta": 119.02,
+    "desde": 80.0,
+    "hasta": 94.31,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 125.5,
-    "hasta": 135.09,
+    "desde": 99.58,
+    "hasta": 109.17,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 141.5,
-    "hasta": 145.97,
+    "desde": 111.58,
+    "hasta": 116.06,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 147.5,
-    "hasta": 161.65,
+    "desde": 117.58,
+    "hasta": 131.52,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 167.5,
-    "hasta": 180.04,
+    "desde": 136.08,
+    "hasta": 148.17,
     "db": -2.5,
     "golpes": []
    },
    {
-    "desde": 183.5,
-    "hasta": 195.59,
+    "desde": 150.08,
+    "hasta": 161.46,
     "db": -0.0,
     "golpes": [
-     183.95000000000002,
-     186.15,
-     187.70000000000002
+     151.3,
+     153.5
     ]
    },
    {
-    "desde": 199.5,
-    "hasta": 213.07,
-    "db": -6.0,
-    "golpes": []
+    "desde": 163.08,
+    "hasta": 176.4,
+    "db": -0.0,
+    "golpes": [
+     167.25,
+     169.4,
+     171.8,
+     173.75,
+     175.3
+    ]
    },
    {
-    "desde": 225.5,
-    "hasta": 231.61,
+    "desde": 185.08,
+    "hasta": 191.19,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 233.5,
-    "hasta": 237.66,
+    "desde": 192.58,
+    "hasta": 196.74,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 244.0,
-    "hasta": 249.35,
+    "desde": 201.29,
+    "hasta": 206.65,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 270.0,
-    "hasta": 275.59,
+    "desde": 220.29,
+    "hasta": 225.88,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 278.5,
-    "hasta": 292.59,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 295.0,
-    "hasta": 299.56,
+    "desde": 227.08,
+    "hasta": 241.17,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 302.5,
-    "hasta": 307.06,
+    "desde": 242.83,
+    "hasta": 253.14,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 308.5,
-    "hasta": 318.4,
+    "desde": 254.58,
+    "hasta": 264.48,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 325.0,
+    "desde": 266.67,
+    "hasta": 272.36,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 282.58,
+    "hasta": 307.01,
+    "db": -0.0,
+    "golpes": [
+     287.65000000000003
+    ]
+   },
+   {
+    "desde": 315.62,
+    "hasta": 322.0,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 324.62,
     "hasta": 330.69,
     "db": -0.0,
-    "golpes": []
-   },
-   {
-    "desde": 348.5,
-    "hasta": 362.88,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 364.5,
-    "hasta": 373.88,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 388.5,
-    "hasta": 394.87,
-    "db": -0.0,
-    "golpes": []
-   },
-   {
-    "desde": 400.5,
-    "hasta": 406.56,
-    "db": -0.0,
     "golpes": [
-     401.1,
-     403.40000000000003,
-     405.1
+     325.75,
+     327.5
     ]
    },
    {
-    "desde": 436.79,
-    "hasta": 442.04,
+    "desde": 351.83,
+    "hasta": 357.08,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 445.0,
-    "hasta": 451.4,
+    "desde": 358.88,
+    "hasta": 365.27,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 456.5,
-    "hasta": 464.52,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 472.5,
-    "hasta": 478.48,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 488.5,
-    "hasta": 496.62,
-    "db": -6.0,
-    "golpes": []
-   },
-   {
-    "desde": 498.0,
-    "hasta": 500.79,
+    "desde": 367.62,
+    "hasta": 375.64,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 504.79,
-    "hasta": 509.98,
+    "desde": 378.62,
+    "hasta": 384.61,
     "db": -0.0,
     "golpes": []
    },
    {
-    "desde": 514.5,
-    "hasta": 517.09,
+    "desde": 387.62,
+    "hasta": 398.88,
     "db": -0.0,
-    "golpes": [
-     515.15
-    ]
+    "golpes": []
    },
    {
-    "desde": 519.5,
-    "hasta": 525.61,
+    "desde": 400.75,
+    "hasta": 405.94,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 408.62,
+    "hasta": 418.36,
     "db": -0.0,
     "golpes": []
    }
@@ -4185,21 +4529,19 @@
   "golpes": [
    0.4,
    1.9500000000000002,
-   183.95000000000002,
-   186.15,
-   187.70000000000002,
-   199.95000000000002,
-   202.10000000000002,
-   204.5,
-   206.45000000000002,
-   208.0,
-   353.05,
-   401.1,
-   403.40000000000003,
-   405.1,
-   515.15,
-   544.1
+   151.3,
+   153.5,
+   167.25,
+   169.4,
+   171.8,
+   173.75,
+   175.3,
+   287.65000000000003,
+   323.45000000000005,
+   325.75,
+   327.5,
+   433.75
   ],
-  "nota": "Ducking leve de 2.5 dB bajo la voz (0 dB si la música ya es baja o sobre un golpe; 6 dB donde quedan restos de voces viejas), rampas de 0.3 s; voces a -8.2 dB para quedar 3.5 dB debajo de los picos de la música."
+  "nota": "Ducking leve de 2.5 dB bajo la voz (0 dB si la música ya es baja o sobre un golpe; 6 dB donde quedan restos de voces viejas), rampas de 0.3 s; voces a -4.7 dB (-6.4 dB para quedar 3.5 dB debajo de los picos de la música, subidas 3.5 dB respecto del render anterior: quedan 1.8 dB debajo de los picos de la música)."
  }
 }
