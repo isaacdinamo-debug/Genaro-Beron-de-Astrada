@@ -1,0 +1,2246 @@
+{
+ "id": "cap2",
+ "nombre": "Cap 2 · Lo que se reclama",
+ "comp": "Cap2 · Lo que se reclama (final A)",
+ "render": "cap2_lo_que_se_reclama",
+ "origen": "storyboard-cap2-lapiz/index.html",
+ "ancho": 1920,
+ "alto": 1080,
+ "fps": 24,
+ "duracion": 549.0,
+ "unidades": [
+  {
+   "n": 1,
+   "tc": "0:00–0:14",
+   "acto": "Apertura · 1838",
+   "plano": "Placa en edición: «1838». Dos planos: el chasque al galope con la alforja cruzada; cruza un arroyo correntino en una balsa empujada a la cincha.",
+   "accion": "El chasque no mira atrás.",
+   "sonido": "Cascos sobre tierra, agua del arroyo contra la balsa, el pulso grave sigue.",
+   "tr": "Corte al recodo del camino.",
+   "entra": 0.0,
+   "sale": 14.0,
+   "dur": 14.0,
+   "dur_escaleta": 14,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i2a.jpg",
+     "entra": 0.0,
+     "sale": 7.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i2b.jpg",
+     "entra": 7.0,
+     "sale": 14.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "1838",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 2,
+   "tc": "0:14–0:26",
+   "acto": "Apertura · 1838",
+   "plano": "En un recodo junto a una posta espera una partida federal: tres jinetes con chiripá, poncho, sombrero con cinta, divisa en el pecho y lanzas con banderola; los rostros quedan en sombra. El chasque se acerca.",
+   "accion": "Nadie se mueve. El chasque los ve demasiado tarde.",
+   "sonido": "El galope se corta en seco. Respiración de caballos, cuero de la alforja. El pulso se detiene.",
+   "tr": "Corte a la cadena de manos.",
+   "entra": 14.0,
+   "sale": 26.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_i3a.jpg",
+     "entra": 14.0,
+     "sale": 26.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 3,
+   "tc": "0:26–0:36",
+   "acto": "Apertura · 1838",
+   "plano": "Un jinete le sujeta la rienda al caballo del chasque.",
+   "accion": "Lo detienen sin golpes.",
+   "sonido": "El galope se corta en seco. Respiración de caballos.",
+   "tr": "Corte a la cadena de manos.",
+   "entra": 26.0,
+   "sale": 36.0,
+   "dur": 10.0,
+   "dur_escaleta": 10,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i3b.jpg",
+     "entra": 26.0,
+     "sale": 36.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 4,
+   "tc": "0:36–0:48",
+   "acto": "Apertura · 1838",
+   "plano": "Una mano abre la alforja y saca la carta lacrada; primer plano: la mano la sostiene en alto con el pulgar sobre el lacre intacto. Corte a negro antes de que se rompa.",
+   "accion": "Punto de máxima tensión. El lacre sigue entero. Negro.",
+   "sonido": "Cuero de la alforja; el pulso grave sube y se corta de golpe con el negro.",
+   "tr": "Corte a negro y título.",
+   "entra": 36.0,
+   "sale": 48.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "final_negro",
+    "dur": 1.4
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i3c.jpg",
+     "entra": 36.0,
+     "sale": 42.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_corte.jpg",
+     "entra": 42.0,
+     "sale": 48.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 5,
+   "tc": "0:48–0:56",
+   "acto": "Apertura · 1838",
+   "plano": "Placa tipográfica.",
+   "accion": "2 · Lo que se reclama",
+   "sonido": "Silencio.",
+   "tr": "Corte",
+   "entra": 48.0,
+   "sale": 56.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [],
+   "voces": [],
+   "fecha": "",
+   "placa": {
+    "kicker": "Capítulo 2",
+    "titulo": "Lo que se reclama"
+   },
+   "sfx": []
+  },
+  {
+   "n": 6,
+   "tc": "0:56–1:00",
+   "acto": "Meses antes",
+   "plano": "Placa tipográfica.",
+   "accion": "Meses antes",
+   "sonido": "Silencio.",
+   "tr": "Corte",
+   "entra": 56.0,
+   "sale": 60.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [],
+   "voces": [],
+   "fecha": "",
+   "placa": {
+    "kicker": "",
+    "titulo": "Meses antes",
+    "bajada": ""
+   },
+   "sfx": []
+  },
+  {
+   "n": 7,
+   "tc": "1:00–1:16",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: el cabo da una sola vuelta, tensa, alrededor de un bolardo; agua del Paraná quieta detrás de una barcaza amarrada (primer estado de la barcaza: entera, con el mástil en pie). (La línea del narrador viene del plano de los cueros de la versión 4, que se recortó.)",
+   "accion": "Una mano prueba el cabo. No cede. Es la primera vuelta de la soga.",
+   "sonido": "Agua mínima, madera que golpea; sin música.",
+   "tr": "Corte por sonido del cabo.",
+   "entra": 60.0,
+   "sale": 76.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u01a.jpg",
+     "entra": 60.0,
+     "sale": 68.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u01b.jpg",
+     "entra": 68.0,
+     "sale": 76.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Corrientes, 1838. Para vender por el río, el puerto de Buenos Aires pesaba sobre cada viaje.",
+     "archivo": "storyboard-cap2-lapiz/audio/u02_0.mp3",
+     "entra": 60.5,
+     "dur": 10.2139,
+     "dur_mp3": 10.1878
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 8,
+   "tc": "1:16–1:32",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: un puesto del mercado; una mujer ofrece un atado de yerba en lugar de monedas. El vendedor lo pesa en una balanza de platillos y le sirve menos sal de la que pidió.",
+   "accion": "La mujer mira la sal que cae en su pañuelo. El vendedor niega con la cabeza y cierra la bolsa.",
+   "sonido": "Mercado apagado, balanza que oscila, sal que cae.",
+   "tr": "Corte a la ventana de Genaro.",
+   "entra": 76.0,
+   "sale": 92.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u06a.jpg",
+     "entra": 76.0,
+     "sale": 84.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u06b.jpg",
+     "entra": 84.0,
+     "sale": 92.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "VENDEDOR",
+     "texto": "Puedo esperar otra semana. ¿Cuántas puede esperar Corrientes?",
+     "archivo": "storyboard-cap2-lapiz/audio/v3_u06_0.mp3",
+     "entra": 76.5,
+     "dur": 5.4596,
+     "dur_mp3": 5.4335
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "En junio se abrieron pasos por tierra. El río siguió cerrado.",
+     "archivo": "storyboard-cap2-lapiz/audio/v3_u06_1.mp3",
+     "entra": 82.2917,
+     "dur": 8.0196,
+     "dur_mp3": 7.9935
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 9,
+   "tc": "1:32–1:44",
+   "acto": "Meses antes",
+   "plano": "Raccord con el capítulo 1 (ahora dentro del salto atrás) y dos clips: la mano del chico que enciende la vela ante San Sebastián se convierte en la mano de Genaro adulto que abrocha un botón de la levita gastada; Genaro se pone la levita de espaldas, sin espejo (la levita cuelga de una percha de pared, no de una silla).",
+   "accion": "Raccord de mano: vela → botón. Se detiene al abrochar un botón. Oye golpes en la puerta.",
+   "sonido": "Tela, dos golpes secos; entra el ruido del puerto.",
+   "tr": "Corte a la puerta.",
+   "entra": 92.0,
+   "sale": 104.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u04r.jpg",
+     "entra": 92.0,
+     "sale": 95.0,
+     "raccord": true,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u04a.jpg",
+     "entra": 95.0,
+     "sale": 99.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u04b.jpg",
+     "entra": 99.5,
+     "sale": 104.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 10,
+   "tc": "1:44–2:00",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: Genaro y el tesorero abren un cofre de madera con herrajes en la Tesorería; plano cenital del fondo del cofre, con unas pocas monedas.",
+   "accion": "Genaro toma una moneda, la mira y la deja caer. Suena sola contra la madera de la caja casi vacía.",
+   "sonido": "Bisagra del cofre, una moneda que cae y rebota; silencio.",
+   "tr": "Corte directo por el sonido de la moneda a la aduana de Buenos Aires.",
+   "entra": 104.0,
+   "sale": 120.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u05a.jpg",
+     "entra": 104.0,
+     "sale": 112.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u05b.jpg",
+     "entra": 112.0,
+     "sale": 120.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Meses antes, ante Rosas, había elegido la cautela. La caja de la provincia no daba para otra cosa.",
+     "archivo": "storyboard-cap2-lapiz/audio/v3_u05_0.mp3",
+     "entra": 104.5,
+     "dur": 9.2212,
+     "dur_mp3": 9.1951
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 11,
+   "tc": "2:00–2:05",
+   "acto": "Meses antes",
+   "plano": "Contraste 1 · La moneda. Corte directo desde la caja vacía de Corrientes: en la aduana de Buenos Aires, sobre una mesa larga cubierta de pilas de monedas, bolsas y una balanza, varias manos anónimas de empleados apilan más monedas. Por la ventana, los mástiles del puerto.",
+   "accion": "Las manos apilan monedas sin mirar. Nadie cuenta: sobra.",
+   "sonido": "Sin narrador. El mismo tintineo de la última moneda de Corrientes, ahora multiplicado: decenas de monedas que se apilan, como un murmullo metálico.",
+   "tr": "Corte seco de vuelta a Corrientes: la ventana de Genaro.",
+   "entra": 120.0,
+   "sale": 125.0,
+   "dur": 5.0,
+   "dur_escaleta": 5,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_aduana.jpg",
+     "entra": 120.0,
+     "sale": 125.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 12,
+   "tc": "2:05–2:21",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: Genaro abre una ventana hacia el río; un barco amarrado al mismo bolardo. Sobre su escritorio, una primera pila corta de papeles sin texto legible (reclamos, cuentas, sueldos).",
+   "accion": "Genaro no responde enseguida. Vuelve a cerrar apenas la hoja de la ventana.",
+   "sonido": "Bisagra, corriente leve, respiración.",
+   "tr": "Corte al papel en mesa.",
+   "entra": 125.0,
+   "sale": 141.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u07a.jpg",
+     "entra": 125.0,
+     "sale": 130.3333,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u07b.jpg",
+     "entra": 130.3333,
+     "sale": 135.6667,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_p7.jpg",
+     "entra": 135.6667,
+     "sale": 141.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO",
+     "texto": "Primero voy a pedir. Todavía hay un camino para pedir.",
+     "archivo": "storyboard-cap2-lapiz/audio/u07_0.mp3",
+     "entra": 125.5,
+     "dur": 9.5869,
+     "dur_mp3": 9.5608
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 13,
+   "tc": "2:21–2:27",
+   "acto": "Meses antes",
+   "plano": "Tres planos breves: en la barraca, los cueros sin vender apilados más alto que un hombre; en la caja de la provincia, tres monedas; en la puerta de la Casa de Gobierno, un soldado que espera su paga.",
+   "accion": "Nadie se mueve. La pila sube; la caja baja.",
+   "sonido": "Sin narrador. Moscas sobre los cueros, una moneda que gira y se detiene, murmullo bajo en la puerta.",
+   "tr": "Corte seco.",
+   "entra": 141.0,
+   "sale": 147.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_e1a.jpg",
+     "entra": 141.0,
+     "sale": 143.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_e1b.jpg",
+     "entra": 143.0,
+     "sale": 145.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_e1c.jpg",
+     "entra": 145.0,
+     "sale": 147.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 14,
+   "tc": "2:27–2:43",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: botas húmedas de un recién llegado; Leiva, solo, se quita el sombrero en un cuarto sobrio.",
+   "accion": "Genaro oye una voz desde fuera de campo y se vuelve.",
+   "sonido": "Pasos, goteo de abrigo; nada de trueno.",
+   "tr": "Corte a Genaro.",
+   "entra": 147.0,
+   "sale": 163.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u10a.jpg",
+     "entra": 147.0,
+     "sale": 155.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u10b.jpg",
+     "entra": 155.0,
+     "sale": 163.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Manuel Leiva llegó desde Santa Fe en nombre del gobernador Cullen.",
+     "archivo": "storyboard-cap2-lapiz/audio/u10_0.mp3",
+     "entra": 147.5,
+     "dur": 6.1388,
+     "dur_mp3": 6.1127
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 15,
+   "tc": "2:43–2:47",
+   "acto": "Meses antes",
+   "plano": "Un clip de 4 s: el bolardo del comienzo; la vuelta de la soga cede un poco y queda floja.",
+   "accion": "La soga se afloja apenas. Nadie la toca.",
+   "sonido": "Crujido de cáñamo; agua.",
+   "tr": "Corte a Leiva.",
+   "entra": 163.0,
+   "sale": 167.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u09a.jpg",
+     "entra": 163.0,
+     "sale": 167.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 16,
+   "tc": "2:47–3:03",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: Leiva en primer plano; Genaro en contraplano, sin compartir plano.",
+   "accion": "Leiva deja un pliego cerrado, sin texto visible. Genaro no lo toca.",
+   "sonido": "Papel deslizándose; patio casi mudo.",
+   "tr": "Corte al pliego.",
+   "entra": 167.0,
+   "sale": 183.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u11a.jpg",
+     "entra": 167.0,
+     "sale": 175.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u11b.jpg",
+     "entra": 175.0,
+     "sale": 183.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "LEIVA",
+     "texto": "Cullen quiere saber si todavía hay una salida entre provincias.",
+     "archivo": "storyboard-cap2-lapiz/audio/u11_0.mp3",
+     "entra": 167.5,
+     "dur": 5.8776,
+     "dur_mp3": 5.8514
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 17,
+   "tc": "3:03–3:19",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: Genaro abre el pliego sin que se lean letras; agua del río se mueve apenas con el viento.",
+   "accion": "Se decide a contestar, pero habla mirando a Leiva, no al papel.",
+   "sonido": "Papel, primer soplo de viento.",
+   "tr": "Corte al río.",
+   "entra": 183.0,
+   "sale": 199.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u12a.jpg",
+     "entra": 183.0,
+     "sale": 191.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u12b.jpg",
+     "entra": 191.0,
+     "sale": 199.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO",
+     "texto": "Un congreso. Que las provincias acuerden una constitución.",
+     "archivo": "storyboard-cap2-lapiz/audio/u12_0.mp3",
+     "entra": 183.5,
+     "dur": 5.6163,
+     "dur_mp3": 5.5902
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 18,
+   "tc": "3:19–3:35",
+   "acto": "Meses antes",
+   "plano": "Dos clips de 8 s: Leiva sostiene el pliego cerrado; Genaro permanece en umbral, pequeño en cuadro.",
+   "accion": "Leiva pregunta sin levantar la voz. Genaro tarda en responder.",
+   "sonido": "Viento contra persiana, pausa larga.",
+   "tr": "Corte al lacre.",
+   "entra": 199.0,
+   "sale": 215.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u13a.jpg",
+     "entra": 199.0,
+     "sale": 207.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u13b.jpg",
+     "entra": 207.0,
+     "sale": 215.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "LEIVA",
+     "texto": "¿Y si Buenos Aires no acepta?",
+     "archivo": "storyboard-cap2-lapiz/audio/u13_0.mp3",
+     "entra": 199.5,
+     "dur": 4.0751,
+     "dur_mp3": 4.049
+    },
+    {
+     "quien": "GENARO",
+     "texto": "Entonces sabremos qué nos dejan hacer.",
+     "archivo": "storyboard-cap2-lapiz/audio/u13_1.mp3",
+     "entra": 203.9167,
+     "dur": 5.1461,
+     "dur_mp3": 5.12
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 19,
+   "tc": "3:35–3:41",
+   "acto": "Meses antes",
+   "plano": "Dos planos: de noche, Genaro trabaja en su escritorio con dos velas y una pila de pedidos más alta; apaga una con los dedos y sigue escribiendo con la otra.",
+   "accion": "Apaga una vela para ahorrar. Sigue trabajando.",
+   "sonido": "Pabilo que se apaga; un silencio corto.",
+   "tr": "Corte directo por el pabilo a Palermo.",
+   "entra": 215.0,
+   "sale": 221.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_aa.jpg",
+     "entra": 215.0,
+     "sale": 218.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_ab.jpg",
+     "entra": 218.0,
+     "sale": 221.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 20,
+   "tc": "3:41–3:45",
+   "acto": "Meses antes",
+   "plano": "Contraste 2 · La luz. Corte directo desde la vela que Genaro apaga: en Palermo, la misma noche, un escritorio de caoba vacío donde arde un candelabro de plata con muchas velas; detrás, otro candelabro, la chimenea, los libros y un sillón tallado sin nadie.",
+   "accion": "Nadie está sentado. La luz sobra.",
+   "sonido": "Sin narrador. El crepitar de muchas llamas a la vez, después del pabilo apagado.",
+   "tr": "Corte a Leiva, que escribe a la luz de una sola vela.",
+   "entra": 221.0,
+   "sale": 225.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_candelabro.jpg",
+     "entra": 221.0,
+     "sale": 225.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 21,
+   "tc": "3:45–3:53",
+   "acto": "Meses antes",
+   "plano": "Tres planos: de noche, Leiva escribe la carta a la luz de una vela, sin texto legible; el lacre cae sobre ella; la alforja se cierra.",
+   "accion": "Leiva escribe y sella la carta que lleva la propuesta de Genaro.",
+   "sonido": "Lacre que chisporrotea, hebilla. Empieza un pulso grave, como un corazón.",
+   "tr": "Corte por sonido de la hebilla al galope.",
+   "entra": 225.0,
+   "sale": 233.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_leiva.jpg",
+     "entra": 225.0,
+     "sale": 227.6667,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u14a.jpg",
+     "entra": 227.6667,
+     "sale": 230.3333,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u14b.jpg",
+     "entra": 230.3333,
+     "sale": 233.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 22,
+   "tc": "3:53–3:59",
+   "acto": "Meses antes",
+   "plano": "Dos planos: al amanecer, Leiva le entrega la alforja al chasque, ya montado; el chasque sale al galope (el mismo plano de la apertura).",
+   "accion": "Rima exacta con la apertura: el público ahora sabe qué lleva la alforja.",
+   "sonido": "Cascos; vuelve el pulso grave de la apertura.",
+   "tr": "Corte a la mano con la carta lacrada.",
+   "entra": 233.0,
+   "sale": 239.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_entrega.jpg",
+     "entra": 233.0,
+     "sale": 236.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i2a.jpg",
+     "entra": 236.0,
+     "sale": 239.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 23,
+   "tc": "3:59–4:03",
+   "acto": "Regreso a la intercepción",
+   "plano": "El mismo plano de la apertura: la mano de la partida sostiene la carta lacrada. Esta vez el montaje sigue.",
+   "accion": "El pulgar sobre el lacre. La carta pasa a otra mano.",
+   "sonido": "El mismo pulso grave de la apertura, que retoma donde se cortó.",
+   "tr": "Corte a la cadena de manos.",
+   "entra": 239.0,
+   "sale": 243.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v5_corte.jpg",
+     "entra": 239.0,
+     "sale": 243.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 24,
+   "tc": "4:03–4:13",
+   "acto": "Regreso a la intercepción",
+   "plano": "Dos planos: la carta pasa de la mano de un jinete a la de un hombre en la posta; después viaja en manos de un remero en una embarcación río abajo. Nunca se ve un rostro de autoridad.",
+   "accion": "La carta cambia de manos y se aleja por el río.",
+   "sonido": "Cascos, una puerta, remos. Vuelve el pulso, más rápido.",
+   "tr": "Montaje paralelo.",
+   "entra": 243.0,
+   "sale": 253.0,
+   "dur": 10.0,
+   "dur_escaleta": 10,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i4a.jpg",
+     "entra": 243.0,
+     "sale": 248.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i4b.jpg",
+     "entra": 248.0,
+     "sale": 253.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 25,
+   "tc": "4:13–4:22",
+   "acto": "Regreso a la intercepción",
+   "plano": "Dos planos en Palermo, de noche: unas manos sin rostro rompen el lacre de la carta interceptada; en cenital, sobre una mesa de caoba iluminada por dos candelabros de muchas velas, una palma alisa la carta abierta, «como si quisiera aplastar las ideas», y el índice se detiene en una palabra. La palabra «Constitución» se sobreimprime en edición (no está en la imagen).",
+   "accion": "Rosas lee sin gritos ni golpes. La palma aplasta la carta; el dedo se detiene en «Constitución».",
+   "sonido": "El crujido del lacre; la palma que se arrastra sobre el papel. Nadie habla.",
+   "tr": "Corte por el sonido al sello de Genaro.",
+   "entra": 253.0,
+   "sale": 262.0,
+   "dur": 9.0,
+   "dur_escaleta": 9,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i5a.jpg",
+     "entra": 253.0,
+     "sale": 257.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_palma.jpg",
+     "entra": 257.5,
+     "sale": 262.0,
+     "raccord": false,
+     "texto": "Constitución"
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 26,
+   "tc": "4:22–4:26",
+   "acto": "Regreso a la intercepción",
+   "plano": "Montaje paralelo: en Corrientes, de día, Genaro aprieta su sello sobre otra carta, con la pila de pedidos más alta a su lado, sin saber nada.",
+   "accion": "El sello cae justo sobre el eco del lacre roto: los dos suenan como un solo golpe.",
+   "sonido": "El crujido del lacre roto y el golpe del sello suenan juntos, como un solo sonido. Silencio.",
+   "tr": "Corte a Palermo: el salón.",
+   "entra": 262.0,
+   "sale": 266.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i5b.jpg",
+     "entra": 262.0,
+     "sale": 266.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 27,
+   "tc": "4:26–4:38",
+   "acto": "Regreso a la intercepción",
+   "plano": "Un plano con travelling lento hacia adelante. Plano general de un salón de Palermo muy lujoso, en penumbra: cortinas de terciopelo, caoba, alfombra, candelabros con muchas velas, biblioteca, espejo dorado y una chimenea de mármol encendida. Al fondo, Rosas de pie y de espaldas frente al fuego: una silueta negra llena contra el blanco del fuego, sin perfil y sin rostro. Los edecanes, en los bordes, contra la pared e inmóviles. La cámara avanza, la silueta sale del cuadro y el plano termina en la carta abierta sobre el escritorio, en primer término, iluminada por el fuego, a pasos de la chimenea. No se quema.",
+   "accion": "«Esta carta no se quema. Se guarda.» No se dice: se ve. La carta queda a pasos del fuego y sobrevive. Será la prueba.",
+   "sonido": "El fuego crepita; la cera; un silencio denso. Ningún golpe. Sin narración.",
+   "tr": "Corte por contraste: del fuego y los candelabros a la única vela de Genaro.",
+   "entra": 266.0,
+   "sale": 278.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": true,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_salon_a.jpg",
+     "entra": 266.0,
+     "sale": 272.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v6_salon_b.jpg",
+     "entra": 272.0,
+     "sale": 278.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 28,
+   "tc": "4:38–4:54",
+   "acto": "Regreso a la intercepción",
+   "plano": "Tres planos: días después, una mano deja en el escritorio de Genaro una nota oficial de Buenos Aires, sin texto legible; Genaro rompe el sello, la lee y se detiene, entre la pila de pedidos; primer plano: el momento en que entiende.",
+   "accion": "Reconoce sus propias palabras, que solo estaban en la carta privada. No dice nada.",
+   "sonido": "Papel, el sello que se quiebra. Cuando lee, todo el sonido se va; solo queda el puerto lejos.",
+   "tr": "Corte al bolardo: la soga suma la segunda vuelta.",
+   "entra": 278.0,
+   "sale": 294.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v6_vela.jpg",
+     "entra": 278.0,
+     "sale": 283.3333,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i6b.jpg",
+     "entra": 283.3333,
+     "sale": 288.6667,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_i6c.jpg",
+     "entra": 288.6667,
+     "sale": 294.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "VOZ LECTORA",
+     "texto": "La convocación del Congreso al presente sería el toque de generala en toda la República para la guerra civil más sangrienta.",
+     "archivo": "storyboard-cap2-lapiz/audio/v6_u24_0.mp3",
+     "entra": 278.5,
+     "dur": 8.3592,
+     "dur_mp3": 8.3592
+    },
+    {
+     "quien": "NARRADOR",
+     "texto": "La carta privada había llegado a Rosas.",
+     "archivo": "storyboard-cap2-lapiz/audio/v4_i6_1.mp3",
+     "entra": 287.2083,
+     "dur": 5.3812,
+     "dur_mp3": 5.3551
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 29,
+   "tc": "4:54–5:02",
+   "acto": "Regreso a la intercepción",
+   "plano": "Dos clips de 4 s: el bolardo con dos vueltas de soga, más tensas; la barcaza, con verdín en el casco y la vela recogida (segundo estado).",
+   "accion": "La soga suma una vuelta después de la intercepción.",
+   "sonido": "Cáñamo que se tensa; agua estancada.",
+   "tr": "Corte al mapa.",
+   "entra": 294.0,
+   "sale": 302.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u17a.jpg",
+     "entra": 294.0,
+     "sale": 298.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u17b.jpg",
+     "entra": 298.0,
+     "sale": 302.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 30,
+   "tc": "5:02–5:08",
+   "acto": "Desenlace",
+   "plano": "Un clip de 6 s: mapa del litoral dibujado a lápiz, sin ningún texto; Corrientes entre el Paraná y el Uruguay. Una mano oscurece con carbonilla un camino hacia el sur.",
+   "accion": "Los ríos se engrosan con el trazo hasta parecer muros.",
+   "sonido": "Carbonilla sobre papel.",
+   "tr": "Corte a la huida.",
+   "entra": 302.0,
+   "sale": 308.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u18a.jpg",
+     "entra": 302.0,
+     "sale": 308.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 31,
+   "tc": "5:08–5:24",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 8 s: un jinete de espaldas sale de Santa Fe; en un cuarto, una puerta queda abierta y una capa olvidada sobre la mesa.",
+   "accion": "No se identifica al jinete como Cullen con rostro o vestuario fijo.",
+   "sonido": "Cascos que se alejan, puerta que queda abierta.",
+   "tr": "Corte a Genaro.",
+   "entra": 308.0,
+   "sale": 324.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u18a.jpg",
+     "entra": 308.0,
+     "sale": 316.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u18b.jpg",
+     "entra": 316.0,
+     "sale": 324.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Cullen perdió el gobierno de Santa Fe y huyó. Estaba vivo; Genaro perdía un apoyo.",
+     "archivo": "storyboard-cap2-lapiz/audio/u18_0.mp3",
+     "entra": 308.5,
+     "dur": 9.9004,
+     "dur_mp3": 9.8743
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 32,
+   "tc": "5:24–5:32",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 4 s: el bolardo con tres vueltas de soga, ya deshilachada; la barcaza con la soga podrida y el mástil desnudo (tercer estado).",
+   "accion": "La soga suma la tercera vuelta después de la huida de Cullen.",
+   "sonido": "Fibras que se rompen; un golpe sordo de madera.",
+   "tr": "Corte al mapa.",
+   "entra": 324.0,
+   "sale": 332.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u20a.jpg",
+     "entra": 324.0,
+     "sale": 328.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u20b.jpg",
+     "entra": 328.0,
+     "sale": 332.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 33,
+   "tc": "5:32–5:38",
+   "acto": "Desenlace",
+   "plano": "Un clip de 6 s: el mismo mapa a lápiz; la mano oscurece el camino del oeste, hacia Santa Fe. Corrientes queda encerrada entre dos ríos que parecen muros.",
+   "accion": "Solo queda abierto el trazo del río.",
+   "sonido": "Carbonilla; silencio.",
+   "tr": "Corte al despacho.",
+   "entra": 332.0,
+   "sale": 338.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u21a.jpg",
+     "entra": 332.0,
+     "sale": 338.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 34,
+   "tc": "5:38–5:44",
+   "acto": "Desenlace",
+   "plano": "Contraste 3 · Los cueros. Los cueros correntinos desbordan la barraca y uno cae de la pila → corte directo al puerto de Buenos Aires: estibadores descalzos descargan cueros iguales de un barco; en primer plano, la mano anónima de un empleado de la aduana los cuenta con el índice, con un libro cerrado bajo el brazo.",
+   "accion": "Es la misma mercadería: allá se cuenta y se cobra; acá se pudre.",
+   "sonido": "Sin narrador. El golpe sordo del cuero que cae en Corrientes se repite en el muelle de Buenos Aires: fardos que caen uno tras otro, voces de estibadores.",
+   "tr": "Corte seco de vuelta a la caja de Corrientes.",
+   "entra": 338.0,
+   "sale": 344.0,
+   "dur": 6.0,
+   "dur_escaleta": 6,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_e3a.jpg",
+     "entra": 338.0,
+     "sale": 340.0833,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_cueros_ba.jpg",
+     "entra": 340.0833,
+     "sale": 344.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 35,
+   "tc": "5:44–5:48",
+   "acto": "Desenlace",
+   "plano": "Dos planos breves: en la caja queda una sola moneda; en la puerta esperan el soldado, la viuda y un peón.",
+   "accion": "La caja está vacía. La fila es más larga.",
+   "sonido": "Sin narrador. Una sola moneda, la fila en silencio.",
+   "tr": "Corte seco.",
+   "entra": 344.0,
+   "sale": 348.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_e3b.jpg",
+     "entra": 344.0,
+     "sale": 346.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_e3c.jpg",
+     "entra": 346.0,
+     "sale": 348.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 36,
+   "tc": "5:48–6:04",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y otro de 8 s: despacho de tarde. Ferré, solo en cuadro, mira el pliego sobre la mesa; contraplano de Genaro, quieto. Detrás de Genaro, la pared de cal ocupa un tercio del cuadro; en la mesa, el sable envainado junto al pliego. Inserto (ronda 6): mientras Ferré dice «Podemos esperar otra respuesta», corte a la fila en la puerta: el soldado sin paga, la viuda y el peón miran la puerta cerrada.",
+   "accion": "Ferré no toca el pliego. Genaro tarda en contestar.",
+   "sonido": "Silencio de sala; el río casi inaudible.",
+   "tr": "Corte al diputado.",
+   "entra": 348.0,
+   "sale": 364.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u19a.jpg",
+     "entra": 348.0,
+     "sale": 349.9167,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_fila_puerta.jpg",
+     "entra": 349.9167,
+     "sale": 353.125,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s22b.jpg",
+     "entra": 353.125,
+     "sale": 364.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "FERRÉ",
+     "texto": "Podemos esperar otra respuesta.",
+     "archivo": "storyboard-cap2-lapiz/audio/u19_0.mp3",
+     "entra": 348.5,
+     "dur": 3.6571,
+     "dur_mp3": 3.631
+    },
+    {
+     "quien": "GENARO",
+     "texto": "Ya vimos qué pasó con la primera.",
+     "archivo": "storyboard-cap2-lapiz/audio/u19_1.mp3",
+     "entra": 352.5,
+     "dur": 3.3698,
+     "dur_mp3": 3.3437
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 37,
+   "tc": "6:04–6:20",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y otro de 8 s: el diputado se acerca a la mesa; primer plano de Genaro. El primer plano de Genaro se cierra: la pared ocupa la mitad del cuadro.",
+   "accion": "El diputado se detiene a un paso del pliego.",
+   "sonido": "Pasos sobre madera, una respiración.",
+   "tr": "Corte a silencio.",
+   "entra": 364.0,
+   "sale": 380.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u20a.jpg",
+     "entra": 364.0,
+     "sale": 372.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s23b.jpg",
+     "entra": 372.0,
+     "sale": 380.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "DIPUTADO",
+     "texto": "Una carta privada se puede negar. Una respuesta de la Legislatura, no.",
+     "archivo": "storyboard-cap2-lapiz/audio/u20_0.mp3",
+     "entra": 364.5,
+     "dur": 6.5306,
+     "dur_mp3": 6.5045
+    },
+    {
+     "quien": "GENARO",
+     "texto": "Lo sé.",
+     "archivo": "storyboard-cap2-lapiz/audio/u20_1.mp3",
+     "entra": 371.375,
+     "dur": 2.5078,
+     "dur_mp3": 2.4816
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 38,
+   "tc": "6:20–6:28",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s: plano a tres, cada uno en su lugar, nadie habla. Genaro, de espaldas a la pared, con el sable y el pliego en la mesa entre los tres.",
+   "accion": "Nadie se mueve.",
+   "sonido": "Desde el puerto llega un golpe de madera contra el muelle.",
+   "tr": "Corte al fardo.",
+   "entra": 380.0,
+   "sale": 388.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s24a.jpg",
+     "entra": 380.0,
+     "sale": 388.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 39,
+   "tc": "6:28–6:40",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y uno de 4 s: el fardo a medio atar en un rincón del despacho; Genaro lo mira. Genaro está más cerca de la pared que en el plano anterior. Inserto (ronda 6): sobre la línea «Si callamos para protegernos, esto queda igual» se ve la fila, que ahora llega hasta la esquina.",
+   "accion": "Genaro mira la soga floja del fardo.",
+   "sonido": "Soga floja; el río apenas.",
+   "tr": "Corte al pliego.",
+   "entra": 388.0,
+   "sale": 400.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u22a.jpg",
+     "entra": 388.0,
+     "sale": 389.7917,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v7_fila_esquina.jpg",
+     "entra": 389.7917,
+     "sale": 394.8333,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s25b.jpg",
+     "entra": 394.8333,
+     "sale": 400.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO",
+     "texto": "Si callamos para protegernos, esto queda igual.",
+     "archivo": "storyboard-cap2-lapiz/audio/u22_0.mp3",
+     "entra": 388.5,
+     "dur": 6.3739,
+     "dur_mp3": 6.3478
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 40,
+   "tc": "6:40–6:52",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y uno de 4 s: la mano de Genaro empuja el pliego hacia el diputado; rostro de Genaro. El sable envainado queda en cuadro junto al pliego; la pared llena dos tercios detrás de Genaro. La pila de pedidos ya es tan alta que Genaro tiene que correrla para apoyar el pliego.",
+   "accion": "Acerca el pliego al diputado, sin escribir ni mostrar texto.",
+   "sonido": "Papel que se desliza sobre la mesa.",
+   "tr": "Corte a la puerta.",
+   "entra": 400.0,
+   "sale": 412.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v4_s26a.jpg",
+     "entra": 400.0,
+     "sale": 406.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s26b.jpg",
+     "entra": 406.0,
+     "sale": 412.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO",
+     "texto": "Que responda la Legislatura. Pedimos un congreso y una constitución.",
+     "archivo": "storyboard-cap2-lapiz/audio/u23_0.mp3",
+     "entra": 400.5,
+     "dur": 6.0604,
+     "dur_mp3": 6.0343
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 41,
+   "tc": "6:52–7:04",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y uno de 4 s: el diputado recoge el papel y sale; Ferré lo sigue y en el umbral se vuelve un instante hacia Genaro. Genaro ya está contra la pared.",
+   "accion": "Ferré mira a Genaro sin decir nada. Después sale.",
+   "sonido": "Puerta que se abre; pasos de dos hombres.",
+   "tr": "La cámara se queda.",
+   "entra": 412.0,
+   "sale": 424.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u24a.jpg",
+     "entra": 412.0,
+     "sale": 418.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u24b.jpg",
+     "entra": 418.0,
+     "sale": 424.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 42,
+   "tc": "7:04–7:16",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s y uno de 4 s, cámara fija: Genaro de pie junto a la mesa, solo en el despacho. Plano más cerrado: casi todo es pared de cal; el sable y la mesa, en el borde inferior.",
+   "accion": "Parece a punto de decir algo más, pero no habla.",
+   "sonido": "Los pasos se alejan por el corredor hasta desaparecer.",
+   "tr": "Sin corte; entra el sonido de la ventana.",
+   "entra": 424.0,
+   "sale": 436.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s28a.jpg",
+     "entra": 424.0,
+     "sale": 430.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s28b.jpg",
+     "entra": 430.0,
+     "sale": 436.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 43,
+   "tc": "7:16–7:24",
+   "acto": "Desenlace",
+   "plano": "Un clip de 8 s: Genaro de perfil frente a la ventana abierta; afuera, el puerto. La ventana es un hueco chico en una pared enorme.",
+   "accion": "Genaro escucha. Después se dirige hacia la puerta.",
+   "sonido": "Voces del puerto, el crujido de una embarcación, el agua.",
+   "tr": "Corte al umbral de la sala.",
+   "entra": 436.0,
+   "sale": 444.0,
+   "dur": 8.0,
+   "dur_escaleta": 8,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_s29a.jpg",
+     "entra": 436.0,
+     "sale": 444.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 44,
+   "tc": "7:24–7:36",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 6 s: umbral de sala institucional sin multitud; tres manos depositan pliegos sin texto legible.",
+   "accion": "Una silla se mueve fuera de cuadro. Genaro espera afuera, solo en un clip separado.",
+   "sonido": "Sillas y pasos, sin música; corte de ambiente.",
+   "tr": "Corte por sonido de una silla.",
+   "entra": 444.0,
+   "sale": 456.0,
+   "dur": 12.0,
+   "dur_escaleta": 12,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u27a.jpg",
+     "entra": 444.0,
+     "sale": 450.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u27b.jpg",
+     "entra": 450.0,
+     "sale": 456.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 45,
+   "tc": "7:36–7:52",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 8 s: Genaro junto al bolardo del comienzo, ahora bajo viento; en su palma, el lacre roto de la nota de Buenos Aires.",
+   "accion": "Deja caer el lacre en una caja, no en el río.",
+   "sonido": "Viento, agua más fuerte, caja cerrándose.",
+   "tr": "Corte a la sala.",
+   "entra": 456.0,
+   "sale": 472.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u28a.jpg",
+     "entra": 456.0,
+     "sale": 464.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/v3_u28b.jpg",
+     "entra": 464.0,
+     "sale": 472.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "La pregunta ya no era si Rosas conocería el reclamo. Era si respondería.",
+     "archivo": "storyboard-cap2-lapiz/audio/u28_0.mp3",
+     "entra": 456.5,
+     "dur": 8.0196,
+     "dur_mp3": 7.9935
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 46,
+   "tc": "7:52–8:08",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 8 s: papel terminado mostrado por el reverso; manos de dos representantes lo pasan hacia una mesa.",
+   "accion": "Se oye lectura de una síntesis, sin mostrar boca ni letras.",
+   "sonido": "Papel, sala quieta; música tenue de tensión.",
+   "tr": "Corte al sello.",
+   "entra": 472.0,
+   "sale": 488.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u29a.jpg",
+     "entra": 472.0,
+     "sale": 480.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u29b.jpg",
+     "entra": 480.0,
+     "sale": 488.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "VOZ LECTORA",
+     "texto": "Corrientes reclama que las provincias sean convocadas para organizarse bajo una constitución.",
+     "archivo": "storyboard-cap2-lapiz/audio/u29_0.mp3",
+     "entra": 472.5,
+     "dur": 5.982,
+     "dur_mp3": 5.9559
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 47,
+   "tc": "8:08–8:24",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 8 s: sello cae sobre lacre nuevo; Genaro espera al otro lado del umbral, sin entrar.",
+   "accion": "El ruido del sello lo hace alzar la vista. No sonríe.",
+   "sonido": "Golpe del sello; se apaga la música.",
+   "tr": "Corte al pliego cerrado.",
+   "entra": 488.0,
+   "sale": 504.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u30a.jpg",
+     "entra": 488.0,
+     "sale": 496.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u30b.jpg",
+     "entra": 496.0,
+     "sale": 504.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "1 de diciembre de 1838. La Legislatura respondió a Rosas.",
+     "archivo": "storyboard-cap2-lapiz/audio/u30_0.mp3",
+     "entra": 488.5,
+     "dur": 8.1241,
+     "dur_mp3": 8.098
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 48,
+   "tc": "8:24–8:34",
+   "acto": "Desenlace",
+   "plano": "Dos clips: pliego cerrado en manos de un mensajero visto solo de espaldas; el mismo cabo del inicio se suelta del bolardo.",
+   "accion": "Las tres vueltas se sueltan y el nudo se libera. La barcaza queda libre junto al muelle.",
+   "sonido": "Cabo que corre, madera que se libera, agua más presente.",
+   "tr": "Corte al rostro de Genaro.",
+   "entra": 504.0,
+   "sale": 514.0,
+   "dur": 10.0,
+   "dur_escaleta": 10,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u31a.jpg",
+     "entra": 504.0,
+     "sale": 509.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u31b.jpg",
+     "entra": 509.0,
+     "sale": 514.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 49,
+   "tc": "8:34–8:50",
+   "acto": "Desenlace",
+   "plano": "Dos clips de 8 s: Genaro solo en primer plano, luz natural menguante; por la ventana, el puerto que sigue trabajando.",
+   "accion": "Oye cascos alejándose. Abre la mano: no queda lacre.",
+   "sonido": "Cascos que se pierden; voces lejanas del puerto y el agua.",
+   "tr": "Corte al río (final A). Los finales B y C, en la pestaña «Elegí el final».",
+   "entra": 514.0,
+   "sale": 530.0,
+   "dur": 16.0,
+   "dur_escaleta": 16,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/u32a.jpg",
+     "entra": 514.0,
+     "sale": 522.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/u32b.jpg",
+     "entra": 522.0,
+     "sale": 530.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO",
+     "texto": "Ahora le toca contestar.",
+     "archivo": "storyboard-cap2-lapiz/audio/u32_0.mp3",
+     "entra": 514.5,
+     "dur": 2.5861,
+     "dur_mp3": 2.56
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 50,
+   "tc": "8:50–9:05",
+   "acto": "Final A · Las lanzas en el horizonte",
+   "plano": "Final A. La barcaza, ya libre, se aleja del muelle hacia el río abierto; la cámara, a ras del agua, la deja ir y sigue el agua hasta la otra orilla, escondida en la bruma. En la bruma aparece, inmóvil y en silencio, una línea de jinetes con lanzas y banderolas que ocupa todo el horizonte.",
+   "accion": "Nadie se mueve en la otra orilla. Corte a negro, un solo golpe de tambor.",
+   "sonido": "Sin narrador y sin música. Agua y viento; el viento se corta al aparecer las lanzas. Negro: un solo golpe de tambor.",
+   "tr": "Negro → «3 · El precio».",
+   "entra": 530.0,
+   "sale": 545.0,
+   "dur": 15.0,
+   "dur_escaleta": 15,
+   "transicion": {
+    "tipo": "final_negro",
+    "dur": 1.4
+   },
+   "empuje": true,
+   "cuadros": [
+    {
+     "img": "storyboard-cap2-lapiz/img/vA_rio.jpg",
+     "entra": 530.0,
+     "sale": 534.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/vA_orilla.jpg",
+     "entra": 534.5,
+     "sale": 538.7083,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-cap2-lapiz/img/vA_lanzas.jpg",
+     "entra": 538.7083,
+     "sale": 545.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": [
+    {
+     "tipo": "tambor",
+     "entra": 544.0833
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "tc": "9:05–9:09",
+   "acto": "Final A · Las lanzas en el horizonte",
+   "plano": "",
+   "accion": "",
+   "sonido": "Silencio después del tambor.",
+   "tr": "",
+   "entra": 545.0,
+   "sale": 549.0,
+   "dur": 4.0,
+   "dur_escaleta": 4,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [],
+   "voces": [],
+   "fecha": "",
+   "placa": {
+    "kicker": "Capítulo 3",
+    "titulo": "EL PRECIO"
+   },
+   "sfx": []
+  }
+ ],
+ "finales": {
+  "entrada": {
+   "img": "storyboard-cap2-lapiz/img/u32a.jpg",
+   "dur": 3.6,
+   "audio": "storyboard-cap2-lapiz/audio/u32_0.mp3",
+   "audio_entra": 0.4,
+   "quien": "GENARO",
+   "texto": "Ahora le toca contestar."
+  },
+  "finales": {
+   "A": {
+    "nombre": "A · Las lanzas en el horizonte",
+    "recomendado": true,
+    "descripcion": "La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «3 · El precio».",
+    "dur": 19.0,
+    "secuencia": [
+     {
+      "entra": 0.0,
+      "sale": 5.0,
+      "dur": 5,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vA_rio.jpg",
+      "empuje": false
+     },
+     {
+      "entra": 5.0,
+      "sale": 9.5,
+      "dur": 4.5,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vA_orilla.jpg",
+      "empuje": false
+     },
+     {
+      "entra": 9.5,
+      "sale": 15.0,
+      "dur": 5.5,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vA_lanzas.jpg",
+      "empuje": true
+     },
+     {
+      "entra": 15.0,
+      "sale": 16.5,
+      "dur": 1.5,
+      "tipo": "negro",
+      "sfx": "drum"
+     },
+     {
+      "entra": 16.5,
+      "sale": 19.0,
+      "dur": 2.5,
+      "tipo": "placa",
+      "placa": {
+       "kicker": "Capítulo 3",
+       "titulo": "EL PRECIO"
+      }
+     }
+    ]
+   },
+   "B": {
+    "nombre": "B · La respuesta que llega",
+    "recomendado": false,
+    "descripcion": "En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «3 · El precio».",
+    "dur": 18.0,
+    "secuencia": [
+     {
+      "entra": 0.0,
+      "sale": 6.0,
+      "dur": 6,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vB_recibe.jpg",
+      "empuje": false
+     },
+     {
+      "entra": 6.0,
+      "sale": 13.0,
+      "dur": 7,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vB_pila.jpg",
+      "empuje": true
+     },
+     {
+      "entra": 13.0,
+      "sale": 15.0,
+      "dur": 2,
+      "tipo": "negro",
+      "sfx": "pen"
+     },
+     {
+      "entra": 15.0,
+      "sale": 18.0,
+      "dur": 3,
+      "tipo": "placa",
+      "placa": {
+       "kicker": "Capítulo 3",
+       "titulo": "EL PRECIO"
+      }
+     }
+    ]
+   },
+   "C": {
+    "nombre": "C · La cinta",
+    "recomendado": false,
+    "descripcion": "En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «3 · El precio».",
+    "dur": 17.0,
+    "secuencia": [
+     {
+      "entra": 0.0,
+      "sale": 6.0,
+      "dur": 6,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vC_cinta.jpg",
+      "empuje": false
+     },
+     {
+      "entra": 6.0,
+      "sale": 13.0,
+      "dur": 7,
+      "tipo": "imagen",
+      "img": "storyboard-cap2-lapiz/img/vC_nudo.jpg",
+      "empuje": true
+     },
+     {
+      "entra": 13.0,
+      "sale": 14.5,
+      "dur": 1.5,
+      "tipo": "negro",
+      "sfx": ""
+     },
+     {
+      "entra": 14.5,
+      "sale": 17.0,
+      "dur": 2.5,
+      "tipo": "placa",
+      "placa": {
+       "kicker": "Capítulo 3",
+       "titulo": "EL PRECIO"
+      }
+     }
+    ]
+   }
+  },
+  "corte_en": 530.0
+ }
+}

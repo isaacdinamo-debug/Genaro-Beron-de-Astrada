@@ -1,0 +1,626 @@
+{
+ "id": "cap1",
+ "nombre": "Cap 1 · El hijo de la viuda",
+ "comp": "Cap1 · El hijo de la viuda",
+ "render": "cap1_hijo_de_la_viuda",
+ "origen": "storyboard-flashback/index.html",
+ "ancho": 1920,
+ "alto": 1080,
+ "fps": 24,
+ "duracion": 480.0,
+ "unidades": [
+  {
+   "n": 1,
+   "tc": "0:00–0:15",
+   "acto": "Prólogo · Pago Largo, 31 de marzo de 1839",
+   "plano": "Negro. Después, espinillos y humo bajo un cielo gris.",
+   "accion": "Placa en edición: «31 de marzo de 1839. Pago Largo».",
+   "sonido": "Cascos lejanos, gritos ahogados, viento entre los espinillos.",
+   "tr": "Corte",
+   "entra": 0.0,
+   "sale": 15.0,
+   "dur": 15.0,
+   "dur_escaleta": 15,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u01a.jpg",
+     "entra": 0.0,
+     "sale": 15.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "31 de marzo de 1839 · Pago Largo",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 2,
+   "tc": "0:15–0:40",
+   "acto": "Prólogo · Pago Largo, 31 de marzo de 1839",
+   "plano": "Plano medio: Genaro, cubierto de polvo, sobre un caballo exhausto. Entra Silva con un caballo fresco tirado de la rienda.",
+   "accion": "Silva le tiende la rienda. Genaro la mira y no la toma. Golpea el anca del caballo de Silva para que se vaya.",
+   "sonido": "El caballo de Silva que se aleja al galope.",
+   "tr": "Corte",
+   "entra": 15.0,
+   "sale": 40.0,
+   "dur": 25.0,
+   "dur_escaleta": 25,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u02a.jpg",
+     "entra": 15.0,
+     "sale": 27.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u02b.jpg",
+     "entra": 27.5,
+     "sale": 40.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "SILVA",
+     "texto": "¡Suba! La provincia lo necesita vivo.",
+     "archivo": "storyboard-flashback/audio/u02_0.mp3",
+     "entra": 15.5,
+     "dur": 3.6571,
+     "dur_mp3": 3.6571
+    },
+    {
+     "quien": "GENARO",
+     "texto": "No, Silva. Alguien tiene que contarlo.",
+     "archivo": "storyboard-flashback/audio/u02_1.mp3",
+     "entra": 19.5,
+     "dur": 5.6686,
+     "dur_mp3": 5.6686
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 3,
+   "tc": "0:40–1:05",
+   "acto": "Prólogo · Pago Largo, 31 de marzo de 1839",
+   "plano": "El caballo dobla las rodillas. Genaro, a pie. Las lanzas con banderolas punzó entran al cuadro desde los bordes, desenfocadas.",
+   "accion": "No se muestra el impacto. Genaro retrocede un paso y alza la vista.",
+   "sonido": "Se apaga todo salvo su respiración.",
+   "tr": "Corte a contraplano",
+   "entra": 40.0,
+   "sale": 65.0,
+   "dur": 25.0,
+   "dur_escaleta": 25,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u03a.jpg",
+     "entra": 40.0,
+     "sale": 52.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u03b.jpg",
+     "entra": 52.5,
+     "sale": 65.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 4,
+   "tc": "1:05–1:15",
+   "acto": "Prólogo · Pago Largo, 31 de marzo de 1839",
+   "plano": "Contraplano: las nubes se abren y aparece un claro de cielo. Primerísimo plano de los ojos claros de Genaro.",
+   "accion": "Sus ojos quedan fijos en la luz.",
+   "sonido": "Silencio total.",
+   "tr": "Corte por raccord de mirada",
+   "entra": 65.0,
+   "sale": 75.0,
+   "dur": 10.0,
+   "dur_escaleta": 10,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u04a.jpg",
+     "entra": 65.0,
+     "sale": 70.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u04b.jpg",
+     "entra": 70.0,
+     "sale": 75.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 5,
+   "tc": "1:15–1:30",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Los mismos ojos claros, ahora de un chico de siete años, mirando un cielo limpio de mañana.",
+   "accion": "Placa en edición: «Corrientes, hacia 1811». Un caballo resopla cerca.",
+   "sonido": "Pájaros, viento suave, un caballo.",
+   "tr": "Corte",
+   "entra": 75.0,
+   "sale": 90.0,
+   "dur": 15.0,
+   "dur_escaleta": 15,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u05a.jpg",
+     "entra": 75.0,
+     "sale": 82.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u05b.jpg",
+     "entra": 82.5,
+     "sale": 90.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "Corrientes · hacia 1811",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 6,
+   "tc": "1:30–2:10",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "La chacra. Juan Vicente cepilla un caballo. El chico lo sigue de cerca.",
+   "accion": "El padre lo deja tocar la crin. El chico apoya la frente en el cuello del animal.",
+   "sonido": "Cepillo sobre el pelo del caballo, cascos sobre la tierra.",
+   "tr": "Fundido",
+   "entra": 90.0,
+   "sale": 130.0,
+   "dur": 40.0,
+   "dur_escaleta": 40,
+   "transicion": {
+    "tipo": "fundido",
+    "dur": 1.0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u06a.jpg",
+     "entra": 90.0,
+     "sale": 110.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u06b.jpg",
+     "entra": 110.0,
+     "sale": 130.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "¿Son para el general?",
+     "archivo": "storyboard-flashback/audio/u06_0.mp3",
+     "entra": 90.5,
+     "dur": 2.9518,
+     "dur_mp3": 2.9518
+    },
+    {
+     "quien": "JUAN VICENTE",
+     "texto": "Para que otros puedan ser libres.",
+     "archivo": "storyboard-flashback/audio/u06_1.mp3",
+     "entra": 93.7917,
+     "dur": 4.049,
+     "dur_mp3": 4.049
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 7,
+   "tc": "2:10–3:05",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Interior, al atardecer. Juan Vicente en cama, enfermo. María Paula y las hermanas, en segundo plano.",
+   "accion": "El chico se acerca despacio y le toma la mano. El padre aprieta la suya.",
+   "sonido": "Respiración pesada, una vela que chisporrotea.",
+   "tr": "Corte a negro breve",
+   "entra": 130.0,
+   "sale": 185.0,
+   "dur": 55.0,
+   "dur_escaleta": 55,
+   "transicion": {
+    "tipo": "negro",
+    "dur": 0.5
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u07a.jpg",
+     "entra": 130.0,
+     "sale": 157.5,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u07b.jpg",
+     "entra": 157.5,
+     "sale": 185.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "JUAN VICENTE",
+     "texto": "Sé valiente, Genaro.",
+     "archivo": "storyboard-flashback/audio/u07_0.mp3",
+     "entra": 130.5,
+     "dur": 3.7878,
+     "dur_mp3": 3.7878
+    },
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "Voy a cuidar a mamá.",
+     "archivo": "storyboard-flashback/audio/u07_1.mp3",
+     "entra": 134.625,
+     "dur": 3.6571,
+     "dur_mp3": 3.6571
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 8,
+   "tc": "3:05–3:30",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Exterior. La madre de luto y los chicos detrás de un ataúd sencillo que se aleja.",
+   "accion": "El chico camina al lado de la madre y no llora.",
+   "sonido": "Una campana lejana, pasos sobre la tierra.",
+   "tr": "Corte",
+   "entra": 185.0,
+   "sale": 210.0,
+   "dur": 25.0,
+   "dur_escaleta": 25,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u08a.jpg",
+     "entra": 185.0,
+     "sale": 210.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Murió sin testar. Dejó deudas.",
+     "archivo": "storyboard-flashback/audio/u08_0.mp3",
+     "entra": 185.5,
+     "dur": 2.351,
+     "dur_mp3": 2.351
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 9,
+   "tc": "3:30–4:20",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "La casa. Dos hombres sacan una mesa y una silla por la puerta. Un tercero, más joven y de levita, mira desde el umbral: es el hijastro.",
+   "accion": "La madre le habla al hijastro. Él no la escucha y se va. El chico mira la marca de la mesa en el piso.",
+   "sonido": "Muebles arrastrados, una puerta que golpea.",
+   "tr": "Corte",
+   "entra": 210.0,
+   "sale": 260.0,
+   "dur": 50.0,
+   "dur_escaleta": 50,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u09a.jpg",
+     "entra": 210.0,
+     "sale": 235.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u09b.jpg",
+     "entra": 235.0,
+     "sale": 260.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Podemos arreglarlo entre nosotros.",
+     "archivo": "storyboard-flashback/audio/u09_0.mp3",
+     "entra": 210.5,
+     "dur": 3.8139,
+     "dur_mp3": 3.8139
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 10,
+   "tc": "4:20–5:10",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Noche. La madre escribe a la luz de una vela. El chico la mira desde la puerta, a contraluz. No se ve ninguna letra.",
+   "accion": "Ella se detiene, se seca los ojos y sigue escribiendo.",
+   "sonido": "Pluma, vela, grillos.",
+   "tr": "Corte",
+   "entra": 260.0,
+   "sale": 310.0,
+   "dur": 50.0,
+   "dur_escaleta": 50,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u10a.jpg",
+     "entra": 260.0,
+     "sale": 310.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "VOZ DE MARÍA PAULA",
+     "texto": "…mis pobres criaturas huérfanas, en mi compañía, han estado careciendo de un todo.",
+     "archivo": "storyboard-flashback/audio/u10_0.mp3",
+     "entra": 260.5,
+     "dur": 7.2882,
+     "dur_mp3": 7.2882
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 11,
+   "tc": "5:10–6:00",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Misma noche. Ella lo descubre en la puerta y lo llama. Plano a dos, sentados.",
+   "accion": "Él la abraza. Ella le toma la cara con las dos manos y después le acaricia el pelo.",
+   "sonido": "La vela, el río a lo lejos.",
+   "tr": "Elipsis: fundido largo",
+   "entra": 310.0,
+   "sale": 360.0,
+   "dur": 50.0,
+   "dur_escaleta": 50,
+   "transicion": {
+    "tipo": "fundido",
+    "dur": 2.0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u11a.jpg",
+     "entra": 310.0,
+     "sale": 335.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u11b.jpg",
+     "entra": 335.0,
+     "sale": 360.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "GENARO NIÑO",
+     "texto": "Yo te voy a ayudar.",
+     "archivo": "storyboard-flashback/audio/u11_0.mp3",
+     "entra": 310.5,
+     "dur": 3.4482,
+     "dur_mp3": 3.4482
+    },
+    {
+     "quien": "MARÍA PAULA",
+     "texto": "Sos un niño. Estudiá. Eso nos va a salvar.",
+     "archivo": "storyboard-flashback/audio/u11_1.mp3",
+     "entra": 314.2917,
+     "dur": 5.7208,
+     "dur_mp3": 5.7208
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 12,
+   "tc": "6:00–6:50",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Dos años y medio después. Un funcionario entrega a la viuda un nicho de madera con tres imágenes, un atado de ropa y unos pocos muebles.",
+   "accion": "La familia carga las cosas por la calle. Los vecinos se asoman. Un vecino se quita el sombrero.",
+   "sonido": "Carro, pasos, murmullo de vecinos.",
+   "tr": "Corte",
+   "entra": 360.0,
+   "sale": 410.0,
+   "dur": 50.0,
+   "dur_escaleta": 50,
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u12a.jpg",
+     "entra": 360.0,
+     "sale": 385.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u12b.jpg",
+     "entra": 385.0,
+     "sale": 410.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Dos años y medio de pleito. Esto fue lo que quedó.",
+     "archivo": "storyboard-flashback/audio/u12_0.mp3",
+     "entra": 360.5,
+     "dur": 6.1127,
+     "dur_mp3": 6.1127
+    }
+   ],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 13,
+   "tc": "6:50–7:40",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Interior. La madre coloca el nicho. El chico, ahora de unos nueve o diez años, enciende una vela delante de San Sebastián, atravesado por flechas.",
+   "accion": "Se queda mirando la imagen del mártir. Primer plano de sus ojos claros, iluminados por la vela.",
+   "sonido": "La llama de la vela. Muy de lejos, un eco de cascos.",
+   "tr": "Corte a negro",
+   "entra": 410.0,
+   "sale": 460.0,
+   "dur": 50.0,
+   "dur_escaleta": 50,
+   "transicion": {
+    "tipo": "negro",
+    "dur": 1.0
+   },
+   "empuje": false,
+   "cuadros": [
+    {
+     "img": "storyboard-flashback/img/u13a.jpg",
+     "entra": 410.0,
+     "sale": 435.0,
+     "raccord": false,
+     "texto": ""
+    },
+    {
+     "img": "storyboard-flashback/img/u13b.jpg",
+     "entra": 435.0,
+     "sale": 460.0,
+     "raccord": false,
+     "texto": ""
+    }
+   ],
+   "voces": [],
+   "fecha": "",
+   "placa": null,
+   "sfx": []
+  },
+  {
+   "n": 14,
+   "tc": "7:40–8:00",
+   "acto": "Infancia · Corrientes, hacia 1811",
+   "plano": "Negro. Placa en edición.",
+   "accion": "«El hijo de la viuda». Continuará.",
+   "sonido": "Silencio, una sola nota que queda sonando.",
+   "tr": "Fin",
+   "entra": 460.0,
+   "sale": 480.0,
+   "dur": 20.0,
+   "dur_escaleta": 20,
+   "transicion": {
+    "tipo": "final_negro",
+    "dur": 1.4
+   },
+   "empuje": false,
+   "cuadros": [],
+   "voces": [
+    {
+     "quien": "NARRADOR",
+     "texto": "En el barrio le decían el hijo de la viuda.",
+     "archivo": "storyboard-flashback/audio/u14_0.mp3",
+     "entra": 460.5,
+     "dur": 3.2131,
+     "dur_mp3": 3.2131
+    }
+   ],
+   "fecha": "",
+   "placa": {
+    "kicker": "",
+    "titulo": "El hijo de la viuda",
+    "bajada": "Continuará"
+   },
+   "sfx": []
+  }
+ ]
+}

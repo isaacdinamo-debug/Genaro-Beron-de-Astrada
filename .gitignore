@@ -1,1 +1,6 @@
 .DS_Store
+
+# Animatic AE: renders 1080p (>90 MB, GitHub rechaza >100 MB) y registros de aerender
+animatic-ae/render/*.mp4
+!animatic-ae/render/liviano/
+animatic-ae/Beron_animatic.aep registros/
