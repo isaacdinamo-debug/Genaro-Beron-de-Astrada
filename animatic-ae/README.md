@@ -111,3 +111,18 @@ El `.aep` sólo referencia las imágenes y audios de los storyboards (no los cop
 va a git. Los MP4 de 1080p superan los 90 MB y están en `.gitignore` (GitHub rechaza archivos de más
 de 100 MB); las versiones `render/liviano/` quedan por debajo y sí se suben. También se ignora la
 carpeta «Beron_animatic.aep registros» que deja aerender.
+
+## Paquete entregable (para abrir el proyecto en otra computadora)
+
+```bash
+node animatic-ae/empaquetar.mjs              # recursos + .aep + verificación + render + .zip
+node animatic-ae/empaquetar.mjs --sin-render # igual, copiando los MP4 de animatic-ae/render
+```
+
+Arma `entregables/Beron_animatic_AE_caps1-2/` y su `.zip` (fuera de git, por el peso): un
+`Beron_animatic.aep` regenerado con `build_animatic.jsx` que sólo apunta a archivos del paquete
+(`(Footage)/cap1|cap2/imagenes|audio` y `(Footage)/finales_cap2/A|B|C`, con las imágenes en su
+original de alta resolución), los MP4 en `Render/`, los scripts y datos en `Scripts/` y un `LEEME.txt`
+(copia en `animatic-ae/LEEME_entregable.txt`). Antes de comprimir, copia el paquete a una carpeta
+temporal, esconde el original y abre la copia en After Effects: si un recurso falta o apunta fuera
+de la copia, no sigue. Las fuentes (Baskerville y Helvetica Neue de macOS) no se incluyen por licencia.

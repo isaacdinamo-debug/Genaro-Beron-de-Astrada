@@ -1,0 +1,85 @@
+BERÓN DE ASTRADA · ANIMATIC CAPÍTULOS 1 Y 2 · PROYECTO DE AFTER EFFECTS
+========================================================================
+
+Generado el 2026-12-01.
+
+VERSIÓN
+  Adobe After Effects 2026 (guardado con la versión 26.5x89). No abre en versiones anteriores.
+
+CÓMO ABRIRLO
+  1. Copiá la carpeta completa (o descomprimí el .zip) donde quieras. No separes Beron_animatic.aep
+     de la carpeta «(Footage)»: el proyecto encuentra cada archivo por su ruta relativa al .aep,
+     igual que un proyecto hecho con «Archivo › Dependencias › Recopilar archivos».
+  2. Doble clic en Beron_animatic.aep.
+  3. Si avisa que falta una fuente, leé la sección TIPOGRAFÍA.
+  Se verificó abriéndolo desde otra carpeta, con el original escondido: 156 recursos y
+  0 faltantes.
+
+COMPOSICIONES (1920×1080, 24 fps)
+  Cap1 · El hijo de la viuda
+      8:00.0  ·  Capítulo 1, versión en flashback.
+  Cap2 · Lo que se reclama (final A)
+      9:09.0  ·  Capítulo 2, guion v7, con el final A (el recomendado).
+  Final A · Las lanzas en el horizonte
+      0:19.0  ·  El final A solo.
+  Final B · La respuesta que llega
+      0:18.0  ·  El final B solo.
+  Final C · La cinta
+      0:17.0  ·  El final C solo.
+  Comparar · Final A con entrada
+      0:22.6  ·  La entrada («Ahora le toca contestar.», U49) + el final A.
+  Comparar · Final B con entrada
+      0:21.6  ·  La entrada («Ahora le toca contestar.», U49) + el final B.
+  Comparar · Final C con entrada
+      0:20.6  ·  La entrada («Ahora le toca contestar.», U49) + el final C.
+  Cap2 · Lo que se reclama (final B)
+      9:08.0  ·  El capítulo 2 completo con el final B.
+  Cap2 · Lo que se reclama (final C)
+      9:07.0  ·  El capítulo 2 completo con el final C.
+
+  En cada capítulo: un marcador de composición por unidad (número, código de tiempo y plano), las
+  imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, una sola capa
+  «NEGRO · fundidos» con todos los fundidos a negro, las placas como precomposiciones de texto,
+  subtítulos (apagados) y una guía de cuadrícula y código de tiempo (apagada, capa guía).
+
+CARPETAS
+  Beron_animatic.aep          el proyecto.
+  (Footage)/cap1/imagenes     cuadros del capítulo 1, en su original de alta resolución (2688×1520).
+  (Footage)/cap1/audio        voces del capítulo 1 (MP3).
+  (Footage)/cap2/imagenes     cuadros del capítulo 2, en su original de alta resolución.
+  (Footage)/cap2/audio        voces del capítulo 2 y el golpe de tambor del final A.
+  (Footage)/finales_cap2/A    cuadros del final A (también los usa el capítulo 2 principal).
+  (Footage)/finales_cap2/B    cuadros del final B y el sonido de la pluma.
+  (Footage)/finales_cap2/C    cuadros del final C.
+  Fuentes/                    sólo una nota: la fuente no se incluye (ver TIPOGRAFÍA).
+  Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto):
+  cap1_hijo_de_la_viuda.mp4           8:00.0  608M
+  cap2_lo_que_se_reclama.mp4          9:09.0  496M
+  cap2_final_A_con_entrada.mp4        0:22.6   16M
+  cap2_final_B_con_entrada.mp4        0:21.6   16M
+  cap2_final_C_con_entrada.mp4        0:20.6   17M
+  Scripts/                    build_animatic.jsx y los datos (cap1.json, cap2.json) con las rutas del
+                              paquete, para regenerar el proyecto.
+  En total, 156 recursos: 118 imágenes y 38 audios.
+
+TIPOGRAFÍA
+  Placas, fechas y rótulos: Baskerville (Baskerville-Italic para la bajada y el rótulo en cursiva).
+  Subtítulos y guía: HelveticaNeue-Medium.
+  Baskerville y Helvetica Neue vienen con macOS y su licencia no permite redistribuirlas, así que no
+  están en Fuentes/. En una Mac abren tal cual. En Windows u otra máquina sin ellas, After Effects
+  avisa y las reemplaza: cambiala a mano por una serif parecida (Libre Baskerville o Baskerville
+  de Adobe Fonts) o, mejor, por Cormorant Garamond, la tipografía de los storyboards (Google Fonts,
+  licencia SIL OFL). Si Cormorant Garamond está instalada al regenerar, el script la usa sola.
+
+CÓMO REGENERARLO
+  Desde el repo de producción (beron-de-astrada-produccion), con After Effects 2026 abierto y
+  «Preferencias › Scripting y expresiones › Permitir que los scripts escriban archivos y tengan
+  acceso a la red» tildado:
+      node animatic-ae/empaquetar.mjs              (recursos, .aep, verificación, render y .zip)
+      node animatic-ae/empaquetar.mjs --sin-render (igual, copiando los MP4 ya renderizados)
+  Sólo con este paquete: abrí un proyecto vacío y, en Archivo › Scripts › Ejecutar archivo de script,
+  elegí Scripts/build_animatic.jsx después de definir en la consola de ExtendScript
+      $.global.BERON_REPO  = "<esta carpeta>";
+      $.global.BERON_DATOS = "<esta carpeta>/Scripts/datos";
+      $.global.BERON_AEP   = "<esta carpeta>/Beron_animatic.aep";
+  Ojo: regenerar reemplaza Beron_animatic.aep. Si lo ajustaste a mano, guardá antes una copia.

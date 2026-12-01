@@ -30,18 +30,18 @@ const REVISION = path.join(AQUI, 'revision');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const flags = new Set(process.argv.slice(2));
 
-const aeApp = () => {
+export const aeApp = () => {
   if (process.env.AE_APP) return process.env.AE_APP;
   const apps = fs.readdirSync('/Applications').filter((f) => /^Adobe After Effects 20\d\d$/.test(f)).sort();
   if (!apps.length) throw new Error('No encontré After Effects en /Applications (definí AE_APP).');
   return apps[apps.length - 1];
 };
-const aerender = () => process.env.AERENDER ?? path.join('/Applications', aeApp(), 'aerender');
+export const aerender = () => process.env.AERENDER ?? path.join('/Applications', aeApp(), 'aerender');
 
 const asStr = (s) => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 const js = (v) => JSON.stringify(v);
 
-const runJsx = async (app, code, tmp, timeoutMs = 10 * 60 * 1000) => {
+export const runJsx = async (app, code, tmp, timeoutMs = 10 * 60 * 1000) => {
   const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const f = path.join(tmp, `tmp-${id}.jsx`);
   const done = path.join(tmp, `tmp-${id}.done`);
@@ -59,7 +59,7 @@ const runJsx = async (app, code, tmp, timeoutMs = 10 * 60 * 1000) => {
   }
 };
 
-const ensureAE = async (app, tmp) => {
+export const ensureAE = async (app, tmp) => {
   const probe = path.join(tmp, 'ae-ok.txt');
   const ping = `var f=new File(${js(probe)});f.open('w');f.write(app.version);f.close();`;
   for (let i = 0; i < 40 && !fs.existsSync(probe); i++) {
@@ -78,7 +78,7 @@ const ensureAE = async (app, tmp) => {
 };
 
 /** Cierra el proyecto abierto sólo si es el animatic o está vacío. */
-const closeOwn = async (app, tmp) => {
+export const closeOwn = async (app, tmp) => {
   const st = path.join(tmp, 'proy.txt');
   await runJsx(app, `
     var r='VACIO';
@@ -195,4 +195,6 @@ const main = async () => {
   }
 };
 
-main().catch((e) => { console.error(`\n✗ ${e.message}`); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(`\n✗ ${e.message}`); process.exit(1); });
+}

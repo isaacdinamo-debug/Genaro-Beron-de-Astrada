@@ -20,6 +20,7 @@
  * Variables globales opcionales (las pone armar.mjs):
  *   $.global.BERON_REPO   raíz del repo (por defecto, la carpeta de arriba de este archivo)
  *   $.global.BERON_AEP    dónde guardar el .aep (por defecto, animatic-ae/Beron_animatic.aep)
+ *   $.global.BERON_DATOS  carpeta con cap1.json y cap2.json (por defecto, animatic-ae/datos)
  * Deja el registro del armado en $.global.LOG (líneas con ✗ o ⚠ si algo falló).
  *
  * ExtendScript es ES3: nada de let/const, flechas ni forEach.
@@ -31,8 +32,14 @@
   var HERE = File($.fileName).parent;
   var REPO = $.global.BERON_REPO ? Folder($.global.BERON_REPO) : HERE.parent;
   var AEP = $.global.BERON_AEP ? File($.global.BERON_AEP) : File(HERE.fsName + '/Beron_animatic.aep');
-  var DATOS = HERE.fsName + '/datos/';
+  var DATOS = $.global.BERON_DATOS ? Folder($.global.BERON_DATOS).fsName + '/' : HERE.fsName + '/datos/';
   var SFX = HERE.fsName + '/sfx/';
+  // Un JSON puede traer sus propios efectos (`sfx_archivos`, rutas relativas a la raíz): así lo hace
+  // el paquete entregable, que no tiene la carpeta animatic-ae/sfx.
+  function sfxRuta(D, nom) {
+    if (D.sfx_archivos && D.sfx_archivos[nom]) return D.sfx_archivos[nom];
+    return SFX + nom + '.wav';
+  }
 
   // ---------- estilo ----------
   var PAPEL = [0.984, 0.980, 0.969];      // papel blanco
@@ -285,7 +292,7 @@
       }
       for (j = 0; j < U[i].sfx.length; j++) {
         var s = U[i].sfx[j];
-        var sa = importar(SFX + s.tipo + '.wav', fAud);
+        var sa = importar(sfxRuta(D, s.tipo), fAud);
         if (!sa) continue;
         var sl = comp.layers.add(sa);
         sl.startTime = s.entra;
@@ -333,7 +340,7 @@
           opacidad(n, [[s.entra, 0], [s.entra + 0.4, 100]]);
           if (s.sfx) {
             var nom = s.sfx === 'drum' ? 'tambor' : (s.sfx === 'pen' ? 'pluma' : s.sfx);
-            var sa = importar(SFX + nom + '.wav', C.fAud);
+            var sa = importar(sfxRuta(D, nom), C.fAud);
             if (sa) { var sl = c.layers.add(sa); sl.startTime = s.entra + (nom === 'tambor' ? 0.5 : 0.15); sl.name = 'SFX · ' + nom; }
           }
         } else if (s.tipo === 'placa') {
