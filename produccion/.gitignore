@@ -11,3 +11,7 @@ entregables/
 # Exportaciones del dueño con música (pesadas, quedan solo en esta computadora)
 animatic-ae/WhatsApp Video *.mp4
 __pycache__/
+
+# Música del dueño (WAV de más de 50 MB: solo en esta computadora y en el entregable) y entorno de Demucs
+animatic-ae/.venv-musica/
+animatic-ae/musica/

@@ -12,7 +12,7 @@ CÓMO ABRIRLO
      igual que un proyecto hecho con «Archivo › Dependencias › Recopilar archivos».
   2. Doble clic en Beron_animatic.aep.
   3. Si avisa que falta una fuente, leé la sección TIPOGRAFÍA.
-  Se verificó abriéndolo desde otra carpeta, con el original escondido: 156 recursos y
+  Se verificó abriéndolo desde otra carpeta, con el original escondido: 215 recursos y
   0 faltantes.
 
 COMPOSICIONES (1920×1080, 24 fps)
@@ -38,9 +38,20 @@ COMPOSICIONES (1920×1080, 24 fps)
       9:07.0  ·  El capítulo 2 completo con el final C.
 
   En cada capítulo: un marcador de composición por unidad (número, código de tiempo y plano), las
-  imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, una sola capa
-  «NEGRO · fundidos» con todos los fundidos a negro, las placas como precomposiciones de texto,
-  subtítulos (apagados) y una guía de cuadrícula y código de tiempo (apagada, capa guía).
+  imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, la música del dueño en la
+  capa «MÚSICA (del dueño)», una sola capa «NEGRO · fundidos» con todos los fundidos a negro, las
+  placas como precomposiciones de texto, la capa «SUBTÍTULOS» (precomposición con una capa de texto
+  por subtítulo, en la carpeta SUBTÍTULOS; se apaga con el ojo) y una guía de cuadrícula y código de
+  tiempo (apagada, capa guía).
+
+SUBTÍTULOS Y MEZCLA
+  Subtítulos quemados en los MP4 y además en archivos .srt al lado de cada uno (Render/). Helvetica
+  Neue Medium de 54 px (≈ 5 % del alto), blancos con contorno oscuro de 7 px y sombra suave, hasta dos
+  líneas de 42 caracteres, centrados abajo; las cartas leídas van en cursiva. Los tiempos son los del
+  sonido real de cada voz (sin el silencio inicial del MP3).
+  Mezcla: la música va por delante. Ducking leve de 2,5 dB bajo las voces (6 dB donde la música
+  separada conserva restos de las voces viejas) y las voces bajadas para quedar unos 3,5 dB debajo
+  de los picos de la música (ver el nivel de cada capa VOZ). Todo normalizado a −16 LUFS integrados.
 
 CARPETAS
   Beron_animatic.aep          el proyecto.
@@ -51,16 +62,20 @@ CARPETAS
   (Footage)/finales_cap2/A    cuadros del final A (también los usa el capítulo 2 principal).
   (Footage)/finales_cap2/B    cuadros del final B y el sonido de la pluma.
   (Footage)/finales_cap2/C    cuadros del final C.
+  (Footage)/musica            la música del dueño, separada de sus exportaciones con Demucs
+                              (htdemucs_ft): cap1_musica.wav y cap2_musica.wav. Va en la capa
+                              «MÚSICA (del dueño)» de cada capítulo, con ducking bajo las voces.
   Fuentes/                    sólo una nota: la fuente no se incluye (ver TIPOGRAFÍA).
-  Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto):
-  cap1_hijo_de_la_viuda.mp4           8:00.0  608M
-  cap2_lo_que_se_reclama.mp4          9:09.0  496M
+  Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto y
+                              normalizados a −16 LUFS integrados, pico −1,5 dBTP):
+  cap1_hijo_de_la_viuda.mp4           8:00.0  625M
+  cap2_lo_que_se_reclama.mp4          9:09.1  497M
   cap2_final_A_con_entrada.mp4        0:22.6   16M
   cap2_final_B_con_entrada.mp4        0:21.6   16M
   cap2_final_C_con_entrada.mp4        0:20.6   17M
   Scripts/                    build_animatic.jsx y los datos (cap1.json, cap2.json) con las rutas del
                               paquete, para regenerar el proyecto.
-  En total, 156 recursos: 118 imágenes y 38 audios.
+  En total, 215 recursos: 118 imágenes y 98 audios.
 
 TIPOGRAFÍA
   Placas, fechas y rótulos: Baskerville (Baskerville-Italic para la bajada y el rótulo en cursiva).

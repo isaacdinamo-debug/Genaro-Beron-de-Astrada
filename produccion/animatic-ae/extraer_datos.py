@@ -181,6 +181,105 @@ def finales(html, base):
     return dict(entrada=entrada, finales=res)
 
 
+# ---------- subtítulos ----------
+MAX_LINEA = 42          # caracteres por línea
+MAX_LINEAS = 2
+CURSIVA = ('VOZ LECTORA', 'VOZ DE MARÍA PAULA')   # cartas y documentos leídos
+_BORDES = {}
+
+
+def bordes(path):
+    """(inicio, fin) audibles dentro de un audio: sin el silencio inicial ni el final (−45 dB)."""
+    if path in _BORDES:
+        return _BORDES[path]
+    D = dur_real(path) or 0
+    log = subprocess.run(['ffmpeg', '-i', path, '-af', 'silencedetect=n=-45dB:d=0.12', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', log)]
+    en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', log)]
+    ini, fin = 0.0, D
+    if st and st[0] <= 0.02 and en:
+        ini = en[0]
+    if st and (len(en) < len(st) or en[-1] >= D - 0.05):
+        fin = st[-1]
+    _BORDES[path] = (round(ini, 3), round(max(fin, ini + 0.3), 3))
+    return _BORDES[path]
+
+
+def _lineas(txt):
+    """Parte un texto en 1 o 2 líneas equilibradas de hasta MAX_LINEA caracteres."""
+    if len(txt) <= MAX_LINEA:
+        return [txt]
+    pal = txt.split()
+    mejor = None
+    for i in range(1, len(pal)):
+        a, b = ' '.join(pal[:i]), ' '.join(pal[i:])
+        pena = max(len(a), len(b)) + (0 if len(a) <= MAX_LINEA and len(b) <= MAX_LINEA else 1000)
+        if mejor is None or pena < mejor[0]:
+            mejor = (pena, [a, b])
+    return mejor[1]
+
+
+def _trozos(txt):
+    """Si el texto no entra en dos líneas, lo parte en subtítulos sucesivos (por frase, coma o palabra)."""
+    lim = MAX_LINEA * MAX_LINEAS - 4
+    if len(txt) <= lim and max(len(l) for l in _lineas(txt)) <= MAX_LINEA:
+        return [txt]
+    partes = re.split(r'(?<=[.?!:;…])\s+', txt)
+    if len(partes) == 1:
+        partes = re.split(r'(?<=,)\s+', txt)
+    if len(partes) == 1:
+        pal = txt.split()
+        mitad = len(pal) // 2
+        partes = [' '.join(pal[:mitad]), ' '.join(pal[mitad:])]
+    out, cur = [], ''
+    for p in partes:
+        cand = (cur + ' ' + p).strip()
+        if cur and (len(cand) > lim or max(len(l) for l in _lineas(cand)) > MAX_LINEA):
+            out.append(cur)
+            cur = p
+        else:
+            cur = cand
+    if cur:
+        out.append(cur)
+    res = []
+    for o in out:
+        res.extend(_trozos(o) if o != txt and (len(o) > lim) else [o])
+    return res
+
+
+def subtitulos_de(voces):
+    """Una lista de subtítulos {entra, sale, lineas, cursiva} desde voces {texto, quien, ini, fin}."""
+    subs = []
+    for v in sorted(voces, key=lambda x: x['ini']):
+        trozos = _trozos(v['texto'])
+        total = sum(len(t) for t in trozos)
+        t0, span = v['ini'], v['fin'] - v['ini']
+        for t in trozos:
+            d = span * len(t) / total
+            subs.append(dict(entra=round(t0, 3), sale=round(t0 + d, 3), lineas=_lineas(t),
+                             cursiva=v['quien'] in CURSIVA, quien=v['quien']))
+            t0 += d
+    for a, b in zip(subs, subs[1:]):          # nunca se pisan
+        if a['sale'] > b['entra'] - 0.04:
+            a['sale'] = round(b['entra'] - 0.04, 3)
+    for s in subs:                            # al menos 1 s en pantalla si hay lugar
+        s['sale'] = max(s['sale'], round(s['entra'] + 0.3, 3))
+    return subs
+
+
+def srt(subs, path):
+    def tc(t):
+        ms = int(round(t * 1000))
+        return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
+    with open(path, 'w', encoding='utf-8') as fh:
+        for i, s in enumerate(subs, 1):
+            txt = '\n'.join(s['lineas'])
+            if s['cursiva']:
+                txt = '\n'.join(f'<i>{l}</i>' for l in s['lineas'])
+            fh.write(f"{i}\n{tc(s['entra'])} --> {tc(s['sale'])}\n{txt}\n\n")
+
+
 def main():
     os.makedirs(os.path.join(AQUI, 'datos'), exist_ok=True)
     for c in CAPS:
@@ -200,11 +299,31 @@ def main():
             # El final A ya está en las unidades 50-51: se marca de dónde arranca.
             u49 = next(u for u in us if u['n'] == 49)
             out['finales']['corte_en'] = u49['sale']
+        # subtítulos con tiempos audibles (entrada de la capa + sonido real del MP3)
+        vs = []
+        for u in us:
+            for v in u['voces']:
+                if not v['archivo']:
+                    continue
+                i0, i1 = bordes(os.path.join(REPO, v['archivo']))
+                v['audible'] = [round(v['entra'] + i0, 3), round(v['entra'] + min(i1, v['dur']), 3)]
+                vs.append(dict(texto=v['texto'], quien=v['quien'], ini=v['audible'][0], fin=v['audible'][1]))
+        out['subtitulos'] = subtitulos_de(vs)
+        os.makedirs(os.path.join(AQUI, 'render'), exist_ok=True)
+        srt(out['subtitulos'], os.path.join(AQUI, 'render', c['render'] + '.srt'))
+        if fin:
+            e = out['finales']['entrada']
+            i0, i1 = bordes(os.path.join(REPO, e['audio']))
+            sub_e = subtitulos_de([dict(texto=e['texto'], quien=e['quien'], ini=e['audio_entra'] + i0, fin=e['audio_entra'] + i1)])
+            e['subtitulos'] = sub_e
+            for L in out['finales']['finales']:
+                srt(sub_e, os.path.join(AQUI, 'render', f'cap2_final_{L}_con_entrada.srt'))
         dest = os.path.join(AQUI, 'datos', c['id'] + '.json')
         with open(dest, 'w', encoding='utf-8') as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)
         mm, ss = divmod(total, 60)
-        print(f"✓ {os.path.relpath(dest, REPO)}: {len(us)} unidades, {total:.2f} s ({int(mm)}:{ss:05.2f})")
+        print(f"✓ {os.path.relpath(dest, REPO)}: {len(us)} unidades, {total:.2f} s ({int(mm)}:{ss:05.2f}), "
+              f"{len(out['subtitulos'])} subtítulos → render/{c['render']}.srt")
         for a in avisos:
             print('   · ' + a)
         for p in faltan:

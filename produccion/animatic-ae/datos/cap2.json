@@ -91,6 +91,10 @@
        "rec",
        "Alforja y chasque son escenificación."
       ]
+     ],
+     "audible": [
+      16.003,
+      21.036
      ]
     }
    ],
@@ -262,7 +266,11 @@
      "dur": 10.2139,
      "dur_mp3": 10.1878,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      60.911,
+      70.403
+     ]
     }
    ],
    "fecha": "",
@@ -311,7 +319,11 @@
      "dur": 5.4596,
      "dur_mp3": 5.4335,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      77.367,
+      81.811
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -321,7 +333,11 @@
      "dur": 8.0196,
      "dur_mp3": 7.9935,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      82.292,
+      88.185
+     ]
     }
    ],
    "fecha": "",
@@ -386,6 +402,10 @@
        "rec",
        "«El hijo de la viuda» es el apodo inventado del capítulo 1."
       ]
+     ],
+     "audible": [
+      95.0,
+      99.304
      ]
     }
    ],
@@ -435,7 +455,11 @@
      "dur": 9.2212,
      "dur_mp3": 9.1951,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      104.896,
+      113.425
+     ]
     },
     {
      "quien": "TESORERO",
@@ -454,6 +478,10 @@
        "rec",
        "Diálogo inventado; los tomos no dan cifras de la Tesorería."
       ]
+     ],
+     "audible": [
+      114.292,
+      119.02
      ]
     }
    ],
@@ -541,7 +569,11 @@
      "dur": 9.5869,
      "dur_mp3": 9.5608,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      126.032,
+      133.05
+     ]
     }
    ],
    "fecha": "",
@@ -602,6 +634,10 @@
        "cit",
        "T2, cap. 2: Ferré, «todo, absolutamente todo, tiene que entrar y salir por la aduana de Buenos Aires. Él cobra los impuestos»."
       ]
+     ],
+     "audible": [
+      142.024,
+      145.672
      ]
     }
    ],
@@ -651,7 +687,11 @@
      "dur": 6.1388,
      "dur_mp3": 6.1127,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      147.9,
+      153.375
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -666,6 +706,10 @@
        "cit",
        "T2, cap. 1: «Manuel Leiva, diputado santafesino»; «había cruzado ríos desbordados»; Cullen le pide que pregunte «cuál es ese remedio»."
       ]
+     ],
+     "audible": [
+      154.688,
+      161.345
      ]
     }
    ],
@@ -746,7 +790,11 @@
      "dur": 5.8776,
      "dur_mp3": 5.8514,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      167.5,
+      173.351
+     ]
     },
     {
      "quien": "GENARO",
@@ -761,6 +809,10 @@
        "rec",
        "Paráfrasis de T2, cap. 1: «El remedio, mi amigo, no es un secreto, aunque para Rosas sea una herejía»."
       ]
+     ],
+     "audible": [
+      174.677,
+      179.744
      ]
     }
    ],
@@ -810,7 +862,11 @@
      "dur": 5.6163,
      "dur_mp3": 5.5902,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      183.905,
+      189.09
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -825,6 +881,10 @@
        "cit",
        "T2, cap. 1: la Constitución, «para Rosas sea una herejía»."
       ]
+     ],
+     "audible": [
+      190.727,
+      195.589
      ]
     }
    ],
@@ -874,7 +934,11 @@
      "dur": 4.0751,
      "dur_mp3": 4.049,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      199.903,
+      203.232
+     ]
     },
     {
      "quien": "GENARO",
@@ -884,7 +948,11 @@
      "dur": 5.1461,
      "dur_mp3": 5.12,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      204.402,
+      209.037
+     ]
     },
     {
      "quien": "LEIVA",
@@ -899,6 +967,10 @@
        "rec",
        "Basado en T2, cap. 1: «Esa noche... Manuel Leiva se sentó a escribir»."
       ]
+     ],
+     "audible": [
+      209.708,
+      212.765
      ]
     }
    ],
@@ -1029,6 +1101,10 @@
        "cit",
        "T2, cap. 1: «Confirmó que el \"remedio\" existía y era posible»; cap. 3: «organización nacional»."
       ]
+     ],
+     "audible": [
+      225.5,
+      231.31
      ]
     }
    ],
@@ -1083,6 +1159,10 @@
        "int",
        "Por qué la carta era peligrosa: lectura a partir de T2, caps. 3 y 4."
       ]
+     ],
+     "audible": [
+      233.967,
+      237.36
      ]
     }
    ],
@@ -1172,6 +1252,10 @@
        "rec",
        "El recorrido por el río es escenificación."
       ]
+     ],
+     "audible": [
+      244.459,
+      249.216
      ]
     }
    ],
@@ -1295,6 +1379,10 @@
        "cit",
        "T2, cap. 3: «Cullen... ha prestado oído a estas locuras. Por lo tanto, Cullen debe caer primero»."
       ]
+     ],
+     "audible": [
+      270.528,
+      275.376
      ]
     }
    ],
@@ -1351,7 +1439,11 @@
      "dur": 8.3592,
      "dur_mp3": 8.3592,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      278.729,
+      286.589
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -1361,7 +1453,11 @@
      "dur": 5.3812,
      "dur_mp3": 5.3551,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      287.732,
+      292.563
+     ]
     }
    ],
    "fecha": "",
@@ -1415,6 +1511,10 @@
        "int",
        "Lectura del capítulo: la nota oficial repite palabras de la carta privada."
       ]
+     ],
+     "audible": [
+      295.483,
+      299.259
      ]
     }
    ],
@@ -1466,6 +1566,10 @@
        "int",
        "El aislamiento es lectura de T2, caps. 2 y 4."
       ]
+     ],
+     "audible": [
+      302.5,
+      307.056
      ]
     }
    ],
@@ -1515,7 +1619,11 @@
      "dur": 9.9004,
      "dur_mp3": 9.8743,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      308.5,
+      317.996
+     ]
     }
    ],
    "fecha": "",
@@ -1573,6 +1681,10 @@
        "int",
        "La soledad de Corrientes es lectura del capítulo."
       ]
+     ],
+     "audible": [
+      325.0,
+      330.466
      ]
     }
    ],
@@ -1736,7 +1848,11 @@
      "dur": 3.6571,
      "dur_mp3": 3.631,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      348.5,
+      352.131
+     ]
     },
     {
      "quien": "GENARO",
@@ -1746,7 +1862,11 @@
      "dur": 3.3698,
      "dur_mp3": 3.3437,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      353.004,
+      355.53
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -1769,6 +1889,10 @@
        "rec",
        "Se suma al final de la escena; no cambia los diálogos de la escena de la soledad."
       ]
+     ],
+     "audible": [
+      356.792,
+      362.585
      ]
     }
    ],
@@ -1818,7 +1942,11 @@
      "dur": 6.5306,
      "dur_mp3": 6.5045,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      364.994,
+      370.673
+     ]
     },
     {
      "quien": "GENARO",
@@ -1828,7 +1956,11 @@
      "dur": 2.5078,
      "dur_mp3": 2.4816,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      372.936,
+      373.857
+     ]
     }
    ],
    "fecha": "",
@@ -1915,7 +2047,11 @@
      "dur": 6.3739,
      "dur_mp3": 6.3478,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      388.8,
+      393.046
+     ]
     }
    ],
    "fecha": "",
@@ -1964,7 +2100,11 @@
      "dur": 6.0604,
      "dur_mp3": 6.0343,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      400.5,
+      406.534
+     ]
     }
    ],
    "fecha": "",
@@ -2087,6 +2227,10 @@
        "int",
        "Qué significaba responder desde la Legislatura: lectura de T2, cap. 4."
       ]
+     ],
+     "audible": [
+      437.12,
+      441.776
      ]
     }
    ],
@@ -2141,6 +2285,10 @@
        "cit",
        "T2, cap. 4: García de Cossio, «En el resto del país, reina el silencio. Aquí, se debate. Allá, se obedece. Aquí, se legisla»."
       ]
+     ],
+     "audible": [
+      445.0,
+      451.219
      ]
     }
    ],
@@ -2190,7 +2338,11 @@
      "dur": 8.0196,
      "dur_mp3": 7.9935,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      456.5,
+      464.149
+     ]
     }
    ],
    "fecha": "",
@@ -2239,7 +2391,11 @@
      "dur": 5.982,
      "dur_mp3": 5.9559,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      472.79,
+      478.456
+     ]
     }
    ],
    "fecha": "",
@@ -2288,7 +2444,11 @@
      "dur": 8.1241,
      "dur_mp3": 8.098,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      488.5,
+      496.598
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -2303,6 +2463,10 @@
        "int",
        "Lectura del capítulo."
       ]
+     ],
+     "audible": [
+      498.0,
+      500.493
      ]
     }
    ],
@@ -2357,6 +2521,10 @@
        "int",
        "El destino lo da el encargo; el medio de envío no está en los tomos y la imagen no lo afirma."
       ]
+     ],
+     "audible": [
+      505.245,
+      509.684
      ]
     }
    ],
@@ -2406,7 +2574,11 @@
      "dur": 2.5861,
      "dur_mp3": 2.56,
      "nueva": false,
-     "ev": []
+     "ev": [],
+     "audible": [
+      515.01,
+      516.76
+     ]
     },
     {
      "quien": "NARRADOR",
@@ -2421,6 +2593,10 @@
        "int",
        "Lectura del capítulo; anticipa T2, caps. 4 a 7."
       ]
+     ],
+     "audible": [
+      519.959,
+      525.487
      ]
     }
    ],
@@ -2512,7 +2688,18 @@
    "audio": "storyboard-cap2-lapiz/audio/u32_0.mp3",
    "audio_entra": 0.4,
    "quien": "GENARO",
-   "texto": "Ahora le toca contestar."
+   "texto": "Ahora le toca contestar.",
+   "subtitulos": [
+    {
+     "entra": 0.91,
+     "sale": 2.66,
+     "lineas": [
+      "Ahora le toca contestar."
+     ],
+     "cursiva": false,
+     "quien": "GENARO"
+    }
+   ]
   },
   "finales": {
    "A": {
@@ -2648,5 +2835,1371 @@
    }
   },
   "corte_en": 530.0
+ },
+ "subtitulos": [
+  {
+   "entra": 16.003,
+   "sale": 21.036,
+   "lineas": [
+    "Esa alforja llevaba una carta",
+    "para el gobernador de Santa Fe."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 60.911,
+   "sale": 62.644,
+   "lineas": [
+    "Corrientes, 1838."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 62.684,
+   "sale": 70.403,
+   "lineas": [
+    "Para vender por el río, el puerto de",
+    "Buenos Aires pesaba sobre cada viaje."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 77.367,
+   "sale": 81.811,
+   "lineas": [
+    "Puedo esperar otra semana.",
+    "¿Cuántas puede esperar Corrientes?"
+   ],
+   "cursiva": false,
+   "quien": "VENDEDOR"
+  },
+  {
+   "entra": 82.292,
+   "sale": 88.185,
+   "lineas": [
+    "En junio se abrieron pasos por",
+    "tierra. El río siguió cerrado."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 95.0,
+   "sale": 99.304,
+   "lineas": [
+    "El hijo de la viuda era ahora",
+    "el gobernador de Corrientes."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 104.896,
+   "sale": 109.252,
+   "lineas": [
+    "Meses antes, ante Rosas,",
+    "había elegido la cautela."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 109.292,
+   "sale": 113.425,
+   "lineas": [
+    "La caja de la provincia",
+    "no daba para otra cosa."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 114.292,
+   "sale": 119.02,
+   "lineas": [
+    "Es todo lo que hay, gobernador.",
+    "Y los sueldos vencen."
+   ],
+   "cursiva": false,
+   "quien": "TESORERO"
+  },
+  {
+   "entra": 126.032,
+   "sale": 133.05,
+   "lineas": [
+    "Primero voy a pedir. Todavía",
+    "hay un camino para pedir."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 142.024,
+   "sale": 145.672,
+   "lineas": [
+    "Todo pagaba en la aduana de Buenos Aires."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 147.9,
+   "sale": 153.375,
+   "lineas": [
+    "Manuel Leiva llegó desde Santa Fe",
+    "en nombre del gobernador Cullen."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 154.688,
+   "sale": 156.374,
+   "lineas": [
+    "Diputado de Santa Fe,"
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 156.414,
+   "sale": 161.345,
+   "lineas": [
+    "había cruzado ríos desbordados",
+    "para hacer una sola pregunta."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 167.5,
+   "sale": 173.351,
+   "lineas": [
+    "Cullen quiere saber si todavía",
+    "hay una salida entre provincias."
+   ],
+   "cursiva": false,
+   "quien": "LEIVA"
+  },
+  {
+   "entra": 174.677,
+   "sale": 179.744,
+   "lineas": [
+    "Hay un remedio. Pero a Buenos",
+    "Aires no le va a gustar."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 183.905,
+   "sale": 189.09,
+   "lineas": [
+    "Un congreso. Que las provincias",
+    "acuerden una constitución."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 190.727,
+   "sale": 195.589,
+   "lineas": [
+    "Para Rosas, hablar de",
+    "constitución era una herejía."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 199.903,
+   "sale": 203.232,
+   "lineas": [
+    "¿Y si Buenos Aires no acepta?"
+   ],
+   "cursiva": false,
+   "quien": "LEIVA"
+  },
+  {
+   "entra": 204.402,
+   "sale": 209.037,
+   "lineas": [
+    "Entonces sabremos qué nos dejan hacer."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 209.708,
+   "sale": 212.765,
+   "lineas": [
+    "Se lo escribo a Cullen esta misma noche."
+   ],
+   "cursiva": false,
+   "quien": "LEIVA"
+  },
+  {
+   "entra": 225.5,
+   "sale": 231.31,
+   "lineas": [
+    "Leiva escribió que el remedio",
+    "existía: organizar el país."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 233.967,
+   "sale": 237.36,
+   "lineas": [
+    "En otras manos, esa carta era una prueba."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 244.459,
+   "sale": 249.216,
+   "lineas": [
+    "Nunca llegó a Santa Fe.",
+    "Viajó hacia Buenos Aires."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 270.528,
+   "sale": 275.376,
+   "lineas": [
+    "Para Rosas, Cullen había",
+    "escuchado demasiado."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 278.729,
+   "sale": 282.331,
+   "lineas": [
+    "La convocación del Congreso",
+    "al presente sería el toque de"
+   ],
+   "cursiva": true,
+   "quien": "VOZ LECTORA"
+  },
+  {
+   "entra": 282.371,
+   "sale": 286.589,
+   "lineas": [
+    "generala en toda la República para",
+    "la guerra civil más sangrienta."
+   ],
+   "cursiva": true,
+   "quien": "VOZ LECTORA"
+  },
+  {
+   "entra": 287.732,
+   "sale": 292.563,
+   "lineas": [
+    "La carta privada había llegado a Rosas."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 295.483,
+   "sale": 299.259,
+   "lineas": [
+    "Desde ese día, Genaro supo que lo leían."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 302.5,
+   "sale": 307.056,
+   "lineas": [
+    "Entre dos ríos, Corrientes",
+    "se quedaba sin caminos."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 308.5,
+   "sale": 315.26,
+   "lineas": [
+    "Cullen perdió el gobierno de",
+    "Santa Fe y huyó. Estaba vivo;"
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 315.3,
+   "sale": 317.996,
+   "lineas": [
+    "Genaro perdía un apoyo."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 325.0,
+   "sale": 330.466,
+   "lineas": [
+    "Sin Cullen, Corrientes quedaba sola."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 348.5,
+   "sale": 352.131,
+   "lineas": [
+    "Podemos esperar otra respuesta."
+   ],
+   "cursiva": false,
+   "quien": "FERRÉ"
+  },
+  {
+   "entra": 353.004,
+   "sale": 355.53,
+   "lineas": [
+    "Ya vimos qué pasó con la primera."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 356.792,
+   "sale": 362.585,
+   "lineas": [
+    "Pedro Ferré ya había gobernado",
+    "Corrientes. Conocía ese precio."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 364.994,
+   "sale": 370.673,
+   "lineas": [
+    "Una carta privada se puede negar.",
+    "Una respuesta de la Legislatura, no."
+   ],
+   "cursiva": false,
+   "quien": "DIPUTADO"
+  },
+  {
+   "entra": 372.936,
+   "sale": 373.857,
+   "lineas": [
+    "Lo sé."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 388.8,
+   "sale": 393.046,
+   "lineas": [
+    "Si callamos para protegernos,",
+    "esto queda igual."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 400.5,
+   "sale": 406.534,
+   "lineas": [
+    "Que responda la Legislatura. Pedimos",
+    "un congreso y una constitución."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 437.12,
+   "sale": 441.776,
+   "lineas": [
+    "Responder en público era firmar",
+    "con el nombre de toda la provincia."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 445.0,
+   "sale": 451.219,
+   "lineas": [
+    "En Corrientes se debatía en voz alta",
+    "lo que en otras provincias se callaba."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 456.5,
+   "sale": 464.149,
+   "lineas": [
+    "La pregunta ya no era si Rosas conocería",
+    "el reclamo. Era si respondería."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 472.79,
+   "sale": 475.337,
+   "lineas": [
+    "Corrientes reclama que las provincias sean"
+   ],
+   "cursiva": true,
+   "quien": "VOZ LECTORA"
+  },
+  {
+   "entra": 475.377,
+   "sale": 478.456,
+   "lineas": [
+    "convocadas para organizarse",
+    "bajo una constitución."
+   ],
+   "cursiva": true,
+   "quien": "VOZ LECTORA"
+  },
+  {
+   "entra": 488.5,
+   "sale": 496.598,
+   "lineas": [
+    "1 de diciembre de 1838. La",
+    "Legislatura respondió a Rosas."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 498.0,
+   "sale": 500.493,
+   "lineas": [
+    "Ya no había vuelta atrás."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 505.245,
+   "sale": 509.684,
+   "lineas": [
+    "La respuesta de Corrientes",
+    "salió hacia Buenos Aires."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  },
+  {
+   "entra": 515.01,
+   "sale": 516.76,
+   "lineas": [
+    "Ahora le toca contestar."
+   ],
+   "cursiva": false,
+   "quien": "GENARO"
+  },
+  {
+   "entra": 519.959,
+   "sale": 525.487,
+   "lineas": [
+    "Lo que Rosas contestara iba a",
+    "decidir la suerte de Corrientes."
+   ],
+   "cursiva": false,
+   "quien": "NARRADOR"
+  }
+ ],
+ "musica": {
+  "archivo": "animatic-ae/musica/cap2_musica.wav",
+  "ganancia_db": 0.0,
+  "voz_db": -8.2,
+  "voz_bajo_musica_db": 3.5,
+  "ducking": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    15.2,
+    0.0
+   ],
+   [
+    15.5,
+    -2.5
+   ],
+   [
+    21.221,
+    -2.5
+   ],
+   [
+    21.521,
+    0.0
+   ],
+   [
+    60.2,
+    0.0
+   ],
+   [
+    60.5,
+    -2.5
+   ],
+   [
+    70.714,
+    -2.5
+   ],
+   [
+    71.014,
+    0.0
+   ],
+   [
+    76.2,
+    0.0
+   ],
+   [
+    76.5,
+    -2.5
+   ],
+   [
+    90.311,
+    -2.5
+   ],
+   [
+    90.611,
+    0.0
+   ],
+   [
+    94.7,
+    0.0
+   ],
+   [
+    95.0,
+    -2.5
+   ],
+   [
+    99.604,
+    -2.5
+   ],
+   [
+    99.904,
+    0.0
+   ],
+   [
+    104.2,
+    0.0
+   ],
+   [
+    104.5,
+    -2.5
+   ],
+   [
+    119.02,
+    -2.5
+   ],
+   [
+    119.32,
+    0.0
+   ],
+   [
+    125.2,
+    0.0
+   ],
+   [
+    125.5,
+    -2.5
+   ],
+   [
+    135.087,
+    -2.5
+   ],
+   [
+    135.387,
+    0.0
+   ],
+   [
+    141.2,
+    0.0
+   ],
+   [
+    141.5,
+    -2.5
+   ],
+   [
+    145.972,
+    -2.5
+   ],
+   [
+    146.272,
+    0.0
+   ],
+   [
+    147.2,
+    0.0
+   ],
+   [
+    147.5,
+    -2.5
+   ],
+   [
+    161.645,
+    -2.5
+   ],
+   [
+    161.945,
+    0.0
+   ],
+   [
+    167.2,
+    0.0
+   ],
+   [
+    167.5,
+    -2.5
+   ],
+   [
+    180.044,
+    -2.5
+   ],
+   [
+    180.344,
+    0.0
+   ],
+   [
+    183.2,
+    0.0
+   ],
+   [
+    183.5,
+    -0.0
+   ],
+   [
+    183.8,
+    -0.0
+   ],
+   [
+    183.85,
+    -0.0
+   ],
+   [
+    184.95,
+    -0.0
+   ],
+   [
+    184.96,
+    -0.0
+   ],
+   [
+    186.0,
+    -0.0
+   ],
+   [
+    186.05,
+    -0.0
+   ],
+   [
+    187.15,
+    -0.0
+   ],
+   [
+    187.16,
+    -0.0
+   ],
+   [
+    187.55,
+    -0.0
+   ],
+   [
+    187.6,
+    -0.0
+   ],
+   [
+    188.7,
+    -0.0
+   ],
+   [
+    189.0,
+    -0.0
+   ],
+   [
+    195.589,
+    -0.0
+   ],
+   [
+    195.889,
+    0.0
+   ],
+   [
+    199.2,
+    0.0
+   ],
+   [
+    199.5,
+    -6.0
+   ],
+   [
+    213.071,
+    -6.0
+   ],
+   [
+    213.371,
+    0.0
+   ],
+   [
+    225.2,
+    0.0
+   ],
+   [
+    225.5,
+    -0.0
+   ],
+   [
+    231.611,
+    -0.0
+   ],
+   [
+    231.911,
+    0.0
+   ],
+   [
+    233.2,
+    0.0
+   ],
+   [
+    233.5,
+    -0.0
+   ],
+   [
+    237.66,
+    -0.0
+   ],
+   [
+    237.96,
+    0.0
+   ],
+   [
+    243.7,
+    0.0
+   ],
+   [
+    244.0,
+    -0.0
+   ],
+   [
+    249.355,
+    -0.0
+   ],
+   [
+    249.655,
+    0.0
+   ],
+   [
+    269.7,
+    0.0
+   ],
+   [
+    270.0,
+    -0.0
+   ],
+   [
+    275.59,
+    -0.0
+   ],
+   [
+    275.89,
+    0.0
+   ],
+   [
+    278.2,
+    0.0
+   ],
+   [
+    278.5,
+    -6.0
+   ],
+   [
+    292.589,
+    -6.0
+   ],
+   [
+    292.889,
+    0.0
+   ],
+   [
+    294.7,
+    0.0
+   ],
+   [
+    295.0,
+    -0.0
+   ],
+   [
+    299.559,
+    -0.0
+   ],
+   [
+    299.859,
+    0.0
+   ],
+   [
+    302.2,
+    0.0
+   ],
+   [
+    302.5,
+    -0.0
+   ],
+   [
+    307.056,
+    -0.0
+   ],
+   [
+    307.356,
+    0.0
+   ],
+   [
+    308.2,
+    0.0
+   ],
+   [
+    308.5,
+    -0.0
+   ],
+   [
+    318.4,
+    -0.0
+   ],
+   [
+    318.7,
+    0.0
+   ],
+   [
+    324.7,
+    0.0
+   ],
+   [
+    325.0,
+    -0.0
+   ],
+   [
+    330.695,
+    -0.0
+   ],
+   [
+    330.995,
+    0.0
+   ],
+   [
+    348.2,
+    0.0
+   ],
+   [
+    348.5,
+    -6.0
+   ],
+   [
+    362.885,
+    -6.0
+   ],
+   [
+    363.185,
+    0.0
+   ],
+   [
+    364.2,
+    0.0
+   ],
+   [
+    364.5,
+    -6.0
+   ],
+   [
+    373.883,
+    -6.0
+   ],
+   [
+    374.183,
+    0.0
+   ],
+   [
+    388.2,
+    0.0
+   ],
+   [
+    388.5,
+    -0.0
+   ],
+   [
+    394.874,
+    -0.0
+   ],
+   [
+    395.174,
+    0.0
+   ],
+   [
+    400.2,
+    0.0
+   ],
+   [
+    400.5,
+    -0.0
+   ],
+   [
+    400.95,
+    -0.0
+   ],
+   [
+    401.0,
+    -0.0
+   ],
+   [
+    402.1,
+    -0.0
+   ],
+   [
+    402.11,
+    -0.0
+   ],
+   [
+    403.25,
+    -0.0
+   ],
+   [
+    403.3,
+    -0.0
+   ],
+   [
+    404.4,
+    -0.0
+   ],
+   [
+    404.41,
+    -0.0
+   ],
+   [
+    404.95,
+    -0.0
+   ],
+   [
+    405.0,
+    -0.0
+   ],
+   [
+    406.1,
+    -0.0
+   ],
+   [
+    406.4,
+    -0.0
+   ],
+   [
+    406.56,
+    -0.0
+   ],
+   [
+    406.86,
+    0.0
+   ],
+   [
+    436.492,
+    0.0
+   ],
+   [
+    436.792,
+    -0.0
+   ],
+   [
+    442.042,
+    -0.0
+   ],
+   [
+    442.342,
+    0.0
+   ],
+   [
+    444.7,
+    0.0
+   ],
+   [
+    445.0,
+    -0.0
+   ],
+   [
+    451.4,
+    -0.0
+   ],
+   [
+    451.7,
+    0.0
+   ],
+   [
+    456.2,
+    0.0
+   ],
+   [
+    456.5,
+    -6.0
+   ],
+   [
+    464.52,
+    -6.0
+   ],
+   [
+    464.82,
+    0.0
+   ],
+   [
+    472.2,
+    0.0
+   ],
+   [
+    472.5,
+    -6.0
+   ],
+   [
+    478.482,
+    -6.0
+   ],
+   [
+    478.782,
+    0.0
+   ],
+   [
+    488.2,
+    0.0
+   ],
+   [
+    488.5,
+    -6.0
+   ],
+   [
+    496.624,
+    -6.0
+   ],
+   [
+    496.924,
+    0.0
+   ],
+   [
+    497.7,
+    0.0
+   ],
+   [
+    498.0,
+    -0.0
+   ],
+   [
+    500.793,
+    -0.0
+   ],
+   [
+    501.093,
+    0.0
+   ],
+   [
+    504.492,
+    0.0
+   ],
+   [
+    504.792,
+    -0.0
+   ],
+   [
+    509.984,
+    -0.0
+   ],
+   [
+    510.284,
+    0.0
+   ],
+   [
+    514.2,
+    0.0
+   ],
+   [
+    514.5,
+    -0.0
+   ],
+   [
+    515.0,
+    -0.0
+   ],
+   [
+    515.05,
+    -0.0
+   ],
+   [
+    516.15,
+    -0.0
+   ],
+   [
+    516.45,
+    -0.0
+   ],
+   [
+    517.086,
+    -0.0
+   ],
+   [
+    517.386,
+    0.0
+   ],
+   [
+    519.2,
+    0.0
+   ],
+   [
+    519.5,
+    -0.0
+   ],
+   [
+    525.613,
+    -0.0
+   ],
+   [
+    525.913,
+    0.0
+   ]
+  ],
+  "tramos": [
+   {
+    "desde": 15.5,
+    "hasta": 21.22,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 60.5,
+    "hasta": 70.71,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 76.5,
+    "hasta": 90.31,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 95.0,
+    "hasta": 99.6,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 104.5,
+    "hasta": 119.02,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 125.5,
+    "hasta": 135.09,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 141.5,
+    "hasta": 145.97,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 147.5,
+    "hasta": 161.65,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 167.5,
+    "hasta": 180.04,
+    "db": -2.5,
+    "golpes": []
+   },
+   {
+    "desde": 183.5,
+    "hasta": 195.59,
+    "db": -0.0,
+    "golpes": [
+     183.95000000000002,
+     186.15,
+     187.70000000000002
+    ]
+   },
+   {
+    "desde": 199.5,
+    "hasta": 213.07,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 225.5,
+    "hasta": 231.61,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 233.5,
+    "hasta": 237.66,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 244.0,
+    "hasta": 249.35,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 270.0,
+    "hasta": 275.59,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 278.5,
+    "hasta": 292.59,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 295.0,
+    "hasta": 299.56,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 302.5,
+    "hasta": 307.06,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 308.5,
+    "hasta": 318.4,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 325.0,
+    "hasta": 330.69,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 348.5,
+    "hasta": 362.88,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 364.5,
+    "hasta": 373.88,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 388.5,
+    "hasta": 394.87,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 400.5,
+    "hasta": 406.56,
+    "db": -0.0,
+    "golpes": [
+     401.1,
+     403.40000000000003,
+     405.1
+    ]
+   },
+   {
+    "desde": 436.79,
+    "hasta": 442.04,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 445.0,
+    "hasta": 451.4,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 456.5,
+    "hasta": 464.52,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 472.5,
+    "hasta": 478.48,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 488.5,
+    "hasta": 496.62,
+    "db": -6.0,
+    "golpes": []
+   },
+   {
+    "desde": 498.0,
+    "hasta": 500.79,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 504.79,
+    "hasta": 509.98,
+    "db": -0.0,
+    "golpes": []
+   },
+   {
+    "desde": 514.5,
+    "hasta": 517.09,
+    "db": -0.0,
+    "golpes": [
+     515.15
+    ]
+   },
+   {
+    "desde": 519.5,
+    "hasta": 525.61,
+    "db": -0.0,
+    "golpes": []
+   }
+  ],
+  "golpes": [
+   0.4,
+   1.9500000000000002,
+   183.95000000000002,
+   186.15,
+   187.70000000000002,
+   199.95000000000002,
+   202.10000000000002,
+   204.5,
+   206.45000000000002,
+   208.0,
+   353.05,
+   401.1,
+   403.40000000000003,
+   405.1,
+   515.15,
+   544.1
+  ],
+  "nota": "Ducking leve de 2.5 dB bajo la voz (0 dB si la música ya es baja o sobre un golpe; 6 dB donde quedan restos de voces viejas), rampas de 0.3 s; voces a -8.2 dB para quedar 3.5 dB debajo de los picos de la música."
  }
 }

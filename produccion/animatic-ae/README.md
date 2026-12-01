@@ -147,3 +147,52 @@ Las líneas nuevas llevan `at`: no entran antes de ese segundo de la unidad (el 
 storyboard y `extraer_datos.py` lo respetan). Cada composición tiene además una capa de audio
 **«MÚSICA (del dueño)»**: un segundo de silencio en bucle que dura todo el capítulo, para reemplazarlo
 con la música (Alt/Opción + arrastrar el archivo sobre la capa) o pegarla en una capa nueva.
+
+## Música del dueño (1/12/2026)
+
+La música solo existía mezclada con las voces viejas en las exportaciones del dueño
+(`WhatsApp Video 2026-12-01 at 13.03.00.mp4`, cap. 1, y `… 13.04.23.mp4`, cap. 2; duran lo mismo que
+las composiciones, así que la música ya está sincronizada). `musica.py` la rescata:
+
+```bash
+# una vez: entorno de Demucs (Python 3.11; torch no soporta todavía 3.14)
+~/.local/bin/python3.11 -m venv animatic-ae/.venv-musica
+animatic-ae/.venv-musica/bin/pip install demucs soundfile
+animatic-ae/.venv-musica/bin/python animatic-ae/musica.py separar     # ≈ 2 min por capítulo con el chip Apple (mps)
+animatic-ae/.venv-musica/bin/python animatic-ae/musica.py verificar   # niveles en tramos con voz vieja
+```
+
+- **Separación:** Demucs `htdemucs_ft` en modo dos pistas, sobre el audio extraído a WAV 48 kHz
+  (`musica/fuente/`). Resultado: `musica/cap1_musica.wav`, `cap2_musica.wav` (y las voces viejas
+  aparte). Pesan más de 50 MB: quedan fuera de git (`.gitignore`) y van al paquete entregable.
+- **Restos de las voces viejas:** se transcribió con Whisper cada tramo donde había una voz vieja,
+  tal cual y con +15 dB en la banda de voz. El cap. 1 quedó limpio. En el cap. 2 quedan restos
+  débiles de líneas que no cambiaron: Leiva (3:19), voz lectora y narrador (4:38–4:52), Ferré (5:48),
+  diputado (6:04), narrador (7:36), voz lectora (7:52) y narrador (8:08). Como esas mismas líneas
+  vuelven a sonar en el mismo lugar, ahí el ducking es de 16 dB y el resto queda tapado.
+- **Mezcla: la música va por delante** (pedido del dueño, 1/12/2026). `musica.py ducking`, que corre
+  solo dentro de `armar.mjs`, deja la música a nivel completo con un ducking leve de 2,5 dB mientras
+  suena una voz (rampas de 0,3 s; no sube entre frases separadas por menos de 1,2 s; 0 dB donde la
+  música ya es baja o sobre una entrada clara; 6 dB en los tramos con restos de voces viejas, que son
+  las mismas palabras que la línea nueva). Además calcula una ganancia única para las voces de cada
+  capítulo, para que queden 3,5 dB debajo del pico de la música (percentil 90 del nivel en ventanas
+  de 3 s) en los tramos con voz: −4,8 dB en el cap. 1 y −8,2 dB en el cap. 2. Las claves quedan en el
+  nivel de audio de la capa «MÚSICA (del dueño)» y la ganancia, en cada capa VOZ.
+- **Loudness:** los MP4 se normalizan a −16 LUFS integrados y −1,5 dBTP (loudnorm en dos pasadas) y
+  `armar.mjs` imprime la medición de `ebur128` de cada uno.
+
+## Subtítulos (1/12/2026)
+
+`extraer_datos.py` arma los subtítulos con el texto exacto de cada línea y sus tiempos reales (entrada
+de la capa más el sonido audible del MP3, sin su silencio inicial ni final) y escribe
+`render/cap1_hijo_de_la_viuda.srt`, `render/cap2_lo_que_se_reclama.srt` y los de los tres finales con
+entrada. Hasta dos líneas de 42 caracteres; una línea de voz más larga se parte en subtítulos
+sucesivos (por frase, por coma o por palabra) y el tiempo se reparte por caracteres. La voz lectora
+(cartas y documentos) va en cursiva. Como cada subtítulo es una sola voz, no hace falta el guion de
+diálogo ni el nombre del personaje.
+
+En el `.aep`, cada capítulo tiene una precomposición «SUBTÍTULOS · …» (carpeta SUBTÍTULOS) con una capa
+de texto por subtítulo, editable, que entra como una sola capa «SUBTÍTULOS» y se apaga con el ojo.
+Estilo: Helvetica Neue Medium de 54 px (≈ 5 % del alto), blanco con contorno oscuro de 7 px y sombra
+suave, centrado abajo dentro del área segura. Las fechas pasaron arriba del cuadro para no chocar con
+los subtítulos.

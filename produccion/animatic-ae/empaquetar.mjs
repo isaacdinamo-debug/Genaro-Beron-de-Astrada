@@ -26,7 +26,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {execFileSync, spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {aeApp, aerender, runJsx, ensureAE, closeOwn} from './armar.mjs';
+import {aeApp, aerender, runJsx, ensureAE, closeOwn, ducking, normalizar, medirLUFS} from './armar.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.dirname(AQUI);
@@ -83,6 +83,7 @@ const copiar = () => {
       for (const q of u.cuadros) q.img = img(q.img, id);
       for (const v of u.voces) if (v.archivo) v.archivo = poner(v.archivo, `${id}/audio`);
     }
+    if (D.musica && D.musica.archivo) D.musica.archivo = poner(D.musica.archivo, 'musica');
     D.sfx_archivos = {silencio_1s: poner('animatic-ae/sfx/silencio_1s.wav', `${id}/audio`)};
     if (D.finales) {
       const e = D.finales.entrada;
@@ -177,10 +178,10 @@ const render1 = (aep, comp, dest) => new Promise((resolve, reject) => {
     clearTimeout(timer);
     const got = fs.readdirSync(work).find((f) => f.startsWith('salida') && !f.endsWith('.log'));
     if (!got) return reject(new Error(`aerender no escribió «${comp}»: ${log.split('\n').filter((l) => /error/i.test(l)).slice(0, 3).join(' | ')}`));
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(work, got), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', dest]);
+    normalizar(path.join(work, got), dest, ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p']);
     fs.rmSync(work, {recursive: true, force: true});
-    console.log(`  ✓ Render/${path.basename(dest)} (${Math.round((Date.now() - t0) / 1000)} s)`);
+    const m = medirLUFS(dest);
+    console.log(`  ✓ Render/${path.basename(dest)} (${Math.round((Date.now() - t0) / 1000)} s; ${m.I} LUFS, pico ${m.TP} dBFS)`);
     resolve();
   });
 });
@@ -197,6 +198,8 @@ const renderizar = async (aep) => {
   const out = path.join(PKG, 'Render');
   fs.mkdirSync(out, {recursive: true});
   for (const [comp, file] of RENDERS) {
+    const srt = path.join(AQUI, 'render', file.replace(/\.mp4$/, '.srt'));
+    if (fs.existsSync(srt)) fs.copyFileSync(srt, path.join(out, path.basename(srt)));
     if (flags.has('--sin-render')) {
       fs.copyFileSync(path.join(AQUI, 'render', file), path.join(out, file));
       console.log(`  · Render/${file} copiado de animatic-ae/render`);
@@ -247,9 +250,20 @@ COMPOSICIONES (1920×1080, 24 fps)
 ${comps}
 
   En cada capítulo: un marcador de composición por unidad (número, código de tiempo y plano), las
-  imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, una sola capa
-  «NEGRO · fundidos» con todos los fundidos a negro, las placas como precomposiciones de texto,
-  subtítulos (apagados) y una guía de cuadrícula y código de tiempo (apagada, capa guía).
+  imágenes con un Ken Burns lento (100→106 %), las voces en capas aparte, la música del dueño en la
+  capa «MÚSICA (del dueño)», una sola capa «NEGRO · fundidos» con todos los fundidos a negro, las
+  placas como precomposiciones de texto, la capa «SUBTÍTULOS» (precomposición con una capa de texto
+  por subtítulo, en la carpeta SUBTÍTULOS; se apaga con el ojo) y una guía de cuadrícula y código de
+  tiempo (apagada, capa guía).
+
+SUBTÍTULOS Y MEZCLA
+  Subtítulos quemados en los MP4 y además en archivos .srt al lado de cada uno (Render/). Helvetica
+  Neue Medium de 54 px (≈ 5 % del alto), blancos con contorno oscuro de 7 px y sombra suave, hasta dos
+  líneas de 42 caracteres, centrados abajo; las cartas leídas van en cursiva. Los tiempos son los del
+  sonido real de cada voz (sin el silencio inicial del MP3).
+  Mezcla: la música va por delante. Ducking leve de 2,5 dB bajo las voces (6 dB donde la música
+  separada conserva restos de las voces viejas) y las voces bajadas para quedar unos 3,5 dB debajo
+  de los picos de la música (ver el nivel de cada capa VOZ). Todo normalizado a −16 LUFS integrados.
 
 CARPETAS
   Beron_animatic.aep          el proyecto.
@@ -260,8 +274,12 @@ CARPETAS
   (Footage)/finales_cap2/A    cuadros del final A (también los usa el capítulo 2 principal).
   (Footage)/finales_cap2/B    cuadros del final B y el sonido de la pluma.
   (Footage)/finales_cap2/C    cuadros del final C.
+  (Footage)/musica            la música del dueño, separada de sus exportaciones con Demucs
+                              (htdemucs_ft): cap1_musica.wav y cap2_musica.wav. Va en la capa
+                              «MÚSICA (del dueño)» de cada capítulo, con ducking bajo las voces.
   Fuentes/                    sólo una nota: la fuente no se incluye (ver TIPOGRAFÍA).
-  Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto):
+  Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto y
+                              normalizados a −16 LUFS integrados, pico −1,5 dBTP):
 ${renders}
   Scripts/                    build_animatic.jsx y los datos (cap1.json, cap2.json) con las rutas del
                               paquete, para regenerar el proyecto.
@@ -294,6 +312,7 @@ CÓMO REGENERARLO
 // ---------- todo ----------
 const main = async () => {
   execFileSync('python3', [path.join(AQUI, 'extraer_datos.py')], {stdio: 'inherit'});
+  ducking();
   fs.mkdirSync(ENTREG, {recursive: true});
   copiar();
   fs.mkdirSync(path.join(PKG, 'Fuentes'), {recursive: true});

@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {execFileSync, spawn} from 'node:child_process';
+import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -91,10 +91,46 @@ export const closeOwn = async (app, tmp) => {
   if (r.startsWith('AJENO')) throw new Error(`Hay otro proyecto abierto en AE (${r.slice(6)}). Guardalo y cerralo antes de armar.`);
 };
 
+/** Ducking de la música del dueño (musica.py, con el Python del entorno de Demucs que tiene numpy). */
+export const ducking = () => {
+  const venv = path.join(AQUI, '.venv-musica', 'bin', 'python');
+  if (!fs.existsSync(path.join(AQUI, 'musica', 'cap1_musica.wav'))) {
+    console.log('· sin musica/*.wav: la pista «MÚSICA (del dueño)» queda con silencio');
+    return;
+  }
+  execFileSync(fs.existsSync(venv) ? venv : 'python3', [path.join(AQUI, 'musica.py'), 'ducking'], {stdio: 'inherit'});
+};
+
+/**
+ * Pasa el intermedio de aerender a MP4 H.264 + AAC normalizando a −16 LUFS integrados y −1,5 dBTP
+ * (loudnorm en dos pasadas). Devuelve la medición final.
+ */
+export const LUFS = -16, TP = -1.5;
+export const normalizar = (src, dest, vArgs) => {
+  const r = require_loudnorm(src);
+  const af = `loudnorm=I=${LUFS}:TP=${TP}:LRA=11:measured_I=${r.input_i}:measured_TP=${r.input_tp}:measured_LRA=${r.input_lra}:` +
+    `measured_thresh=${r.input_thresh}:offset=${r.target_offset}:linear=true,aresample=48000`;
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, ...vArgs, '-af', af, '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+    '-movflags', '+faststart', dest]);
+};
+const require_loudnorm = (src) => {
+  const out = spawnSync('ffmpeg', ['-hide_banner', '-i', src, '-vn', '-af', `loudnorm=I=${LUFS}:TP=${TP}:LRA=11:print_format=json`,
+    '-f', 'null', '-'], {encoding: 'utf8'}).stderr;
+  return JSON.parse(out.slice(out.lastIndexOf('{'), out.lastIndexOf('}') + 1));
+};
+export const medirLUFS = (file) => {
+  const out = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+    {encoding: 'utf8'}).stderr;
+  const I = /I:\s+(-?[\d.]+) LUFS/.exec(out.slice(out.lastIndexOf('Summary')));
+  const P = /Peak:\s+(-?[\d.]+) dBFS/.exec(out.slice(out.lastIndexOf('Summary')));
+  return {I: I ? Number(I[1]) : null, TP: P ? Number(P[1]) : null};
+};
+
 const leer = (id) => JSON.parse(fs.readFileSync(path.join(AQUI, 'datos', `${id}.json`), 'utf8'));
 
 const armar = async () => {
   execFileSync('python3', [path.join(AQUI, 'extraer_datos.py')], {stdio: 'inherit'});
+  ducking();
   const app = aeApp();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'beron-ae-'));
   await ensureAE(app, tmp);
@@ -105,6 +141,7 @@ const armar = async () => {
   await runJsx(app, `
     $.global.BERON_REPO = ${js(REPO)};
     $.global.BERON_AEP = ${js(AEP)};
+    $.global.BERON_DATOS = ${js(path.join(AQUI, 'datos'))};   // el motor de AE guarda los globales entre corridas
     try { $.evalFile(File(${js(path.join(AQUI, 'build_animatic.jsx'))})); }
     catch (err) { if (typeof LOG === 'undefined') LOG = []; LOG.push('✗ ' + err.toString() + ' (línea ' + err.line + ')'); }
     var o=new File(${js(logFile)});o.encoding='UTF-8';o.lineFeed='Unix';o.open('w');
@@ -169,12 +206,13 @@ const renderComp = (comp, nombre, timeoutS = 3600) => new Promise((resolve, reje
     // Dos versiones: 1080p de calidad (el grano del lápiz pesa: ~50 MB por minuto, va a .gitignore)
     // y una liviana 720p que entra en git (< 90 MB por capítulo).
     const dest = path.join(RENDER, `${nombre}.mp4`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
-      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', dest]);
+    normalizar(src, dest, ['-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p']);
     fs.mkdirSync(path.join(RENDER, 'liviano'), {recursive: true});
+    const liv = path.join(RENDER, 'liviano', `${nombre}_720p.mp4`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', dest, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-preset', 'slow',
-      '-crf', '28', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart',
-      path.join(RENDER, 'liviano', `${nombre}_720p.mp4`)]);
+      '-crf', '28', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', liv]);
+    const m = medirLUFS(dest);
+    console.log(`    loudness ${m.I} LUFS integrados, pico ${m.TP} dBFS`);
     fs.rmSync(work, {recursive: true, force: true});
     console.log(`  ✓ render/${nombre}.mp4 (${Math.round((Date.now() - t0) / 1000)} s, intermedio ${path.extname(got)})`);
     resolve(dest);

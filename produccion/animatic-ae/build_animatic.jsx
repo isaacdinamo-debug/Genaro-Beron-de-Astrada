@@ -180,13 +180,41 @@
     t.guideLayer = true; t.enabled = false;
   }
 
-  function subtitulo(comp, v, n) {
-    var fin = v.entra + v.dur;
-    var l = texto(comp, v.quien + '\r' + v.texto, {font: SANS, size: 38, color: [1, 1, 1], y: 960, leading: 50,
-      name: 'SUB · U' + pad2(n) + ' · ' + v.quien});
-    sombra(l, [0, 0, 0], 85, 14);
-    l.inPoint = v.entra; l.outPoint = Math.min(fin, comp.duration);
-    l.enabled = false;
+  // Subtítulos quemados: Helvetica Neue Medium (o Avenir) de 54 px (≈ 5 % del alto), blanco con
+  // contorno oscuro de 7 px y sombra suave, máximo dos líneas, centrados abajo dentro del área segura.
+  // Las cartas (voz lectora) van en cursiva. Cada uno es una capa de texto editable dentro de la
+  // precomposición «SUBTÍTULOS · …», que entra como una sola capa «SUBTÍTULOS» (se apaga con el ojo).
+  var SUB_FONT = elegirFuente(['HelveticaNeue-Medium', 'AvenirNext-Medium', 'Helvetica-Bold', 'ArialMT']);
+  var SUB_IT = elegirFuente(['HelveticaNeue-MediumItalic', 'AvenirNext-MediumItalic', 'Helvetica-Oblique', 'Arial-ItalicMT']);
+  var SUB_PX = 54, SUB_LEAD = 66, SUB_BASE = Math.round(1080 * 0.905);
+  function pad3(n) { return (n < 10 ? '00' : (n < 100 ? '0' : '')) + n; }
+  function capaSubtitulos(nombre, subs, dur, folder) {
+    var c = app.project.items.addComp('SUBTÍTULOS · ' + nombre, 1920, 1080, 1, dur, 24);
+    c.parentFolder = folder;
+    for (var k = 0; k < subs.length; k++) {
+      var sb = subs[k];
+      var l = c.layers.addText(sb.lineas.join('\r'));
+      var prop = l.property('ADBE Text Properties').property('ADBE Text Document');
+      var td = prop.value;
+      td.resetCharStyle(); td.resetParagraphStyle();
+      td.font = sb.cursiva ? SUB_IT : SUB_FONT;
+      td.fontSize = SUB_PX;
+      td.applyFill = true; td.fillColor = [1, 1, 1];
+      td.applyStroke = true; td.strokeColor = [0.04, 0.04, 0.04]; td.strokeWidth = 7; td.strokeOverFill = false;
+      td.tracking = 0;
+      td.autoLeading = false; td.leading = SUB_LEAD;
+      td.justification = ParagraphJustification.CENTER_JUSTIFY;
+      prop.setValue(td);
+      l.property('ADBE Transform Group').property('ADBE Position').setValue([960, SUB_BASE - (sb.lineas.length - 1) * SUB_LEAD]);
+      sombra(l, [0, 0, 0], 85, 24);
+      l.inPoint = sb.entra; l.outPoint = Math.min(sb.sale, dur);
+      l.name = 'SUB ' + pad3(k + 1) + ' · ' + (sb.quien || '') + (sb.cursiva ? ' (cursiva)' : '');
+    }
+    return c;
+  }
+  function gananciaVoz(layer, D) {
+    var g = D.musica && typeof D.musica.voz_db === 'number' ? D.musica.voz_db : 0;
+    if (g) layer.property('ADBE Audio Group').property('ADBE Audio Levels').setValue([g, g]);
   }
 
   // ---------- un capítulo ----------
@@ -245,9 +273,9 @@
         }
         nCuadros++;
       }
-      // fecha: aparece a 0,9 s de empezar la unidad, como en el storyboard
+      // fecha: aparece a 0,9 s de empezar la unidad, como en el storyboard; va arriba (abajo están los subtítulos)
       if (u.fecha) {
-        var fl = texto(comp, u.fecha, {size: 66, tracking: 140, y: 1080 * 0.84, name: 'FECHA · U' + pad2(u.n) + ' · ' + u.fecha});
+        var fl = texto(comp, u.fecha, {size: 66, tracking: 140, y: 1080 * 0.13, name: 'FECHA · U' + pad2(u.n) + ' · ' + u.fecha});
         sombra(fl, [1, 1, 1], 100, 40);
         sombra(fl, [1, 1, 1], 100, 12);
         fl.inPoint = u.entra; fl.outPoint = u.sale;
@@ -287,7 +315,7 @@
         var al = comp.layers.add(a);
         al.startTime = v.entra;
         al.name = 'VOZ · U' + pad2(U[i].n) + ' · ' + v.quien;
-        subtitulo(comp, v, U[i].n);
+        gananciaVoz(al, D);
         nVoces++;
       }
       for (j = 0; j < U[i].sfx.length; j++) {
@@ -300,18 +328,46 @@
       }
     }
 
-    // 3b) pista vacía para la música del dueño: un segundo de silencio en bucle, todo el capítulo
-    var mf = File(sfxRuta(D, 'silencio_1s').charAt(0) === '/' ? sfxRuta(D, 'silencio_1s') : abs(sfxRuta(D, 'silencio_1s')));
-    if (mf.exists) {
-      var mu = app.project.importFile(new ImportOptions(mf));
-      mu.parentFolder = fAud;
-      mu.name = 'MÚSICA (del dueño) · silencio para reemplazar';
-      mu.mainSource.loop = Math.ceil(D.duracion) + 1;
+    // 3b) «MÚSICA (del dueño)»: la música separada de su exportación (datos `musica`, con ducking bajo
+    //     las voces) o, si no está, un segundo de silencio en bucle para pegarla a mano.
+    var mu = null;
+    if (D.musica && D.musica.archivo) {
+      mu = importar(D.musica.archivo, fAud);
+      if (mu) mu.name = 'MÚSICA (del dueño) · ' + mu.name;
+    }
+    if (!mu) {
+      var mf = File(sfxRuta(D, 'silencio_1s').charAt(0) === '/' ? sfxRuta(D, 'silencio_1s') : abs(sfxRuta(D, 'silencio_1s')));
+      if (mf.exists) {
+        mu = app.project.importFile(new ImportOptions(mf));
+        mu.parentFolder = fAud;
+        mu.name = 'MÚSICA (del dueño) · silencio para reemplazar';
+        mu.mainSource.loop = Math.ceil(D.duracion) + 1;
+      } else log('⚠ falta sfx/silencio_1s.wav: no se armó la pista «MÚSICA (del dueño)»');
+    }
+    if (mu) {
       var ml = comp.layers.add(mu);
-      ml.startTime = 0; ml.outPoint = D.duracion;
+      ml.startTime = 0; ml.outPoint = Math.min(D.duracion, ml.outPoint);
       ml.name = 'MÚSICA (del dueño)';
       ml.moveToEnd();
-    } else log('⚠ falta sfx/silencio_1s.wav: no se armó la pista «MÚSICA (del dueño)»');
+      if (D.musica && D.musica.ducking) {
+        var lv = ml.property('ADBE Audio Group').property('ADBE Audio Levels');
+        var g = D.musica.ganancia_db || 0;
+        for (var dk = 0; dk < D.musica.ducking.length; dk++) {
+          var kk = D.musica.ducking[dk], db = g + kk[1];
+          lv.setValueAtTime(kk[0], [db, db]);
+        }
+        log('· ' + D.comp + ': música con ' + D.musica.ducking.length + ' claves de ducking');
+      }
+    }
+
+    // 3c) subtítulos
+    if (D.subtitulos && D.subtitulos.length) {
+      var fSub = carpeta('SUBTÍTULOS', raiz);
+      var scomp = capaSubtitulos(D.comp, D.subtitulos, D.duracion, fSub);
+      var slay = comp.layers.add(scomp);
+      slay.name = 'SUBTÍTULOS';
+      log('· ' + D.comp + ': ' + D.subtitulos.length + ' subtítulos (' + SUB_FONT + ', ' + SUB_PX + ' px)');
+    }
 
     // 4) marcadores y guía
     for (i = 0; i < U.length; i++) {
@@ -369,10 +425,14 @@
       var ei = importar(e.img, C.fImg);
       if (ei) { var el = cc.layers.add(ei); el.outPoint = e.dur; el.name = 'Entrada · ' + ei.name; kenBurns(el, ei, 0, e.dur, false); }
       var ea = importar(e.audio, C.fAud);
-      if (ea) { var eal = cc.layers.add(ea); eal.startTime = e.audio_entra; eal.name = 'VOZ · ' + e.quien; }
+      if (ea) { var eal = cc.layers.add(ea); eal.startTime = e.audio_entra; eal.name = 'VOZ · ' + e.quien; gananciaVoz(eal, D); }
       var fl = cc.layers.add(c); fl.startTime = e.dur;
       marcador(cc, 0, e.dur, 'Entrada (U49) — ' + e.quien + ': ' + e.texto);
       marcador(cc, e.dur, f.dur, 'Final ' + f.nombre);
+      if (e.subtitulos && e.subtitulos.length) {
+        var cs = cc.layers.add(capaSubtitulos('Final ' + L + ' con entrada', e.subtitulos, e.dur + f.dur, fFin));
+        cs.name = 'SUBTÍTULOS';
+      }
       out[L] = {comp: c, comparar: cc};
       // c) capítulo completo con este final (B y C; el A es la composición principal)
       if (L !== 'A') {
