@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:05:05.934098Z",
+    "display_name": "GPT Image 2",
+    "id": "5208a8be-a0f7-40d0-b9e4-6056797ede2f",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200505_5208a8be-a0f7-40d0-b9e4-6056797ede2f_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "4fe33f1e-bced-4128-93e2-78f91f44a131",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/4fe33f1e-bced-4128-93e2-78f91f44a131_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Close shot at night, Corrientes, January 1838: an adult man's hand, with a black mourning ribbon tied around the sleeve of a worn dark coat, lights a small candle with a thin taper on the ledge of a small arched whitewashed wall niche in a poor house. Inside the niche, three small carved wooden folk-art saint statues on wooden pedestals, fully robed, seen in soft shadow. The candle is the only light, glow on the cracked whitewash. At the left edge of the frame, Genaro's face (reference sheet, 33 years old) in profile, half in shadow, his very light eyes reflecting the flame; calm, grieving, thoughtful.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200505_5208a8be-a0f7-40d0-b9e4-6056797ede2f.png",
+    "status": "completed"
+  }
+]

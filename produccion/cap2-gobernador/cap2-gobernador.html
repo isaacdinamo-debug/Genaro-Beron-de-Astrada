@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 2 · Gobernador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: expediente de producción. Portada con el estado, luego hallazgos, guion por unidades con columna de evidencia y un tablero de decisiones que se guardan */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#15211f; --muted:#56635f; --line:#d3dcd9;
+  --river:#1f5a57; --river-soft:#dcebe8; --celeste:#3b7fb0;
+  --doc:#2d7048; --doc-bg:#e2f1e6; --cit:#4d4b9c; --cit-bg:#e8e7f7;
+  --rec:#8a5d00; --rec-bg:#f7edd3; --fic:#a0384a; --fic-bg:#f7e2e6; --int:#55606b; --int-bg:#e7ebef;
+  --display:"IM Fell English",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1514; --surface:#151f1d; --ink:#e2ebe8; --muted:#97a8a3; --line:#263532;
+  --river:#7cc3bd; --river-soft:#17302d; --celeste:#86bde3;
+  --doc:#86d3a2; --doc-bg:#16301f; --cit:#b6b4f1; --cit-bg:#25244a;
+  --rec:#e8c56d; --rec-bg:#33290f; --fic:#f09cab; --fic-bg:#3a1c22; --int:#b3bec9; --int-bg:#232b33; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:56px}
+a{color:var(--river)}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15}
+h3{font:700 17px/1.35 var(--body);margin:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--river)}
+.lede{color:var(--muted);max-width:66ch;margin:0}
+section{display:grid;gap:18px}
+.sechead{display:grid;gap:8px}
+
+/* Portada */
+header.hero{padding-block:44px 0;display:grid;gap:22px}
+.hero h1{font-size:clamp(36px,7vw,64px);line-height:1.02}
+.hero h1 i{color:var(--river)}
+.ribbon{height:8px;max-width:220px;background:linear-gradient(90deg,var(--celeste) 0 33%,var(--surface) 33% 66%,var(--celeste) 66%);border:1px solid var(--line);border-radius:2px}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.status div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
+.status b{font:500 13px var(--mono);color:var(--river);font-variant-numeric:tabular-nums}
+.status span{font-size:15px}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--river);background:var(--river);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--river)}
+.btn:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--celeste);outline-offset:2px}
+
+/* Hallazgos */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.card ul{margin:0;padding-left:18px;display:grid;gap:7px}
+.card li{font-size:15px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* Evidencia */
+.pill{display:inline-block;font:600 11.5px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.e-doc{color:var(--doc);background:var(--doc-bg)} .e-cit{color:var(--cit);background:var(--cit-bg)}
+.e-rec{color:var(--rec);background:var(--rec-bg)} .e-fic{color:var(--fic);background:var(--fic-bg)} .e-int{color:var(--int);background:var(--int-bg)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
+
+/* Guion */
+.taken{display:flex;flex-wrap:wrap;gap:8px}
+.taken span{font-size:14px;border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+.taken b{color:var(--river)}
+.units{display:grid;gap:0;border-top:1px solid var(--line)}
+.unit{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tc{font:500 13px/1.5 var(--mono);color:var(--river);font-variant-numeric:tabular-nums;display:grid;gap:6px;align-content:start}
+.tc .n{font-size:22px;color:var(--ink);font-family:var(--display)}
+.ubody{display:grid;gap:10px;min-width:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.row .k{font:600 12px/1.6 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.voice{font-size:16.5px}
+.voice .who{font:600 12.5px var(--mono);letter-spacing:.04em;color:var(--river);margin-right:6px}
+.voice p{margin:0 0 6px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;background:var(--bg);border-radius:4px;padding:8px 10px;font-size:14px}
+.ev .src{color:var(--muted)}
+.unit.title .ubody{font-family:var(--display);font-size:24px}
+
+/* Decisiones */
+.dec{display:grid;gap:14px}
+.d{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.d.done{border-color:var(--river)}
+.dtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.dstate{font:500 12px var(--mono);color:var(--muted)}
+.d.done .dstate{color:var(--river)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:15px/1.4 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;display:grid;gap:2px}
+.opt b{font-weight:600}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt[aria-pressed="true"]{border-color:var(--river);background:var(--river-soft);box-shadow:inset 3px 0 0 var(--river)}
+.opt:disabled{cursor:default;opacity:.85}
+.rec{font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--river);margin-left:6px}
+textarea{width:100%;min-height:64px;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;resize:vertical}
+.nrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nrow button{font:600 14px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+.saved{font-size:13.5px;color:var(--muted)}
+.banner{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.banner[data-kind="warn"]{border-color:var(--rec);background:var(--rec-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 14.5px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.panel{display:grid;gap:18px}
+.prose{display:grid;gap:12px;max-width:78ch;min-width:0}
+.prose h2{font-size:26px}.prose h3{font-size:18px;margin-top:10px}.prose h4{font-size:16px}
+.prose p,.prose ul,.prose ol{margin:0}.prose ul,.prose ol{padding-left:20px;display:grid;gap:6px}
+.prose code{font:13px var(--mono);background:var(--bg);padding:1px 4px;border-radius:3px}
+.tbl{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.tbl table{border-collapse:collapse;min-width:640px;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl th{font:600 12.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.wide{max-width:none}
+.note{border-left:3px solid var(--rec);background:var(--rec-bg);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;max-width:78ch}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+@media (max-width:620px){
+  .unit{grid-template-columns:1fr;gap:8px}
+  .tc{display:flex;gap:12px;align-items:baseline}
+  .row{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.act{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);margin-top:18px}
+.frame{margin:0;display:grid;gap:6px}
+.frame img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in}
+.frame figcaption{font-size:13.5px;color:var(--muted)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.series .card.now{border-color:var(--river);box-shadow:inset 0 3px 0 var(--river)}
+.struct{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.struct.rec{border-color:var(--river);box-shadow:inset 3px 0 0 var(--river)}
+.struct .pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.struct h4{margin:0;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.struct ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.fichas img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.ubody .frame{max-width:680px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog img{max-width:96vw;max-height:90vh;display:block}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Serie General · La decisión de Genaro · propuesta del 4/12/2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>Juro<br><i>capítulo 2 · título provisorio</i></h1>
+  <p class="lede">Cómo el hijo de la viuda llega a gobernar Corrientes sin dejar de ser pobre. Es una propuesta para discutir, no un guion cerrado: primero la idea, tres estructuras posibles, la escaleta de la que recomiendo y nueve cuadros a lápiz para ver el tono. Lo que marques en las decisiones queda guardado en este navegador y lo podés copiar para pegármelo en el chat.</p>
+  <div class="status">
+    <div><b>ESTRUCTURA</b><span>La jura que no llega: abre el 16/1/1838 y vuelve atrás</span></div>
+    <div><b>DURACIÓN</b><span>18 momentos · 6:55</span></div>
+    <div><b>VOZ</b><span>Unos 2:51 de voz: 41 % del tiempo</span></div>
+    <div><b>DECISIONES</b><span id="deccount">10 pendientes</span></div>
+  </div>
+  <div class="jump"><a class="btn" href="#decisiones">Tomar decisiones</a><a class="btn ghost" href="#escaleta">Leer la escaleta</a><a class="btn ghost" href="#diferencias">Tomos y fuentes</a></div>
+</header>
+
+<section>
+  <div class="sechead"><div class="eyebrow">La serie en cuatro capítulos</div><h2>Dónde entra este capítulo</h2></div>
+  <div class="series">
+    <div class="card"><h3>1 · El hijo de la viuda</h3><p class="small muted">Pago Largo y la infancia, hacia 1811. Termina con el chico que enciende una vela ante San Sebastián.</p></div>
+    <div class="card now"><h3>2 · Juro (título provisorio)</h3><p class="small muted">De 1819 a enero de 1838. Abre con la misma vela, ahora en una mano adulta, y termina con los chasques que llevan la proclama.</p></div>
+    <div class="card"><h3>3 · Lo que se reclama</h3><p class="small muted">1838: abre con un chasque al galope y la carta interceptada.</p></div>
+    <div class="card"><h3>4 · El final</h3><p class="small muted">La guerra y Pago Largo.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">La idea</div><h2>No le faltaba coraje. Le faltaba ropa.</h2></div>
+  <div class="split">
+    <div class="card"><h3>El arco</h3><ul>
+      <li>Un muchacho pobre sube, grado por grado, sin dejar de ser pobre. Cuando la provincia lo elige, no tiene con qué vestirse para jurar.</li>
+      <li>El capítulo no celebra el ascenso: muestra lo que cuesta. Lo que gana (grados, confianza, un cargo) llega junto con lo que pierde (la madre, el jefe, la paga).</li>
+      <li>Pregunta del capítulo: <b>¿por qué Corrientes elige a un hombre que no tiene ni un traje?</b> La respuesta no la dice nadie: la muestran las monedas que devuelve, la vecina del entierro y el sastre que golpea la puerta.</li>
+    </ul></div>
+    <div class="card"><h3>Lo que pide la Brújula</h3><ul>
+      <li><b>Mostrar en lugar de explicar:</b> el tercio de los sueldos se cuenta con monedas que vuelven sobre la mesa, no con el discurso del tomo.</li>
+      <li><b>Corrientes como protagonista colectivo:</b> Sañudo, los oficiales, la vecina, el sastre, la Sala y la gente en las ventanas.</li>
+      <li><b>No idealizar:</b> Genaro habla poco, duda antes de aceptar y llega tarde a su propia jura.</li>
+      <li><b>El motivo de la levita:</b> la chaqueta raída del 16, la levita prestada del 21 y la misma levita gastada en el capítulo 3.</li>
+    </ul></div>
+    <div class="card"><h3>Enlaces con los otros capítulos</h3><ul>
+      <li><b>Con el 1:</b> abre con una mano adulta que enciende una vela ante el mismo nicho, con una cinta de luto en la manga. Las dos manos de la madre en la cara de su hijo, en el puerto, repiten su gesto del capítulo 1.</li>
+      <li><b>Con el 3:</b> cierra con chasques que galopan con la proclama. El capítulo 3 empieza con otro chasque al galope, que lleva la carta que van a interceptar.</li>
+      <li>El arca casi vacía del último despacho prepara la escasez del capítulo 3.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="estructuras">
+  <div class="sechead"><div class="eyebrow">Tres estructuras posibles</div><h2>Cómo contar diez años en siete minutos</h2></div>
+  <div class="dec" id="structs"></div>
+</section>
+
+<section id="cuadros">
+  <div class="sechead"><div class="eyebrow">Tono · nueve cuadros a lápiz</div><h2>Los momentos clave</h2>
+  <p class="lede">Mismo estilo que los storyboards de los capítulos 1 y 3. Tocá una imagen para verla grande. El primer cuadro todavía no reproduce las tres imágenes del nicho del capítulo 1: en el armado conviene usar el inserto del nicho de ese capítulo.</p></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="escaleta">
+  <div class="sechead"><div class="eyebrow">Escaleta · borrador 1 · estructura recomendada</div><h2>Capítulo 2 · Juro</h2>
+  <p class="lede">18 momentos en 6:55. Planos breves, pocos personajes, ningún texto legible en las imágenes y las fechas como placas en edición. La voz está estimada a un ritmo de narración pausada.</p></div>
+  <div class="legend"><span class="pill e-doc">Documentado</span><span class="pill e-cit">Citado sin cotejar</span><span class="pill e-int">Interpretación</span><span class="pill e-rec">Recreación</span><span class="pill e-fic">Personaje ficticio</span></div>
+  <p class="small muted">«Documentado» se usa para lo que confirma el dossier del proyecto, aunque esté fuera de los tomos; cada caso lo aclara. Sañudo, don Carlos y doña Carmen vienen del tomo 1: se marcan como recreación porque ninguna fuente los confirma.</p>
+  <div class="units" id="units"></div>
+</section>
+
+<section id="fichas">
+  <div class="sechead"><div class="eyebrow">Continuidad</div><h2>Fichas de personaje</h2>
+  <p class="lede">Dos fichas nuevas, porque hacían falta: Genaro joven y las hermanas adultas. Las demás se reutilizan de los capítulos 1 y 3. Atienza no tiene ficha (ver la decisión 7).</p></div>
+  <div class="fichas" id="fichaslist"></div>
+</section>
+
+<section id="diferencias">
+  <div class="sechead"><div class="eyebrow">Rigor</div><h2>Lo que dicen los tomos y lo que dicen las fuentes</h2>
+  <p class="lede">Los tomos son novela. El dossier reúne lo verificado fuera de ellos. Cuando difieren, la escaleta evita afirmar lo dudoso o lo marca.</p></div>
+  <div class="tbl wide"><table><thead><tr><th>Tema</th><th>Tomos</th><th>Dossier</th><th>En la escaleta</th></tr></thead><tbody id="diffs"></tbody></table></div>
+</section>
+
+<section id="decisiones">
+  <div class="sechead"><div class="eyebrow">Para vos</div><h2>Decisiones</h2>
+  <p class="lede">Tocá una opción y agregá una nota si querés. Se guarda en este navegador. La opción marcada como recomendada es la que usa la escaleta.</p></div>
+  <div class="banner">Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> <span id="copied" class="saved"></span></div>
+  <textarea id="fallback" hidden readonly style="min-height:200px"></textarea>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>Proyecto «El héroe olvidado» · Serie «La decisión de Genaro» · capítulo 2, propuesta 1 · fuentes: los dos tomos, contrastados con el dossier del proyecto.</footer>
+</div>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+const DATA={"U": [{"act": "I · La jura que no llega · Corrientes, 15 y 16 de enero de 1838"}, {"d": 20, "img": "k01", "plano": "Negro. Primer plano nocturno: una mano adulta, con una cinta negra de luto atada en la manga, enciende una vela ante el mismo nicho familiar del capítulo 1. Al borde del cuadro, el perfil de Genaro a los 33 años.", "acc": "La llama prende. Él se queda mirando las imágenes. El gesto repite el del chico al final del capítulo 1.", "voz": [], "son": "La misma nota sostenida con que termina el capítulo 1. La llama, grillos, el río a lo lejos.", "tr": "Corte", "ev": [["cit", "El nicho con Santa Ana, San Sebastián y San Lorenzo, en la nota del tomo 1, cap. 3."], ["cit", "La madre muere antes que Atienza: tomo 1, cap. 11. El dossier la fecha en noviembre de 1837."], ["int", "El raccord con el cierre del capítulo 1 es una creación de este capítulo."]], "n": 1, "t": "0:00–0:20"}, {"d": 30, "img": "k02", "plano": "Amanecer en la casa frente al río. Placa en edición: «Corrientes, 16 de enero de 1838». Sobre una silla, la única chaqueta que tiene: un uniforme gastado, con los codos lustrosos y un botón de menos. Las tres hermanas de luto la rodean.", "acc": "Bernarda pasa el dedo por el codo raído. Genaro, en mangas de camisa, mira el río y no se da vuelta.", "voz": [["BERNARDA", "Hoy es el día, Genaro."], ["MARGARITA", "Así no podés presentarte."], ["GENARO", "Es lo que tengo."], ["BERNARDA", "Eso es lo que van a ver."]], "son": "Campanas de la Matriz que llaman. Gallos. Ningún instrumento.", "tr": "Corte", "ev": [["doc", "La jura estaba fijada para el 16 de enero y se atrasó hasta el 21 porque no tenía ropa (dossier, a partir de la Legislatura de Corrientes, 2013; fuera de los tomos)."], ["rec", "Diálogo adaptado del tomo 1, cap. 12, donde las hermanas discuten con humor cómo se va a presentar."], ["int", "Que la única ropa sea el uniforme sale del tomo 1, cap. 12 («en traje o en mi uniforme de granadero»)."]], "n": 2, "t": "0:20–0:50"}, {"d": 25, "img": "k03", "plano": "La Sala de Representantes. Plano general desde el fondo: los diputados esperan en los bancos, la puerta doble cerrada, una silla vacía junto a la mesa. La franja de sol se corre por el piso.", "acc": "Elipsis de horas en el mismo plano. Un diputado consulta el reloj de bolsillo. Nadie entra.", "voz": [["NARRADOR", "Dieciséis de enero de 1838. La Sala esperaba al nuevo gobernador de Corrientes para tomarle juramento. Pasó la mañana. Pasó el mediodía. No llegó."], ["NARRADOR", "No le faltaba coraje. Le faltaba ropa."]], "son": "Tic de un reloj, moscas, murmullo que crece y se corta en seco.", "tr": "Raccord por la manga: el codo raído del uniforme pasa a la manga de un muchacho manchada de café.", "ev": [["doc", "La espera y la postergación (dossier, fuera de los tomos)."], ["rec", "Los diputados, el reloj y la silla vacía están escenificados."]], "n": 3, "t": "0:50–1:15"}, {"act": "II · Lo que se aprende · Corrientes y Buenos Aires, años veinte"}, {"d": 30, "plano": "El comercio de don Juan Antonio Sañudo. Genaro, de unos quince años, sirve café a una clienta y se lo derrama encima.", "acc": "Ella se levanta indignada. Sañudo la calma, se acerca al muchacho y le pone la mano en el hombro.", "voz": [["NARRADOR", "Años antes, el hijo de la viuda había salido a buscar trabajo para ayudar en su casa. Tenía quince años y nunca había servido una mesa."], ["SAÑUDO", "Sé quién fue tu padre. Y conozco a tu madre. Si querés, el puesto es tuyo."]], "son": "Loza, la calle, una risa contenida. Es el único momento liviano del capítulo.", "tr": "Corte", "ev": [["rec", "Escena del tomo 1, cap. 4 (el café sobre doña Carmen y la respuesta de Sañudo). Ninguna fuente del dossier la confirma."]], "n": 4, "t": "1:15–1:45"}, {"d": 35, "img": "k04", "plano": "El puerto de Corrientes, una mañana de otoño. Plano a dos, cerrado: la madre le toma la cara con las dos manos. Detrás, la sumaca, changadores con fardos y cueros, y las hermanas en la orilla.", "acc": "Él sube a bordo. Ella no saluda con la mano: se queda quieta hasta que la vela se achica.", "voz": [["NARRADOR", "A los diecisiete, su madre le dio lo que había ahorrado moneda por moneda: un pasaje a Buenos Aires, para que estudiara."], ["MARÍA PAULA", "Que Dios te haga bueno, mi hijo."]], "son": "Puerto: cuero, sogas, gritos de changadores. Entra la música por primera vez, apenas.", "tr": "Fundido", "ev": [["rec", "Despedida y frase de la madre, del tomo 1, cap. 5 (a los 17 años, en otoño, con lo que la madre ahorró)."], ["int", "Las dos manos en la cara repiten el gesto de la madre en el capítulo 1."]], "n": 5, "t": "1:45–2:20"}, {"d": 20, "plano": "Buenos Aires, de noche. Una mesa con libros de matemática, un compás y curvas de tiro dibujadas, sin texto legible.", "acc": "La mano de Genaro traza una parábola. Sopla la vela.", "voz": [["NARRADOR", "Estudió matemática. Con la matemática se calcula adónde cae una bala de cañón."]], "son": "Campanas de una ciudad más grande. La pluma.", "tr": "Corte", "ev": [["rec", "El tomo 1, cap. 6, dice que se formó en matemática para la artillería. No precisa dónde ni con quién."]], "n": 6, "t": "2:20–2:40"}, {"d": 25, "plano": "El mismo puerto, años después. La madre, más vieja, busca entre la gente. Genaro baja: ya es un hombre. Entrega libros a sus hermanas.", "acc": "La madre lo mira de arriba abajo antes de abrazarlo.", "voz": [["MARÍA PAULA", "¿Y? ¿Dios te hizo bueno?"], ["GENARO", "Eso intento, mamá."], ["NARRADOR", "Volvió con libros para sus hermanas y una idea: servir en la artillería de su provincia."]], "son": "El mismo ambiente de puerto que en la despedida.", "tr": "Corte", "ev": [["rec", "Reencuentro del tomo 1, cap. 6, que lo fecha a principios de 1826, a los 21 años."], ["doc", "El dossier ubica el regreso hacia 1823. Por eso el momento va sin placa de año (ver la decisión 5)."]], "n": 7, "t": "2:40–3:05"}, {"act": "III · Al servicio · de 1826 a 1834"}, {"d": 20, "plano": "El despacho del gobernador Pedro Ferré, con doce años menos que en el capítulo 3. Le da la mano.", "acc": "Ferré firma el nombramiento y se lo entrega sin ceremonia.", "voz": [["FERRÉ", "Alférez de artillería, a las órdenes del capitán Atienza. Doce pesos por mes."], ["GENARO", "No lo voy a defraudar, señor gobernador."]], "son": "Pluma, papel, la calle.", "tr": "Corte", "ev": [["doc", "Alférez en 1826 con 12 pesos mensuales (dossier). Coincide con el tomo 1, cap. 7."], ["rec", "El diálogo es del tomo 1, cap. 7, abreviado."]], "n": 8, "t": "3:05–3:25"}, {"d": 25, "img": "k05", "plano": "Campo abierto del sur de Corrientes. Genaro, de alférez, junto a un cañón de campaña, con el brazo en alto. Humo. A lo lejos, una línea de jinetes que se desarma hacia el monte.", "acc": "Baja el brazo. Disparo. Después, ayuda a cargar a un herido.", "voz": [["CAPITÁN", "¡Alférez, el flanco izquierdo es suyo!"], ["GENARO", "¡Fuego!"], ["NARRADOR", "Tenía veintitrés años. Fue su primer combate, y la primera vez que mandó a otros hombres bajo fuego."]], "son": "Cañonazo sordo, zumbido en los oídos, cascos que se alejan.", "tr": "Corte", "ev": [["doc", "Combate en 1827 (dossier)."], ["cit", "Tomo 1, cap. 8: contra fuerzas de Félix Aguirre y José Gabriel Casco, con dispersión hacia los montes de Mocoretá. Las cifras de bajas del tomo no están cotejadas y no se usan."], ["rec", "Sin sangre ni impactos en cuadro."]], "n": 9, "t": "3:25–3:50"}, {"d": 35, "img": "k06", "plano": "Un cuartel de techo bajo, de noche, en 1828. Sobre la mesa del pagador, pilas chicas de monedas y un libro abierto sin texto legible.", "acc": "Genaro empuja un tercio de sus monedas de vuelta hacia el pagador. Atienza lo imita. Después, uno por uno, los demás. Nadie sonríe.", "voz": [["NARRADOR", "Corrientes pagaba la defensa de sus fronteras con lo que no tenía."], ["GENARO", "Propongo ceder un tercio de nuestros sueldos. Yo primero."], ["ATIENZA", "Anótame, Genaro."], ["OFICIAL", "Y a mí."], ["OTRO OFICIAL", "A mí también."]], "son": "Monedas sobre la madera, una tras otra, que marcan el ritmo. La música crece con ellas.", "tr": "Corte", "ev": [["cit", "Tomo 1, cap. 9: la cesión voluntaria de un tercio de los sueldos y la nota de Atienza al gobernador del 17 de marzo de 1828. Hay que cotejar el documento."], ["rec", "La escena, sin el discurso largo del tomo: se cuenta con las monedas."]], "n": 10, "t": "3:50–4:25"}, {"d": 20, "plano": "Elipsis por el uniforme: la misma chaqueta colgada de un clavo cambia de insignias entre cortes de estación. Por la ventana, la frontera, la lluvia, el sol.", "acc": "La chaqueta se va gastando. La casa de fondo es siempre la misma.", "voz": [["NARRADOR", "Teniente. Capitán. Sargento mayor de Granaderos. Teniente coronel. Los grados subían. La paga seguía siendo poca. Y la casa, la de siempre."]], "son": "Clarín lejano, cascos, lluvia, chicharras.", "tr": "Corte", "ev": [["doc", "Teniente en 1828, capitán en 1829, sargento mayor de Granaderos en 1831 y teniente coronel el 17/11/1833 (dossier). Los tomos solo nombran el ascenso a teniente y el «uniforme de granadero»."], ["int", "Que siguiera pobre se infiere de la jura postergada por falta de ropa."]], "n": 11, "t": "4:25–4:45"}, {"d": 25, "plano": "Noche del 12 de agosto de 1834. Un estudio con pocas velas, seis o siete hombres alrededor de una mesa, copas. Llega Pedro Ferré.", "acc": "Discuten el nombre. Genaro habla poco y en voz baja. Levantan las copas. Ningún símbolo masónico a la vista.", "voz": [["NARRADOR", "En 1834, con Ferré y otros amigos, fundó una logia. Discutían cómo llamarla."], ["GENARO", "Lo que más nos falta es unidad. Propongo que se llame Constante Unión."], ["TODOS", "Por la Constante Unión."]], "son": "Pescado a la parrilla en el patio, copas, grillos.", "tr": "Corte a las campanas que doblan", "ev": [["rec", "Escena del tomo 1, cap. 10, muy abreviada."], ["int", "Fecha de la tradición masónica; los documentos originales se perdieron (dossier)."], ["int", "La carta patente del Gran Oriente del Uruguay que cita el tomo es posterior (esa obediencia es de 1854 a 1856): no se menciona."]], "n": 12, "t": "4:45–5:10"}, {"act": "IV · Lo que se pierde · noviembre y diciembre de 1837"}, {"d": 25, "img": "k07", "plano": "El cementerio de La Cruz, cielo plomizo. Un entierro chico: Genaro y sus hermanas junto a una tumba recién cubierta. Una vecina descalza deja flores silvestres. Detrás, vecinos pobres con el sombrero en la mano.", "acc": "Genaro se ata una cinta negra en la manga: la misma de la primera imagen del capítulo.", "voz": [["VECINA", "Su madre ayudó a mis hijos a ir a la escuela, señor Genaro."], ["NARRADOR", "En noviembre de 1837 murió María Paula Camelo, la viuda que había peleado por cada cosa de esa casa."]], "son": "Viento, un pájaro, la pala.", "tr": "Corte", "ev": [["cit", "El entierro en La Cruz y la vecina, en el tomo 1, cap. 11."], ["doc", "La madre muere en noviembre de 1837 (dossier)."]], "n": 13, "t": "5:10–5:35"}, {"d": 20, "plano": "Las campanas vuelven a doblar. Un mensajero en la puerta de la casa. Después, la Sala: los diputados ya no miran la puerta; lo miran a él.", "acc": "Genaro tarda en contestar. Asiente.", "voz": [["NARRADOR", "Menos de un mes después murió el gobernador Rafael Atienza. La Sala buscó a alguien de confianza y lo eligió a él."], ["DIPUTADO", "Corrientes lo necesita, coronel."], ["GENARO", "Lo haré. Por ella y por Corrientes."]], "son": "Campanas, pasos, el murmullo de la Sala que se apaga.", "tr": "Corte de vuelta a 1838", "ev": [["doc", "Atienza muere el 2/12/1837; Genaro es gobernador provisorio en diciembre de 1837 (dossier; la jura provisoria sería el 14/12)."], ["cit", "«Menos de un mes después», en el tomo 1, cap. 11."], ["rec", "Diálogo adaptado del tomo 1, cap. 11 (el «consejero» pasa a ser un diputado sin nombre)."]], "n": 14, "t": "5:35–5:55"}, {"act": "V · Juro · 21 de enero de 1838"}, {"d": 15, "plano": "Vuelta a la casa frente al río. Golpean la puerta: don Carlos, el sastre, con una levita oscura doblada sobre el brazo.", "acc": "Genaro se la prueba: le queda un poco grande de hombros. Bernarda le cose el botón que falta.", "voz": [["DON CARLOS", "Me enteré de su apuro. Pruébesela."], ["BERNARDA", "Ahora sí."]], "son": "La aguja, el río.", "tr": "Corte", "ev": [["rec", "Don Carlos y el traje regalado son del tomo 1, cap. 12."], ["doc", "Qué ropa usó realmente para jurar no se sabe (dossier y vestuario)."], ["int", "Esa levita es la misma que lleva, ya gastada, en el capítulo 3."]], "n": 15, "t": "5:55–6:10"}, {"d": 15, "img": "k08", "plano": "Placa en edición: «21 de enero de 1838». La Sala llena. Genaro, con la levita prestada y la cinta negra, levanta la mano derecha ante el presidente del Congreso. Por las ventanas abiertas mira la gente de la plaza.", "acc": "No hay discurso. Jura y se va.", "voz": [["NARRADOR", "Veintiuno de enero de 1838. Cinco días tarde."], ["BEDOYA", "¿Juráis proteger la libertad, la independencia y la seguridad de la provincia?"], ["GENARO", "Sí, juro."]], "son": "Silencio de sala llena. Una tos. Afuera, un caballo.", "tr": "Corte", "ev": [["cit", "Tomo 1, cap. 13: jura ante Ángel Mariano Bedoya, sin discurso. El tomo la fecha el 21/1/1837: el año es un error."], ["doc", "Jura el 21/1/1838, a los 33 años (dossier)."], ["rec", "La fórmula del juramento está escrita para la escena a partir del resumen del tomo."]], "n": 16, "t": "6:10–6:25"}, {"d": 10, "plano": "El despacho de gobierno, de noche. Cuelga la levita en el respaldo de la silla, con cuidado. Sobre la mesa, el arca de la tesorería, abierta y casi vacía.", "acc": "Se sienta. Mira el arca. No dice nada.", "voz": [], "son": "Silencio. El río.", "tr": "Corte al amanecer", "ev": [["int", "Prepara la escasez del capítulo 3. El arca casi vacía es una imagen, no un dato de enero de 1838."]], "n": 17, "t": "6:25–6:35"}, {"d": 20, "img": "k09", "plano": "Amanecer sobre la barranca. En la puerta de una imprenta, un hombre entrega una hoja doblada a un chasque, que la guarda en la alforja. Más allá, otros tres chasques galopan en direcciones distintas, hacia toda la provincia.", "acc": "Los jinetes se pierden en el horizonte. Placa en edición: «Continuará · 3 · Lo que se reclama».", "voz": [["GENARO", "Acepté porque no podía rechazar ningún sacrificio. Seamos una única familia, unida por lazos de amistad y fraternidad."], ["NARRADOR", "El hijo de la viuda gobernaba una provincia tan pobre como él."]], "son": "La música por delante, por primera vez a pleno. Galope que se aleja.", "tr": "Fin. El capítulo 3 abre con otro chasque al galope.", "ev": [["cit", "Frases de la proclama, en el tomo 1, cap. 13. Falta cotejarlas con el texto original."], ["int", "El chasque que lleva la proclama rima con el que lleva la carta interceptada al comienzo del capítulo 3."]], "n": 18, "t": "6:35–6:55"}], "S": [{"id": "jura", "rec": true, "t": "La jura que no llega", "s": "Abrir el 16 de enero de 1838, con la jura postergada por falta de ropa, y volver atrás pasando de un objeto a otro hasta llegar al 21.", "pro": ["Desde el primer minuto hay una pregunta que tira de todo el capítulo: ¿por qué no se presenta?", "El dato más sorprendente del ascenso está documentado: no tenía con qué vestirse.", "La pobreza funciona como suspenso, no como queja. Es el motivo de la levita que pide la Brújula.", "Abre con la vela ante el nicho, que es el cierre del capítulo 1, y termina con chasques al galope, que es el comienzo del capítulo 3."], "con": ["Es el tercer capítulo seguido con un salto en el tiempo. Lo atenúa que aquí el presente es breve y el pasado avanza en orden.", "Necesita placas de fecha claras para no perder al público escolar.", "Diez años en siete minutos obligan a elegir: quedan afuera Rivera y la frontera con el Paraguay."]}, {"id": "lineal", "t": "Lineal: del café a la jura", "s": "Contarlo en orden, desde el comercio de Sañudo hasta la proclama, con placas de año.", "pro": ["Es la más clara para un público escolar.", "Sigue directo después del chico del capítulo 1, sin ningún salto."], "con": ["Corre el riesgo de parecer un resumen biográfico: un logro detrás de otro.", "Arranca en un comercio, sin tensión, y la anécdota del traje llega recién al final, cuando ya no sorprende.", "Pide más narrador para explicar cada salto."]}, {"id": "objetos", "t": "Elipsis por objetos, casi sin voz", "s": "Lineal, pero cada salto se cuenta con un objeto que pasa de mano en mano: la vela, la taza, los libros, el cañón, las monedas, la copa, la cinta negra y la levita.", "pro": ["Es la más cinematográfica y se adapta bien a cuadros fijos.", "La música manda y el narrador casi desaparece."], "con": ["No llega al 40 o 50 % de voz que se pidió para la serie.", "Los ascensos, las fechas y quién es quién quedan confusos.", "Tiene poca tensión: no hay ninguna pregunta que resolver."]}], "D": [{"id": "estructura", "q": "¿Qué estructura usamos para el capítulo 2?", "o": [["jura", "La jura que no llega: abre el 16/1/1838 y vuelve atrás", "La escaleta de esta página está escrita así.", true], ["lineal", "Lineal, del café a la jura", "Más clara, menos tensión."], ["objetos", "Elipsis por objetos, casi sin voz", "Más poética; no cumple el porcentaje de voz."]]}, {"id": "traje", "q": "¿Quién le da la ropa para jurar?", "o": [["carlos", "Don Carlos, el sastre del tomo 1, marcado como recreación", "Es la comunidad la que viste a su gobernador. Encaja con la Brújula.", true], ["hermanas", "Las hermanas le arreglan un saco viejo del padre", "Más íntimo, pero es invención y contradice al tomo."], ["nadie", "No se explica: aparece vestido el día 21", "Es lo más fiel a lo documentado, pero pierde la escena."]]}, {"id": "ropa16", "q": "¿Qué tiene puesto, o qué ropa se ve, el 16 de enero?", "o": [["uniforme", "Su uniforme gastado, con los codos lustrosos", "Sale del tomo 1 («mi uniforme de granadero») y hace visible el problema.", true], ["levita", "Una levita raída de civil", "Más fácil de leer como pobreza, pero se confunde con la levita del día 21."], ["nada", "No se ve la ropa: solo las caras de las hermanas", "Más sugerente, pero el espectador no entiende el problema."]]}, {"id": "logia", "q": "¿Incluimos la fundación de la logia (12/8/1834)?", "o": [["breve", "Sí, 25 segundos, sin símbolos: el nombre «Constante Unión» y el brindis", "Siembra la idea de unión y Constitución que paga en los capítulos 3 y 4.", true], ["no", "No: solo una mención del narrador", "Gana tiempo y evita un hecho que es tradición, no documento."], ["larga", "Sí, como en el tomo, con el discurso de Genaro", "Fiel al tomo, pero es exposición pura y rompe el ritmo."]]}, {"id": "regreso", "q": "¿Cómo fechamos el regreso de Buenos Aires?", "o": [["sinfecha", "Sin placa de año: «años después»", "Evita elegir entre el tomo (1826) y el dossier (1823).", true], ["1826", "1826, como el tomo 1", "Coincide con el libro, pero probablemente es un error."], ["1823", "1823, como el dossier", "Más probable, pero contradice al tomo."]]}, {"id": "rivera", "q": "¿Qué hacemos con la frontera del Paraguay (1832-1833) y la campaña con Rivera (1836)?", "o": [["fuera", "Quedan afuera", "No están en los tomos y la regla vigente es usar solo los tomos.", true], ["mencion", "Una línea del narrador en la elipsis de los ascensos", "Completa la carrera sin escena nueva; hay que autorizar la fuente."], ["escena", "Una escena breve de Rivera en 1836", "Prepara la alianza del capítulo 4, pero suma tiempo y una fuente externa."]]}, {"id": "atienza", "q": "¿Cómo trabajamos a Atienza?", "o": [["sinficha", "Con rostro en la escena de las monedas, sin ficha por ahora", "Aparece una sola vez; si vuelve, se hace la ficha.", true], ["ficha", "Hacer ya su ficha a lápiz", "Más continuidad, 2 créditos más."], ["espaldas", "Solo de espaldas o fuera de foco", "Evita inventarle una cara, pero le quita peso a su muerte."]]}, {"id": "cierre", "q": "¿Cómo termina el capítulo 2?", "o": [["chasques", "Los chasques salen con la proclama hacia toda la provincia", "Es la provincia que lo escucha, y empalma con el chasque que abre el capítulo 3.", true], ["arca", "Él solo, de noche, frente al arca casi vacía", "Más íntimo y más amargo; adelanta el tema del capítulo 3."], ["plaza", "La plaza después de la jura, la gente que se dispersa", "Fiel al tomo 1, cap. 13, pero es un final menos fuerte."]]}, {"id": "voz", "q": "¿Cuánta voz lleva?", "o": [["40", "Alrededor del 40 %, como está la escaleta", "Dentro de lo pedido para la serie, con la música por delante.", true], ["25", "Menos voz, alrededor del 25 %", "Más música e imagen; las fechas se apoyan en placas."], ["50", "Más narrador, alrededor del 50 %", "Más didáctico; riesgo de explicar en lugar de mostrar."]]}, {"id": "cafe", "q": "¿Dejamos la escena del café derramado?", "o": [["si", "Sí: es el único momento liviano y presenta a la comunidad", "Treinta segundos de respiro antes del puerto.", true], ["no", "No: arrancar el pasado directamente en el puerto", "Gana tiempo para el combate o las monedas."], ["mencion", "Solo una imagen, sin diálogo", "Conserva el respiro en diez segundos."]]}], "DIFFS": [["Año de nacimiento", "Tomo 1, introducción: 1801. Las edades que da el mismo tomo apuntan a 1804.", "19/9/1804 (varias fuentes); 1801 en otras.", "No se dice el año. Las edades del capítulo siguen 1804."], ["Partida a Buenos Aires", "Tomo 1, cap. 5: a los 17 años, en otoño, con lo que ahorró la madre.", "Sin fecha.", "A los 17, sin año."], ["Regreso", "Tomo 1, cap. 6: principios de 1826, a los 21.", "Hacia 1823 (Legislatura 2013).", "«Años después», sin placa (decisión 5)."], ["Alférez", "Tomo 1, cap. 7: lo nombra Ferré, 12 pesos por mes, bajo Atienza y Virasoro.", "Alférez en 1826 con 12 pesos.", "Coinciden."], ["Primer combate", "Tomo 1, cap. 8: a los 23, contra Aguirre y Casco; cifras de bajas.", "Combate en 1827.", "Se usa sin las cifras, que no están cotejadas."], ["Los sueldos", "Tomo 1, cap. 9: 17/3/1828, «teniente de 24 años».", "Teniente en 1828; con 1804 tendría 23.", "Sin decir la edad."], ["Ascensos", "Los tomos no nombran capitán, sargento mayor ni teniente coronel; solo el «uniforme de granadero».", "Capitán 1829, sargento mayor de Granaderos 1831, teniente coronel 17/11/1833.", "Una línea del narrador en la elipsis del uniforme. Es dato externo a los tomos."], ["Frontera con el Paraguay", "No aparece.", "1832-1833.", "Afuera (decisión 6)."], ["Logia Constante Unión", "Tomo 1, cap. 10: 12/8/1834, «próximo a cumplir 31», carta patente del Gran Oriente del Uruguay.", "Fecha de tradición, sin documentos; esa obediencia uruguaya es de 1854-1856; con 1804 cumplía 30.", "Escena breve sin la carta patente (decisión 4)."], ["Rivera, 1836", "No aparece.", "Pelea con Rivera contra Oribe; derrota de Carpintería.", "Afuera (decisión 6)."], ["Muerte de la madre", "Tomo 1, cap. 11: sin fecha, entierro en La Cruz.", "Noviembre de 1837.", "Coinciden."], ["Muerte de Atienza", "Tomo 1, cap. 11: «menos de un mes después».", "2/12/1837.", "Coinciden."], ["Cómo lo eligen", "Tomo 1, cap. 11: un «consejero» le pide que acepte.", "Gobernador provisorio en diciembre de 1837 (2, 12 o 14/12 según la fuente); el Congreso lo ratifica el 15/1/1838.", "Un diputado sin nombre; sin fecha exacta en pantalla."], ["El traje", "Tomo 1, cap. 12: don Carlos, sastre, le regala un traje; jura «dos días después».", "Debía jurar el 16/1/1838 y juró el 21 porque no tenía ropa. Qué se puso, no se sabe.", "Se usan las dos fechas documentadas y don Carlos como recreación (decisión 2)."], ["La jura", "Tomo 1, cap. 13: 21/1/1837, a los 32, ante Ángel Mariano Bedoya, sin discurso.", "21/1/1838, a los 33.", "21/1/1838. El año del tomo es un error."], ["La proclama", "Tomo 1, cap. 13: cita varios pasajes.", "Sin cotejar con el original.", "Dos frases, marcadas como cita sin cotejar."], ["Pelo y ojos", "Tomo 1, cap. 6: rubio, ojos azules, «esbelto y atlético» a los 21.", "Ojos claros probables; rubio sin confirmar; el retrato lo muestra castaño.", "Fichas con pelo castaño claro y ojos muy claros, como las anteriores."], ["Tomo 2", "Solo recuerda que fue «el hijo de la viuda», estudiante y dependiente, y que asumió «el gobierno de una provincia pobre pero digna».", "—", "No agrega hechos del ascenso. Confirma el apodo y el tono."]], "FICHAS": [["img/ficha_genaro_joven.jpg", "Genaro a los 21 (nueva)", "Del puerto al primer combate. Hecha a partir de la ficha adulta del capítulo 1."], ["img/ficha_hermanas_1838.jpg", "Bernarda, Bárbara y Margarita en 1838 (nueva)", "De luto, con talle natural de fines de los años treinta, no el talle imperio de 1811."], ["../storyboard-cap2-lapiz/img/f_genaro.jpg", "Genaro a los 33, de civil (capítulo 3)", "Se reutiliza para 1837 y 1838."], ["../storyboard-flashback/img/ficha_madre.jpg", "María Paula (capítulo 1)", "Se reutiliza envejecida en el puerto."], ["../storyboard-cap2-lapiz/img/f_ferre.jpg", "Pedro Ferré (capítulo 3)", "En 1826 tiene 38: hay que rejuvenecerlo doce años."]], "KEYS": {"k01": "La vela ante el nicho, 1838", "k02": "La única chaqueta", "k03": "La Sala espera", "k04": "«Que Dios te haga bueno»", "k05": "El primer combate", "k06": "Un tercio de los sueldos", "k07": "El entierro de la madre", "k08": "Juro", "k09": "La proclama sale a la provincia"}};
+const {U,S,D,DIFFS,FICHAS,KEYS}=DATA;
+const EV={doc:"Documentado",cit:"Citado sin cotejar",int:"Interpretación",rec:"Recreación",fic:"Personaje ficticio"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pills=ev=>ev.map(([k,s])=>`<div class="ev"><span class="pill e-${k}">${EV[k]}</span><span class="src">${esc(s)}</span></div>`).join("");
+const fig=(k,cap)=>`<figure class="frame"><img loading="lazy" src="img/${k}.jpg" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`;
+
+document.getElementById("structs").innerHTML=S.map((s,i)=>`<article class="struct${s.rec?" rec":""}">
+ <div class="dtop"><h3>${i+1}. ${esc(s.t)}${s.rec?'<span class="rec">Recomendada</span>':""}</h3></div>
+ <p style="margin:0">${esc(s.s)}</p>
+ <div class="pc"><div><h4>A favor</h4><ul>${s.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Riesgos</h4><ul>${s.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></article>`).join("");
+
+document.getElementById("gallery").innerHTML=U.filter(u=>u.img).map(u=>fig(u.img,`${u.n} · ${KEYS[u.img]} (${u.t})`)).join("");
+
+document.getElementById("units").innerHTML=U.map(u=>{if(u.act)return `<div class="act">${esc(u.act)}</div>`;return `<article class="unit"><div class="tc"><span class="n">${u.n}</span>${u.t}</div><div class="ubody">
+ ${u.img?fig(u.img,KEYS[u.img]):""}
+ <div class="row"><span class="k">Plano</span><span>${esc(u.plano)}</span></div>
+ <div class="row"><span class="k">Acción</span><span>${esc(u.acc)}</span></div>
+ <div class="row"><span class="k">Voz</span><div class="voice">${u.voz.length?u.voz.map(([w,l])=>`<p><span class="who">${esc(w)}</span>«${esc(l)}»</p>`).join(""):'<p class="muted">Sin voz</p>'}</div></div>
+ <div class="row"><span class="k">Sonido</span><span class="muted">${esc(u.son)}</span></div>
+ <div class="row"><span class="k">Transición</span><span class="muted">${esc(u.tr)}</span></div>${pills(u.ev)}</div></article>`}).join("");
+
+document.getElementById("fichaslist").innerHTML=FICHAS.map(([src,t,d])=>`<figure class="frame card"><img loading="lazy" src="${src}" alt="${esc(t)}"><figcaption><b>${esc(t)}</b><br>${esc(d)}</figcaption></figure>`).join("");
+document.getElementById("diffs").innerHTML=DIFFS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">${esc(c)}</th>`).join("")}</tr>`).join("");
+
+const zoom=document.getElementById("zoom");
+document.addEventListener("click",e=>{const im=e.target.closest(".frame img");if(im){zoom.querySelector("img").src=im.src;zoom.showModal();return}if(e.target.closest("#zoom"))zoom.close()});
+
+const KEY="beron-cap2-gobernador-v1";const state={};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const decEl=document.getElementById("dec");
+function renderDec(){
+ decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;return `<article class="d${done?" done":""}" data-id="${d.id}">
+ <div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div>
+ <div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${s.opcion===v}"><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div>
+ <label class="small muted" for="n-${d.id}">Nota (opcional)</label>
+ <textarea id="n-${d.id}" placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea>
+ <div class="nrow"><button type="button" data-save="${d.id}">Guardar nota</button><span class="saved" id="s-${d.id}"></span></div></article>`}).join("");
+ const c=D.filter(d=>state[d.id]&&state[d.id].opcion).length;
+ document.getElementById("deccount").textContent=c?`${c} de ${D.length} decididas`:`${D.length} pendientes`;
+}
+function save(id,patch){state[id]=Object.assign({},state[id],patch);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar"}
+decEl.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;save(id,{opcion:o.dataset.v,nota:document.getElementById("n-"+id).value});return}
+ const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value})}});
+function resumen(){return "Decisiones · capítulo 2, cómo Genaro llega a gobernador\n\n"+D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado. Pegalo en el chat."}catch(e){const f=document.getElementById("fallback");f.value=t;f.hidden=false;f.select();c.textContent="Copiá el texto de abajo."}});
+renderDec();
+</script>
+</body>
+</html>

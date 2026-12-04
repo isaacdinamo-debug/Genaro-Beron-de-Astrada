@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capítulo 2 · Gobernador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+/*BASECSS*/
+<style>
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.act{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--celeste);margin-top:18px}
+.frame{margin:0;display:grid;gap:6px}
+.frame img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:zoom-in}
+.frame figcaption{font-size:13.5px;color:var(--muted)}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.series .card.now{border-color:var(--river);box-shadow:inset 0 3px 0 var(--river)}
+.struct{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:12px;min-width:0}
+.struct.rec{border-color:var(--river);box-shadow:inset 3px 0 0 var(--river)}
+.struct .pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.struct h4{margin:0;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.struct ul{margin:4px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.fichas img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#fff}
+.ubody .frame{max-width:680px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog img{max-width:96vw;max-height:90vh;display:block}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Serie General · La decisión de Genaro · propuesta del 4/12/2026</div>
+  <div class="ribbon" aria-hidden="true"></div>
+  <h1>Juro<br><i>capítulo 2 · título provisorio</i></h1>
+  <p class="lede">Cómo el hijo de la viuda llega a gobernar Corrientes sin dejar de ser pobre. Es una propuesta para discutir, no un guion cerrado: primero la idea, tres estructuras posibles, la escaleta de la que recomiendo y nueve cuadros a lápiz para ver el tono. Lo que marques en las decisiones queda guardado en este navegador y lo podés copiar para pegármelo en el chat.</p>
+  <div class="status">
+    <div><b>ESTRUCTURA</b><span>La jura que no llega: abre el 16/1/1838 y vuelve atrás</span></div>
+    <div><b>DURACIÓN</b><span>__NUNITS__ momentos · __TOTAL__</span></div>
+    <div><b>VOZ</b><span>Unos __VOICES__ de voz: __VOICE__ del tiempo</span></div>
+    <div><b>DECISIONES</b><span id="deccount">__NDEC__ pendientes</span></div>
+  </div>
+  <div class="jump"><a class="btn" href="#decisiones">Tomar decisiones</a><a class="btn ghost" href="#escaleta">Leer la escaleta</a><a class="btn ghost" href="#diferencias">Tomos y fuentes</a></div>
+</header>
+
+<section>
+  <div class="sechead"><div class="eyebrow">La serie en cuatro capítulos</div><h2>Dónde entra este capítulo</h2></div>
+  <div class="series">
+    <div class="card"><h3>1 · El hijo de la viuda</h3><p class="small muted">Pago Largo y la infancia, hacia 1811. Termina con el chico que enciende una vela ante San Sebastián.</p></div>
+    <div class="card now"><h3>2 · Juro (título provisorio)</h3><p class="small muted">De 1819 a enero de 1838. Abre con la misma vela, ahora en una mano adulta, y termina con los chasques que llevan la proclama.</p></div>
+    <div class="card"><h3>3 · Lo que se reclama</h3><p class="small muted">1838: abre con un chasque al galope y la carta interceptada.</p></div>
+    <div class="card"><h3>4 · El final</h3><p class="small muted">La guerra y Pago Largo.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><div class="eyebrow">La idea</div><h2>No le faltaba coraje. Le faltaba ropa.</h2></div>
+  <div class="split">
+    <div class="card"><h3>El arco</h3><ul>
+      <li>Un muchacho pobre sube, grado por grado, sin dejar de ser pobre. Cuando la provincia lo elige, no tiene con qué vestirse para jurar.</li>
+      <li>El capítulo no celebra el ascenso: muestra lo que cuesta. Lo que gana (grados, confianza, un cargo) llega junto con lo que pierde (la madre, el jefe, la paga).</li>
+      <li>Pregunta del capítulo: <b>¿por qué Corrientes elige a un hombre que no tiene ni un traje?</b> La respuesta no la dice nadie: la muestran las monedas que devuelve, la vecina del entierro y el sastre que golpea la puerta.</li>
+    </ul></div>
+    <div class="card"><h3>Lo que pide la Brújula</h3><ul>
+      <li><b>Mostrar en lugar de explicar:</b> el tercio de los sueldos se cuenta con monedas que vuelven sobre la mesa, no con el discurso del tomo.</li>
+      <li><b>Corrientes como protagonista colectivo:</b> Sañudo, los oficiales, la vecina, el sastre, la Sala y la gente en las ventanas.</li>
+      <li><b>No idealizar:</b> Genaro habla poco, duda antes de aceptar y llega tarde a su propia jura.</li>
+      <li><b>El motivo de la levita:</b> la chaqueta raída del 16, la levita prestada del 21 y la misma levita gastada en el capítulo 3.</li>
+    </ul></div>
+    <div class="card"><h3>Enlaces con los otros capítulos</h3><ul>
+      <li><b>Con el 1:</b> abre con una mano adulta que enciende una vela ante el mismo nicho, con una cinta de luto en la manga. Las dos manos de la madre en la cara de su hijo, en el puerto, repiten su gesto del capítulo 1.</li>
+      <li><b>Con el 3:</b> cierra con chasques que galopan con la proclama. El capítulo 3 empieza con otro chasque al galope, que lleva la carta que van a interceptar.</li>
+      <li>El arca casi vacía del último despacho prepara la escasez del capítulo 3.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="estructuras">
+  <div class="sechead"><div class="eyebrow">Tres estructuras posibles</div><h2>Cómo contar diez años en siete minutos</h2></div>
+  <div class="dec" id="structs"></div>
+</section>
+
+<section id="cuadros">
+  <div class="sechead"><div class="eyebrow">Tono · nueve cuadros a lápiz</div><h2>Los momentos clave</h2>
+  <p class="lede">Mismo estilo que los storyboards de los capítulos 1 y 3. Tocá una imagen para verla grande. El primer cuadro todavía no reproduce las tres imágenes del nicho del capítulo 1: en el armado conviene usar el inserto del nicho de ese capítulo.</p></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="escaleta">
+  <div class="sechead"><div class="eyebrow">Escaleta · borrador 1 · estructura recomendada</div><h2>Capítulo 2 · Juro</h2>
+  <p class="lede">__NUNITS__ momentos en __TOTAL__. Planos breves, pocos personajes, ningún texto legible en las imágenes y las fechas como placas en edición. La voz está estimada a un ritmo de narración pausada.</p></div>
+  <div class="legend"><span class="pill e-doc">Documentado</span><span class="pill e-cit">Citado sin cotejar</span><span class="pill e-int">Interpretación</span><span class="pill e-rec">Recreación</span><span class="pill e-fic">Personaje ficticio</span></div>
+  <p class="small muted">«Documentado» se usa para lo que confirma el dossier del proyecto, aunque esté fuera de los tomos; cada caso lo aclara. Sañudo, don Carlos y doña Carmen vienen del tomo 1: se marcan como recreación porque ninguna fuente los confirma.</p>
+  <div class="units" id="units"></div>
+</section>
+
+<section id="fichas">
+  <div class="sechead"><div class="eyebrow">Continuidad</div><h2>Fichas de personaje</h2>
+  <p class="lede">Dos fichas nuevas, porque hacían falta: Genaro joven y las hermanas adultas. Las demás se reutilizan de los capítulos 1 y 3. Atienza no tiene ficha (ver la decisión 7).</p></div>
+  <div class="fichas" id="fichaslist"></div>
+</section>
+
+<section id="diferencias">
+  <div class="sechead"><div class="eyebrow">Rigor</div><h2>Lo que dicen los tomos y lo que dicen las fuentes</h2>
+  <p class="lede">Los tomos son novela. El dossier reúne lo verificado fuera de ellos. Cuando difieren, la escaleta evita afirmar lo dudoso o lo marca.</p></div>
+  <div class="tbl wide"><table><thead><tr><th>Tema</th><th>Tomos</th><th>Dossier</th><th>En la escaleta</th></tr></thead><tbody id="diffs"></tbody></table></div>
+</section>
+
+<section id="decisiones">
+  <div class="sechead"><div class="eyebrow">Para vos</div><h2>Decisiones</h2>
+  <p class="lede">Tocá una opción y agregá una nota si querés. Se guarda en este navegador. La opción marcada como recomendada es la que usa la escaleta.</p></div>
+  <div class="banner">Cuando termines, tocá <button type="button" id="copy" class="btn" style="padding:6px 12px;font-size:14px">Copiar mis decisiones</button> <span id="copied" class="saved"></span></div>
+  <textarea id="fallback" hidden readonly style="min-height:200px"></textarea>
+  <div class="dec" id="dec"></div>
+</section>
+
+<footer>Proyecto «El héroe olvidado» · Serie «La decisión de Genaro» · capítulo 2, propuesta 1 · fuentes: los dos tomos, contrastados con el dossier del proyecto.</footer>
+</div>
+
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+const DATA=__DATA__;
+const {U,S,D,DIFFS,FICHAS,KEYS}=DATA;
+const EV={doc:"Documentado",cit:"Citado sin cotejar",int:"Interpretación",rec:"Recreación",fic:"Personaje ficticio"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pills=ev=>ev.map(([k,s])=>`<div class="ev"><span class="pill e-${k}">${EV[k]}</span><span class="src">${esc(s)}</span></div>`).join("");
+const fig=(k,cap)=>`<figure class="frame"><img loading="lazy" src="img/${k}.jpg" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption></figure>`;
+
+document.getElementById("structs").innerHTML=S.map((s,i)=>`<article class="struct${s.rec?" rec":""}">
+ <div class="dtop"><h3>${i+1}. ${esc(s.t)}${s.rec?'<span class="rec">Recomendada</span>':""}</h3></div>
+ <p style="margin:0">${esc(s.s)}</p>
+ <div class="pc"><div><h4>A favor</h4><ul>${s.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><h4>Riesgos</h4><ul>${s.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></article>`).join("");
+
+document.getElementById("gallery").innerHTML=U.filter(u=>u.img).map(u=>fig(u.img,`${u.n} · ${KEYS[u.img]} (${u.t})`)).join("");
+
+document.getElementById("units").innerHTML=U.map(u=>{if(u.act)return `<div class="act">${esc(u.act)}</div>`;return `<article class="unit"><div class="tc"><span class="n">${u.n}</span>${u.t}</div><div class="ubody">
+ ${u.img?fig(u.img,KEYS[u.img]):""}
+ <div class="row"><span class="k">Plano</span><span>${esc(u.plano)}</span></div>
+ <div class="row"><span class="k">Acción</span><span>${esc(u.acc)}</span></div>
+ <div class="row"><span class="k">Voz</span><div class="voice">${u.voz.length?u.voz.map(([w,l])=>`<p><span class="who">${esc(w)}</span>«${esc(l)}»</p>`).join(""):'<p class="muted">Sin voz</p>'}</div></div>
+ <div class="row"><span class="k">Sonido</span><span class="muted">${esc(u.son)}</span></div>
+ <div class="row"><span class="k">Transición</span><span class="muted">${esc(u.tr)}</span></div>${pills(u.ev)}</div></article>`}).join("");
+
+document.getElementById("fichaslist").innerHTML=FICHAS.map(([src,t,d])=>`<figure class="frame card"><img loading="lazy" src="${src}" alt="${esc(t)}"><figcaption><b>${esc(t)}</b><br>${esc(d)}</figcaption></figure>`).join("");
+document.getElementById("diffs").innerHTML=DIFFS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<th scope="row" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)">${esc(c)}</th>`).join("")}</tr>`).join("");
+
+const zoom=document.getElementById("zoom");
+document.addEventListener("click",e=>{const im=e.target.closest(".frame img");if(im){zoom.querySelector("img").src=im.src;zoom.showModal();return}if(e.target.closest("#zoom"))zoom.close()});
+
+const KEY="beron-cap2-gobernador-v1";const state={};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const decEl=document.getElementById("dec");
+function renderDec(){
+ decEl.innerHTML=D.map((d,i)=>{const s=state[d.id]||{};const done=!!s.opcion;return `<article class="d${done?" done":""}" data-id="${d.id}">
+ <div class="dtop"><h3>${i+1}. ${esc(d.q)}</h3><span class="dstate">${done?"Decidida":"Pendiente"}</span></div>
+ <div class="opts">${d.o.map(([v,l,h,r])=>`<button type="button" class="opt" data-v="${v}" aria-pressed="${s.opcion===v}"><b>${esc(l)}${r?'<span class="rec">Recomendada</span>':""}</b><small>${esc(h)}</small></button>`).join("")}</div>
+ <label class="small muted" for="n-${d.id}">Nota (opcional)</label>
+ <textarea id="n-${d.id}" placeholder="Algo que quieras que tenga en cuenta">${esc(s.nota||"")}</textarea>
+ <div class="nrow"><button type="button" data-save="${d.id}">Guardar nota</button><span class="saved" id="s-${d.id}"></span></div></article>`}).join("");
+ const c=D.filter(d=>state[d.id]&&state[d.id].opcion).length;
+ document.getElementById("deccount").textContent=c?`${c} de ${D.length} decididas`:`${D.length} pendientes`;
+}
+function save(id,patch){state[id]=Object.assign({},state[id],patch);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}renderDec();const m=document.getElementById("s-"+id);if(m)m.textContent=ok?"Guardado en este navegador":"No se pudo guardar"}
+decEl.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){const id=o.closest(".d").dataset.id;save(id,{opcion:o.dataset.v,nota:document.getElementById("n-"+id).value});return}
+ const b=e.target.closest("[data-save]");if(b){const id=b.dataset.save;save(id,{nota:document.getElementById("n-"+id).value})}});
+function resumen(){return "Decisiones · capítulo 2, cómo Genaro llega a gobernador\n\n"+D.map((d,i)=>{const s=state[d.id]||{};const o=d.o.find(x=>x[0]===s.opcion);return `${i+1}. ${d.q}\n   → ${o?o[1]:"(sin decidir)"}${s.nota?"\n   Nota: "+s.nota:""}`}).join("\n\n")}
+document.getElementById("copy").addEventListener("click",async()=>{const t=resumen();const c=document.getElementById("copied");try{await navigator.clipboard.writeText(t);c.textContent="Copiado. Pegalo en el chat."}catch(e){const f=document.getElementById("fallback");f.value=t;f.hidden=false;f.select();c.textContent="Copiá el texto de abajo."}});
+renderDec();
+</script>
+</body>
+</html>

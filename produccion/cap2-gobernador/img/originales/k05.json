@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:02:20.660174Z",
+    "display_name": "GPT Image 2",
+    "id": "01222272-a748-4d06-8e0e-4a85022210c7",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200220_01222272-a748-4d06-8e0e-4a85022210c7_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "02ab6e32-66a8-421b-a567-bdd9c57fbfa2",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/02ab6e32-66a8-421b-a567-bdd9c57fbfa2_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Open grassland of southern Corrientes, 1827, the first battle. A young artillery ensign, Genaro (reference sheet, about 23), in a plain dark artillery jacket with light piping and a sabre at his side, stands beside a small bronze field cannon on wooden wheels with his arm raised high to give the order to fire. Two gunners in shirts and chiripá, one with a rammer and one with a smoking linstock. Thick gunsmoke rolls across the frame; far away, a line of horsemen breaks and disperses toward a dark wooded hill. No blood, no bodies, no wounds.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200220_01222272-a748-4d06-8e0e-4a85022210c7.png",
+    "status": "completed"
+  }
+]

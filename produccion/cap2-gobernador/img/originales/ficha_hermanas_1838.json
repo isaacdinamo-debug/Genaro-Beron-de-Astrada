@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:00:38.761149Z",
+    "display_name": "GPT Image 2",
+    "id": "fa5e2bf1-8406-4ce9-a175-f1b3e72d7802",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200038_fa5e2bf1-8406-4ce9-a175-f1b3e72d7802_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [
+        {
+          "data": {
+            "id": "773be9c4-5eeb-452a-9695-9398a023d0f7",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/773be9c4-5eeb-452a-9695-9398a023d0f7_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page, plain white paper background: three adult sisters standing side by side in full-length front view, and above them three head-and-shoulders close-up portraits. Corrientes, Argentina, January 1838, in mourning. Three clearly DIFFERENT women, sisters of the man in the reference sheet (same very light pale eyes, oval faces): Bernarda, the eldest, about 36, tall, thin, severe composed face, first lines around the mouth; Bárbara, about 30, round soft face, shorter and plumper; Margarita, about 27, small, lively face with a slight ironic smile. Dark-brown hair parted in the middle in a low bun, no ornaments. Late-1830s dresses (NOT empire waist): fitted bodice with the waist at the natural waistline, sleeves full at the upper arm and narrow at the wrist, full ankle-length skirts; plain black or very dark wool and cotton, visibly mended, no lace; dark woollen shawls; Bernarda holds a plain black mantilla.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200038_fa5e2bf1-8406-4ce9-a175-f1b3e72d7802.png",
+    "status": "completed"
+  }
+]

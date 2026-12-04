@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:03:20.330229Z",
+    "display_name": "GPT Image 2",
+    "id": "2777effb-166d-448d-9ce3-04182056eb47",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200320_2777effb-166d-448d-9ce3-04182056eb47_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "4167e900-895b-45aa-8eda-bd0cca739ff5",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/4167e900-895b-45aa-8eda-bd0cca739ff5_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Inside a low barracks room in Corrientes, 1828, lit by candles. On a plain wooden table, a paymaster's open ledger with no legible writing and small stacks of silver coins. Lieutenant Genaro (reference sheet, about 24, plain dark uniform jacket) slides one third of his small stack of coins back across the table toward the seated paymaster. Standing around the table, officers and soldiers in worn uniforms watch in silence; Captain Rafael Atienza, a stern, imposing officer of about 40 with dark hair and heavy sideburns in a captain's uniform, is already reaching for his own coins to do the same. Faces serious, no smiles.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200320_2777effb-166d-448d-9ce3-04182056eb47.png",
+    "status": "completed"
+  }
+]

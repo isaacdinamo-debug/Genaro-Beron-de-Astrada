@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:00:38.046869Z",
+    "display_name": "GPT Image 2",
+    "id": "64cda890-2fc7-4239-bf15-a1ed66097b91",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200038_64cda890-2fc7-4239-bf15-a1ed66097b91_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [
+        {
+          "data": {
+            "id": "4ec4f38c-0b40-422b-9b68-9c12cfd4714f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/4ec4f38c-0b40-422b-9b68-9c12cfd4714f.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Genaro as a YOUNG ADULT MAN of 21 (not a boy, not a teenager): grown-up proportions, tall slim athletic build, defined adult jaw and cheekbones, the same face as the grown man in the reference sheet but twelve years younger (same oval face, straight long nose, thin lips, light brown slightly wavy hair, very light pale eyes drawn very light), short sideburns, clean-shaven, earnest reserved expression. Corrientes, Argentina, 1826. Modest civilian clothes of the 1820s, clean but mended: dark cloth tailcoat, plain waistcoat, white shirt with high collar, simple black cravat, long trousers, worn boots; he holds two old books tied with a strap.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200038_64cda890-2fc7-4239-bf15-a1ed66097b91.png",
+    "status": "completed"
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "created_at": "2026-12-04T19:59:33.356882Z",
+    "display_name": "GPT Image 2",
+    "id": "622efc0d-b402-4fdc-a15a-d27a1d74140c",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195933_622efc0d-b402-4fdc-a15a-d27a1d74140c_min.webp",
+    "params": {
+      "aspect_ratio": "3:4",
+      "height": 2336,
+      "medias": [
+        {
+          "data": {
+            "id": "6d9ca2a7-30a6-4f42-89fc-0ffdd24fda6d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/6d9ca2a7-30a6-4f42-89fc-0ffdd24fda6d.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "5d6d03e6-2b15-41c6-8bb2-c939acd8173f",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/5d6d03e6-2b15-41c6-8bb2-c939acd8173f.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Character reference sheet on a single page: full-body front view on the left, and a large head-and-shoulders close-up portrait on the right, plain white paper background. Genaro as a young man of 19 to 21, Corrientes, Argentina, early 1820s: the same person as the boy and the grown man in the reference sheets (keep the same oval face, straight long nose, thin lips, light brown slightly wavy hair and the very light pale eyes drawn very light), slim and athletic, sideburns only beginning, clean-shaven, earnest and reserved expression. Modest civilian clothes of the early 1820s, clean but much-mended: short dark cloth tailcoat slightly too big at the shoulders, plain waistcoat, white shirt with high collar, a simple black cravat, long trousers, worn low boots; he holds two old books tied with a strap.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 1744
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195933_622efc0d-b402-4fdc-a15a-d27a1d74140c.png",
+    "status": "completed"
+  }
+]

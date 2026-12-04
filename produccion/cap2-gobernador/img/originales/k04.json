@@ -1,0 +1,40 @@
+[
+  {
+    "created_at": "2026-12-04T20:02:25.956149Z",
+    "display_name": "GPT Image 2",
+    "id": "5836aa03-e1a2-4a12-ba99-812b5075820a",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200225_5836aa03-e1a2-4a12-ba99-812b5075820a_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "89cb6379-ab8b-491b-8b2e-fda7d9048b21",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/89cb6379-ab8b-491b-8b2e-fda7d9048b21.jpg"
+          },
+          "role": "image"
+        },
+        {
+          "data": {
+            "id": "20308323-3116-4de2-8e7e-2151d350f23d",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/20308323-3116-4de2-8e7e-2151d350f23d_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, nothing anachronistic. Port of Corrientes on the Paraná river, an autumn morning in the early 1820s. Close two-shot: the mother (reference sheet, now about 45, an older and thinner widow in plain black 1820s clothes, some grey in her hair) holds the face of her son with both hands and looks into his eyes; Genaro (other reference sheet, a little younger here, about 17 or 18) looks back at her, holding his bundle of books. Behind them, slightly out of focus, a small river sailing boat with porters carrying bundles and dried hides up the gangplank, and three young sisters waiting on the bank.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200225_5836aa03-e1a2-4a12-ba99-812b5075820a.png",
+    "status": "completed"
+  }
+]
