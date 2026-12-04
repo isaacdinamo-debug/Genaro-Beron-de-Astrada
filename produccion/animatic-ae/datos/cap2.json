@@ -1,8 +1,8 @@
 {
  "id": "cap2",
- "nombre": "Cap 2 · Lo que se reclama",
- "comp": "Cap2 · Lo que se reclama (final A)",
- "render": "cap2_lo_que_se_reclama",
+ "nombre": "Cap 3 · Lo que se reclama",
+ "comp": "Cap3 · Lo que se reclama (final A)",
+ "render": "cap3_lo_que_se_reclama",
  "origen": "storyboard-cap2-lapiz/index.html",
  "ancho": 1920,
  "alto": 1080,
@@ -192,7 +192,7 @@
    "tc": "0:48–0:56",
    "acto": "Apertura · 1838",
    "plano": "Placa tipográfica.",
-   "accion": "2 · Lo que se reclama",
+   "accion": "3 · Lo que se reclama",
    "sonido": "Silencio.",
    "tr": "Corte",
    "entra": 35.0,
@@ -208,7 +208,7 @@
    "voces": [],
    "fecha": "",
    "placa": {
-    "kicker": "Capítulo 2",
+    "kicker": "Capítulo 3",
     "titulo": "Lo que se reclama"
    },
    "sfx": [],
@@ -2765,7 +2765,7 @@
    "plano": "Final A. La barcaza, ya libre, se aleja del muelle hacia el río abierto; la cámara, a ras del agua, la deja ir y sigue el agua hasta la otra orilla, escondida en la bruma. En la bruma aparece, inmóvil y en silencio, una línea de jinetes con lanzas y banderolas que ocupa todo el horizonte.",
    "accion": "Nadie se mueve en la otra orilla. Corte a negro, un solo golpe de tambor.",
    "sonido": "Sin narrador y sin música. Agua y viento; el viento se corta al aparecer las lanzas. Negro: un solo golpe de tambor.",
-   "tr": "Negro → «3 · El precio».",
+   "tr": "Negro → «Capítulo 4 · Continuará».",
    "entra": 420.125,
    "sale": 434.125,
    "dur": 14.0,
@@ -2833,8 +2833,8 @@
    "voces": [],
    "fecha": "",
    "placa": {
-    "kicker": "Capítulo 3",
-    "titulo": "EL PRECIO"
+    "kicker": "Capítulo 4",
+    "titulo": "Continuará"
    },
    "sfx": [],
    "dur_original": 4,
@@ -2880,7 +2880,7 @@
    "A": {
     "nombre": "A · Las lanzas en el horizonte",
     "recomendado": true,
-    "descripcion": "La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «3 · El precio».",
+    "descripcion": "La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «Capítulo 4 · Continuará».",
     "dur": 19.0,
     "secuencia": [
      {
@@ -2920,8 +2920,8 @@
       "dur": 2.5,
       "tipo": "placa",
       "placa": {
-       "kicker": "Capítulo 3",
-       "titulo": "EL PRECIO"
+       "kicker": "Capítulo 4",
+       "titulo": "Continuará"
       }
      }
     ]
@@ -2929,7 +2929,7 @@
    "B": {
     "nombre": "B · La respuesta que llega",
     "recomendado": false,
-    "descripcion": "En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «3 · El precio».",
+    "descripcion": "En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «Capítulo 4 · Continuará».",
     "dur": 18.0,
     "secuencia": [
      {
@@ -2961,8 +2961,8 @@
       "dur": 3,
       "tipo": "placa",
       "placa": {
-       "kicker": "Capítulo 3",
-       "titulo": "EL PRECIO"
+       "kicker": "Capítulo 4",
+       "titulo": "Continuará"
       }
      }
     ]
@@ -2970,7 +2970,7 @@
    "C": {
     "nombre": "C · La cinta",
     "recomendado": false,
-    "descripcion": "En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «3 · El precio».",
+    "descripcion": "En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «Capítulo 4 · Continuará».",
     "dur": 17.0,
     "secuencia": [
      {
@@ -3002,8 +3002,8 @@
       "dur": 2.5,
       "tipo": "placa",
       "placa": {
-       "kicker": "Capítulo 3",
-       "titulo": "EL PRECIO"
+       "kicker": "Capítulo 4",
+       "titulo": "Continuará"
       }
      }
     ]

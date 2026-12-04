@@ -1,17 +1,17 @@
 /**
- * empaquetar.mjs — arma el entregable autocontenido del animatic (caps. 1 y 2).
+ * empaquetar.mjs — arma el entregable autocontenido del animatic (capítulos 1 y 3).
  *
  *   node animatic-ae/empaquetar.mjs            todo: copiar recursos, armar el .aep, verificar, renderizar y comprimir
  *   node animatic-ae/empaquetar.mjs --sin-render   igual, pero copia los MP4 de animatic-ae/render en vez de renderizar
  *
- * Resultado (fuera de git): entregables/Beron_animatic_AE_caps1-2/ y entregables/Beron_animatic_AE_caps1-2.zip
+ * Resultado (fuera de git): entregables/Beron_animatic_AE_caps1-3/ y entregables/Beron_animatic_AE_caps1-3.zip
  *
  *   Beron_animatic.aep        armado con build_animatic.jsx apuntando SOLO a archivos del paquete
  *   (Footage)/cap1/imagenes   cuadros del cap. 1 (originales en alta, 2688×1520)
  *   (Footage)/cap1/audio      voces del cap. 1
- *   (Footage)/cap2/imagenes   cuadros del cap. 2 (originales en alta)
- *   (Footage)/cap2/audio      voces del cap. 2 y el tambor
- *   (Footage)/finales_cap2/A|B|C   cuadros de cada final (B suma la pluma)
+ *   (Footage)/cap3/imagenes   cuadros del cap. 3 (originales en alta; id interno cap2)
+ *   (Footage)/cap3/audio      voces del cap. 3 y el tambor
+ *   (Footage)/finales_cap3/A|B|C   cuadros de cada final (B suma la pluma)
  *   Fuentes/                  sólo un LEEME: Baskerville es de macOS y no se redistribuye
  *   Render/                   MP4 de los dos capítulos y de los tres finales con entrada
  *   Scripts/                  build_animatic.jsx y los datos con rutas del paquete, para regenerarlo
@@ -30,7 +30,9 @@ import {aeApp, aerender, runJsx, ensureAE, closeOwn, ducking, normalizar, medirL
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.dirname(AQUI);
-const NOMBRE = 'Beron_animatic_AE_caps1-2';
+const NOMBRE = 'Beron_animatic_AE_caps1-3';
+// Carpeta de cada capítulo dentro del paquete (el id interno cap2 es el capítulo 3).
+const CARP = {cap1: 'cap1', cap2: 'cap3'};
 const ENTREG = path.join(REPO, 'entregables');
 const PKG = path.join(ENTREG, NOMBRE);
 const ZIP = path.join(ENTREG, `${NOMBRE}.zip`);
@@ -67,13 +69,13 @@ const copiar = () => {
   };
   const subFinal = (img) => {
     const m = /^v([ABC])_/.exec(path.basename(img));
-    return m ? `finales_cap2/${m[1]}` : null;
+    return m ? `finales_cap3/${m[1]}` : null;
   };
   let altas = 0;
   const img = (rel, cap) => {
     const src = mejor(rel);
     if (!mapa.has(rel) && src !== path.join(REPO, rel)) altas++;
-    return poner(rel, subFinal(rel) ?? `${cap}/imagenes`, src);
+    return poner(rel, subFinal(rel) ?? `${CARP[cap]}/imagenes`, src);
   };
 
   fs.mkdirSync(path.join(PKG, 'Scripts', 'datos'), {recursive: true});
@@ -81,18 +83,18 @@ const copiar = () => {
     const D = leer(id);
     for (const u of D.unidades) {
       for (const q of u.cuadros) q.img = img(q.img, id);
-      for (const v of u.voces) if (v.archivo) v.archivo = poner(v.archivo, `${id}/audio`);
+      for (const v of u.voces) if (v.archivo) v.archivo = poner(v.archivo, `${CARP[id]}/audio`);
     }
     if (D.musica && D.musica.archivo) D.musica.archivo = poner(D.musica.archivo, 'musica');
-    D.sfx_archivos = {silencio_1s: poner('animatic-ae/sfx/silencio_1s.wav', `${id}/audio`)};
+    D.sfx_archivos = {silencio_1s: poner('animatic-ae/sfx/silencio_1s.wav', `${CARP[id]}/audio`)};
     if (D.finales) {
       const e = D.finales.entrada;
       e.img = img(e.img, id);
-      e.audio = poner(e.audio, `${id}/audio`);
+      e.audio = poner(e.audio, `${CARP[id]}/audio`);
       for (const f of Object.values(D.finales.finales)) for (const s of f.secuencia) if (s.img) s.img = img(s.img, id);
       Object.assign(D.sfx_archivos, {
-        tambor: poner('animatic-ae/sfx/tambor.wav', 'cap2/audio'),
-        pluma: poner('animatic-ae/sfx/pluma.wav', 'finales_cap2/B'),
+        tambor: poner('animatic-ae/sfx/tambor.wav', 'cap3/audio'),
+        pluma: poner('animatic-ae/sfx/pluma.wav', 'finales_cap3/B'),
       });
     }
     D.origen_paquete = 'Rutas relativas a la carpeta del paquete (generado por animatic-ae/empaquetar.mjs).';
@@ -188,10 +190,10 @@ const render1 = (aep, comp, dest) => new Promise((resolve, reject) => {
 
 const RENDERS = [
   ['Cap1 · El hijo de la viuda', 'cap1_hijo_de_la_viuda.mp4'],
-  ['Cap2 · Lo que se reclama (final A)', 'cap2_lo_que_se_reclama.mp4'],
-  ['Comparar · Final A con entrada', 'cap2_final_A_con_entrada.mp4'],
-  ['Comparar · Final B con entrada', 'cap2_final_B_con_entrada.mp4'],
-  ['Comparar · Final C con entrada', 'cap2_final_C_con_entrada.mp4'],
+  ['Cap3 · Lo que se reclama (final A)', 'cap3_lo_que_se_reclama.mp4'],
+  ['Comparar · Final A con entrada', 'cap3_final_A_con_entrada.mp4'],
+  ['Comparar · Final B con entrada', 'cap3_final_B_con_entrada.mp4'],
+  ['Comparar · Final C con entrada', 'cap3_final_C_con_entrada.mp4'],
 ];
 
 const renderizar = async (aep) => {
@@ -224,12 +226,12 @@ const leeme = (fuentes) => {
   }).join('\n');
   const comps = [
     [c1.comp, c1.duracion, 'Capítulo 1, versión en flashback.'],
-    [c2.comp, c2.duracion, 'Capítulo 2, guion v7, con el final A (el recomendado).'],
+    [c2.comp, c2.duracion, 'Capítulo 3, guion v7, con el final A (el recomendado).'],
     ...['A', 'B', 'C'].map((L) => [`Final ${F[L].nombre}`, F[L].dur, `El final ${L} solo.`]),
     ...['A', 'B', 'C'].map((L) => [`Comparar · Final ${L} con entrada`, e.dur + F[L].dur, `La entrada («${e.texto}», U49) + el final ${L}.`]),
-    ...['B', 'C'].map((L) => [`Cap2 · Lo que se reclama (final ${L})`, corte + F[L].dur, `El capítulo 2 completo con el final ${L}.`]),
+    ...['B', 'C'].map((L) => [`Cap3 · Lo que se reclama (final ${L})`, corte + F[L].dur, `El capítulo 3 completo con el final ${L}.`]),
   ].map(([n, d, t]) => `  ${n}\n      ${mmss(d)}  ·  ${t}`).join('\n');
-  return `BERÓN DE ASTRADA · ANIMATIC CAPÍTULOS 1 Y 2 · PROYECTO DE AFTER EFFECTS
+  return `BERÓN DE ASTRADA · ANIMATIC CAPÍTULOS 1 Y 3 · PROYECTO DE AFTER EFFECTS
 ========================================================================
 
 Generado el ${new Date().toISOString().slice(0, 10)}.
@@ -269,19 +271,19 @@ CARPETAS
   Beron_animatic.aep          el proyecto.
   (Footage)/cap1/imagenes     cuadros del capítulo 1, en su original de alta resolución (2688×1520).
   (Footage)/cap1/audio        voces del capítulo 1 (MP3).
-  (Footage)/cap2/imagenes     cuadros del capítulo 2, en su original de alta resolución.
-  (Footage)/cap2/audio        voces del capítulo 2 y el golpe de tambor del final A.
-  (Footage)/finales_cap2/A    cuadros del final A (también los usa el capítulo 2 principal).
-  (Footage)/finales_cap2/B    cuadros del final B y el sonido de la pluma.
-  (Footage)/finales_cap2/C    cuadros del final C.
+  (Footage)/cap3/imagenes     cuadros del capítulo 3, en su original de alta resolución.
+  (Footage)/cap3/audio        voces del capítulo 3 y el golpe de tambor del final A.
+  (Footage)/finales_cap3/A    cuadros del final A (también los usa el capítulo 3 principal).
+  (Footage)/finales_cap3/B    cuadros del final B y el sonido de la pluma.
+  (Footage)/finales_cap3/C    cuadros del final C.
   (Footage)/musica            la música del dueño, separada de sus exportaciones con Demucs
-                              (htdemucs_ft): cap1_musica.wav y cap2_musica.wav. Va en la capa
+                              (htdemucs_ft): cap1_musica.wav y cap2_musica.wav (la del capítulo 3). Va en la capa
                               «MÚSICA (del dueño)» de cada capítulo, con ducking bajo las voces.
   Fuentes/                    sólo una nota: la fuente no se incluye (ver TIPOGRAFÍA).
   Render/                     los MP4 (H.264 + AAC, 1080p, renderizados desde este mismo proyecto y
                               normalizados a −16 LUFS integrados, pico −1,5 dBTP):
 ${renders}
-  Scripts/                    build_animatic.jsx y los datos (cap1.json, cap2.json) con las rutas del
+  Scripts/                    build_animatic.jsx y los datos (cap1.json y cap2.json, que es el capítulo 3) con las rutas del
                               paquete, para regenerar el proyecto.
   En total, ${fuentes.archivos} recursos: ${fuentes.imagenes} imágenes y ${fuentes.audios} audios.
 
@@ -295,7 +297,7 @@ TIPOGRAFÍA
   licencia SIL OFL). Si Cormorant Garamond está instalada al regenerar, el script la usa sola.
 
 CÓMO REGENERARLO
-  Desde el repo de producción (beron-de-astrada-produccion), con After Effects 2026 abierto y
+  Desde la carpeta produccion/ del repo del proyecto (Genaro-Beron-de-Astrada), con After Effects 2026 abierto y
   «Preferencias › Scripting y expresiones › Permitir que los scripts escriban archivos y tengan
   acceso a la red» tildado:
       node animatic-ae/empaquetar.mjs              (recursos, .aep, verificación, render y .zip)

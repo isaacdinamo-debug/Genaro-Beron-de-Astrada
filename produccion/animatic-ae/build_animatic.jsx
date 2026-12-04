@@ -1,5 +1,6 @@
 /*
- * build_animatic.jsx — arma Beron_animatic.aep a partir de datos/cap1.json y datos/cap2.json.
+ * build_animatic.jsx — arma Beron_animatic.aep a partir de datos/cap1.json y datos/cap2.json
+ *   (cap2.json es el capítulo 3, «Lo que se reclama»: el id interno conserva el número viejo).
  *
  * Se corre con `node animatic-ae/armar.mjs` (que lo evalúa dentro de After Effects y guarda el
  * proyecto), o a mano: Archivo › Scripts › Ejecutar archivo de script… con un proyecto vacío.
@@ -15,7 +16,7 @@
  *     y las fechas y rótulos como capas de texto;
  *   · subtítulos (apagados), marcadores de composición por unidad y una guía de cuadrícula y
  *     código de tiempo (apagada).
- * El capítulo 2 suma los finales A, B y C como composiciones aparte.
+ * El capítulo 3 suma los finales A, B y C como composiciones aparte.
  *
  * Variables globales opcionales (las pone armar.mjs):
  *   $.global.BERON_REPO   raíz del repo (por defecto, la carpeta de arriba de este archivo)
@@ -382,7 +383,7 @@
     return {comp: comp, raiz: raiz, fImg: fImg, fAud: fAud, fPla: fPla, fSol: fSol};
   }
 
-  // ---------- finales del capítulo 2 ----------
+  // ---------- finales del capítulo 3 ----------
   function finales(D, C) {
     var F = D.finales, fFin = carpeta('Finales', C.raiz);
     var letras = ['A', 'B', 'C'], out = {};
@@ -437,9 +438,9 @@
       // c) capítulo completo con este final (B y C; el A es la composición principal)
       if (L !== 'A') {
         var corte = F.corte_en;
-        var full = app.project.items.addComp('Cap2 · Lo que se reclama (final ' + L + ')', 1920, 1080, 1, corte + f.dur, 24);
+        var full = app.project.items.addComp('Cap3 · Lo que se reclama (final ' + L + ')', 1920, 1080, 1, corte + f.dur, 24);
         full.parentFolder = fFin; full.bgColor = PAPEL;
-        var base = full.layers.add(C.comp); base.outPoint = corte; base.name = 'Cap2 hasta la U49';
+        var base = full.layers.add(C.comp); base.outPoint = corte; base.name = 'Cap3 hasta la U49';
         var fin = full.layers.add(c); fin.startTime = corte; fin.name = 'Final ' + L;
         for (var u = 0; u < D.unidades.length && D.unidades[u].n <= 49; u++) {
           var U = D.unidades[u];

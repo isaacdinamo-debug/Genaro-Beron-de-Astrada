@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Genera el PDF del storyboard de «La decisión de Genaro», capítulos 1 y 2.
+"""Genera el PDF del storyboard de «La decisión de Genaro», capítulos 1 y 3
+(la serie tiene cuatro; el 2 y el 4 están en desarrollo).
 
 Lee (sin modificarlos):
   - animatic-ae/datos/cap1.json y cap2.json  -> unidades, tiempos, cuadros y voces
   - storyboard-flashback/index.html           -> evidencia de cada unidad y elenco del cap. 1
-  - storyboard-cap2-lapiz/index.html          -> evidencia, elenco y finales del cap. 2
+  - storyboard-cap2-lapiz/index.html          -> evidencia, elenco y finales del cap. 3
   - storyboard-cap2-lapiz/guion_cap2_v7.json  -> finales alternativos B y C
 
 Arma storyboard.html en _build/ con las imágenes reducidas (JPG de 1400 px, calidad 80)
@@ -25,7 +26,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PROD = os.path.dirname(AQUI)
 BUILD = os.path.join(AQUI, "_build")
 IMGDIR = os.path.join(BUILD, "img")
-SALIDA = os.path.join(AQUI, "Storyboard_La_decision_de_Genaro_caps1-2.pdf")
+SALIDA = os.path.join(AQUI, "Storyboard_La_decision_de_Genaro_caps1-3.pdf")
 ENTREGABLES = os.path.join(PROD, "entregables")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -268,10 +269,10 @@ def anexo(datos2, guion_v7, fin_sb):
     fins = datos2["finales"]["finales"]
     alt = guion_v7.get("finales_alternativos", {})
     ent = datos2["finales"].get("entrada", {})
-    out = ['<div class="separador"><span>Anexo</span><h2>Finales alternativos del capítulo 2</h2></div>',
-           '<section class="pagina anexo-intro"><p>El montaje del capítulo 2 usa el <b>final A, «Las lanzas en el horizonte»</b>. '
+    out = ['<div class="separador"><span>Anexo</span><h2>Finales alternativos del capítulo 3</h2></div>',
+           '<section class="pagina anexo-intro"><p>El montaje del capítulo 3 usa el <b>final A, «Las lanzas en el horizonte»</b>. '
            'Los finales B y C quedan como alternativas: todos entran después de la unidad 49, '
-           f'con Genaro diciendo «{esc(ent.get("texto", "Ahora le toca contestar").rstrip("."))}», y cierran con la placa «3 · El precio».</p></section>']
+           f'con Genaro diciendo «{esc(ent.get("texto", "Ahora le toca contestar").rstrip("."))}», y cierran con la placa «Capítulo 4 · Continuará».</p></section>']
     for k in ("B", "C"):
         f = fins[k]
         evs = (alt.get(k) or {}).get("ev") or (fin_sb.get(k) or {}).get("ev") or []
@@ -304,7 +305,7 @@ def anexo(datos2, guion_v7, fin_sb):
 
 CSS = r"""
 @page { size: A4 landscape; margin: 13mm 11mm 11mm 11mm;
-  @top-left { content: "El héroe olvidado · La decisión de Genaro · Storyboard, capítulos 1 y 2"; font: 7.5pt 'Source Sans 3', sans-serif; color: #8a8580; }
+  @top-left { content: "El héroe olvidado · La decisión de Genaro · Storyboard, capítulos 1 y 3"; font: 7.5pt 'Source Sans 3', sans-serif; color: #8a8580; }
   @top-right { content: "Versión del VERSION"; font: 7.5pt 'Source Sans 3', sans-serif; color: #8a8580; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt 'Source Sans 3', sans-serif; color: #6b6660; }
 }
@@ -434,10 +435,10 @@ def pagina_lectura(datos1, datos2):
       <h3 style="margin-top:0">Capítulo 1 · El hijo de la viuda <span style="font-size:10pt;color:#8a8580">({mmss(datos1["duracion"])})</span></h3>
       <p>Abre en Pago Largo, en 1839, y salta a Genaro niño, «el hijo de la viuda»: la muerte del padre, las deudas y el pleito.</p>
       <ol>{estructura(datos1)}</ol>
-      <h3>Capítulo 2 · Lo que se reclama <span style="font-size:10pt;color:#8a8580">({mmss(datos2["duracion"])}, con el final A)</span></h3>
+      <h3>Capítulo 3 · Lo que se reclama <span style="font-size:10pt;color:#8a8580">({mmss(datos2["duracion"])}, con el final A)</span></h3>
       <p>Abre con la intercepción de la carta de Genaro en 1838; «Meses antes» cuenta la escasez de Corrientes y el pedido de esa carta; vuelve a la intercepción y sigue hasta el desenlace.</p>
       <ol>{estructura(datos2)}</ol>
-      <p>Los finales alternativos B y C del capítulo 2 están en el anexo.</p>
+      <p>Los finales alternativos B y C del capítulo 3 están en el anexo.</p>
     </div>
   </div>
 </section>'''
@@ -450,10 +451,10 @@ def portada(datos1, datos2, img):
   <div>
     <div class="marca">El héroe olvidado</div>
     <h1>La decisión de Genaro</h1>
-    <div class="sub">Storyboard y guion · Capítulos 1 y 2</div>
+    <div class="sub">Storyboard y guion · Capítulos 1 y 3</div>
     <table>
       <tr><td>Capítulo 1 · El hijo de la viuda</td><td>{mmss(datos1["duracion"])}</td></tr>
-      <tr><td>Capítulo 2 · Lo que se reclama (final A)</td><td>{mmss(datos2["duracion"])}</td></tr>
+      <tr><td>Capítulo 3 · Lo que se reclama (final A)</td><td>{mmss(datos2["duracion"])}</td></tr>
       <tr><td>Anexo · Finales alternativos B y C</td><td>{datos2["finales"]["finales"]["B"]["dur"]:g} s · {datos2["finales"]["finales"]["C"]["dur"]:g} s</td></tr>
     </table>
     <div class="ver">Versión del {VERSION}</div>
@@ -480,13 +481,13 @@ def main():
         portada(d1, d2, imagen("storyboard-flashback/img/u02a.jpg")),
         pagina_lectura(d1, d2),
         elenco([("Capítulo 1 · El hijo de la viuda", cast1, "storyboard-flashback"),
-                ("Capítulo 2 · Lo que se reclama", cast2, "storyboard-cap2-lapiz")]),
+                ("Capítulo 3 · Lo que se reclama", cast2, "storyboard-cap2-lapiz")]),
         seccion_capitulo(1, "El hijo de la viuda", d1, sb1, "cap1"),
-        seccion_capitulo(2, "Lo que se reclama", d2, sb2, "cap2"),
+        seccion_capitulo(3, "Lo que se reclama", d2, sb2, "cap2"),
         anexo(d2, guion_v7, fin_sb),
     ]
     doc = f'''<!doctype html><html lang="es"><head><meta charset="utf-8">
-<title>Storyboard · La decisión de Genaro · caps. 1 y 2</title>
+<title>Storyboard · La decisión de Genaro · caps. 1 y 3</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS.replace("VERSION", VERSION)}</style></head><body>
 {"".join(cuerpo)}

@@ -227,12 +227,14 @@ const main = async () => {
   if (flags.has('--solo-armar')) return;
   if (!fs.existsSync(AEP)) throw new Error('No existe Beron_animatic.aep: corré primero sin --solo-render.');
   fs.mkdirSync(REVISION, {recursive: true});
-  for (const id of ['cap1', 'cap2']) {
+  // --solo=cap2 renderiza un solo capítulo (por id interno; cap2 es el capítulo 3)
+  const solo = [...flags].find((f) => f.startsWith('--solo='))?.slice(7);
+  for (const id of ['cap1', 'cap2'].filter((i) => !solo || i === solo)) {
     const D = leer(id);
     await renderComp(D.comp, D.render);
   }
   if (flags.has('--finales')) {
-    for (const L of ['A', 'B', 'C']) await renderComp(`Comparar · Final ${L} con entrada`, `cap2_final_${L}_con_entrada`, 900);
+    for (const L of ['A', 'B', 'C']) await renderComp(`Comparar · Final ${L} con entrada`, `cap3_final_${L}_con_entrada`, 900);
   }
 };
 

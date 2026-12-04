@@ -88,13 +88,13 @@ finA = dict(dur=15, act="Final A · Las lanzas en el horizonte", blk='D', new=Tr
     plano="Final A. La barcaza, ya libre, se aleja del muelle hacia el río abierto; la cámara, a ras del agua, la deja ir y sigue el agua hasta la otra orilla, escondida en la bruma. En la bruma aparece, inmóvil y en silencio, una línea de jinetes con lanzas y banderolas que ocupa todo el horizonte.",
     acc="Nadie se mueve en la otra orilla. Corte a negro, un solo golpe de tambor.",
     son="Sin narrador y sin música. Agua y viento; el viento se corta al aparecer las lanzas. Negro: un solo golpe de tambor.",
-    tr="Negro → «3 · El precio».",
+    tr="Negro → «Capítulo 4 · Continuará».",
     ev=[["int", "Anticipación simbólica de la guerra, no un hecho de diciembre de 1838. Rima con el «anillo de hierro» de lanzas punzó que se cierra sobre Genaro en Pago Largo (tomo 2, cap. 7), el prólogo del capítulo 1."],
         ["rec", "Barcaza, río, bruma y línea de lanzas inventados; no se identifica a ningún ejército."]],
     imgs=["img/vA_rio.jpg", "img/vA_orilla.jpg", "img/vA_lanzas.jpg"], w=[0.3, 0.28, 0.42], voz=[])
 old = byn[47]
-plate = dict(title=True, dur=4, act="Final A · Las lanzas en el horizonte", blk='D', new=True, txt="3 · EL PRECIO", voz=[],
-    son="Silencio después del tambor.", ev=[["rec", "Placa tipográfica hecha en posproducción. Reemplaza «Continuará · 3 · El precio»."]], imgs=[])
+plate = dict(title=True, dur=4, act="Final A · Las lanzas en el horizonte", blk='D', new=True, txt="4 · Continuará", voz=[],
+    son="Silencio después del tambor.", ev=[["rec", "Placa tipográfica hecha en posproducción. Anuncia el capítulo 4, todavía sin título."]], imgs=[])
 
 # --- armar secuencia
 out = []
@@ -128,19 +128,19 @@ print(nM, nL, nC, nA, nF33, nF36, nP, nS)
 # --- finales alternativos
 FIN = {
  "A": dict(name="A · Las lanzas en el horizonte", rec=True, len=19,
-   desc="La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «3 · El precio».",
+   desc="La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «Capítulo 4 · Continuará».",
    ev=finA['ev'],
-   seq=[{"img":"img/vA_rio.jpg","d":5},{"img":"img/vA_orilla.jpg","d":4.5},{"img":"img/vA_lanzas.jpg","d":5.5,"push":1},{"black":1,"d":1.5,"sfx":"drum"},{"plate":"3 · EL PRECIO","d":2.5}]),
+   seq=[{"img":"img/vA_rio.jpg","d":5},{"img":"img/vA_orilla.jpg","d":4.5},{"img":"img/vA_lanzas.jpg","d":5.5,"push":1},{"black":1,"d":1.5,"sfx":"drum"},{"plate":"4 · Continuará","d":2.5}]),
  "B": dict(name="B · La respuesta que llega", len=18,
-   desc="En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «3 · El precio».",
+   desc="En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «Capítulo 4 · Continuará».",
    ev=[["rec", "Mano sin rostro, pila de pliegos, candelabros y pluma inventados; Rosas nunca muestra la cara."], ["int", "Sugiere que Buenos Aires ya tiene decidida su respuesta; los tomos no describen la recepción del pliego de la Legislatura."]],
-   seq=[{"img":"img/vB_recibe.jpg","d":6},{"img":"img/vB_pila.jpg","d":7,"push":1},{"black":1,"d":2,"sfx":"pen"},{"plate":"3 · EL PRECIO","d":3}]),
+   seq=[{"img":"img/vB_recibe.jpg","d":6},{"img":"img/vB_pila.jpg","d":7,"push":1},{"black":1,"d":2,"sfx":"pen"},{"plate":"4 · Continuará","d":3}]),
  "C": dict(name="C · La cinta", len=17,
-   desc="En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «3 · El precio».",
+   desc="En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «Capítulo 4 · Continuará».",
    ev=[["cit", "Tomo 2, cap. 5: una «Orden General» reemplaza la divisa punzó por cintas celestes y blancas con la inscripción «Ejército Libertador», que la tropa lleva en el sombrero; cita sin cotejar."],
        ["int", "Anticipación: en el relato del tomo la cinta aparece después, en la campaña; aquí es un gesto simbólico de diciembre de 1838."],
        ["rec", "Gesto, bolsillo y sombrero inventados. La cinta es lisa y clara: el lápiz no muestra el color ni el texto."]],
-   seq=[{"img":"img/vC_cinta.jpg","d":6},{"img":"img/vC_nudo.jpg","d":7,"push":1},{"black":1,"d":1.5},{"plate":"3 · EL PRECIO","d":2.5}]),
+   seq=[{"img":"img/vC_cinta.jpg","d":6},{"img":"img/vC_nudo.jpg","d":7,"push":1},{"black":1,"d":1.5},{"plate":"4 · Continuará","d":2.5}]),
 }
 LEADIN = {"img": "img/u32a.jpg", "d": 3.6, "audio": "audio/u32_0.mp3", "sub": ["GENARO", "Ahora le toca contestar."]}
 
@@ -162,7 +162,7 @@ def tojson(u):
     if u.get('new'): o['nuevo_r6'] = True
     if u.get('mod'): o['cambia_r6'] = True
     return o
-G = {"version": "guion v7 · ronda 6 · capítulo 2 «Lo que se reclama» (versión en flashback)",
+G = {"version": "guion v7 · ronda 6 · capítulo 3 «Lo que se reclama» (versión en flashback)",
      "duracion_con_final_A": fmt(TOT), "unidades": [tojson(u) for u in out],
      "finales_alternativos": {k: {"nombre": f['name'], "duracion_s": f['len'], "descripcion": f['desc'], "ev": f['ev'],
          "cuadros": [x.get('img') or ('negro' if x.get('black') else 'placa: ' + x.get('plate', '')) for x in f['seq']],
@@ -303,6 +303,6 @@ H = H.replace("guion v6)',''];", "guion v7, ronda 6)',''];\n  {const p=finPicked
 H = H.replace("if(!n) out.push('(Sin cambios todavía.)');", "if(!n&&!finPicked()) out.push('(Sin cambios todavía.)');")
 H = H.replace("const n=DATA.filter((_,i)=>hasChange(i)).length; $('#chg').textContent=n?`(${n})`:'';",
               "const n=DATA.filter((_,i)=>hasChange(i)).length+(finPicked()?1:0); $('#chg').textContent=n?`(${n})`:'';")
-H = H.replace("<title>Storyboard flashback · Cap. 2</title>", "<title>Storyboard flashback · Cap. 2 · v7</title>")
+H = H.replace("<title>Storyboard flashback · Cap. 3</title>", "<title>Storyboard flashback · Cap. 3 · v7</title>")
 open('index-v5.html', 'w').write(H)
 print('ok')

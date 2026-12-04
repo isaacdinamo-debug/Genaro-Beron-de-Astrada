@@ -6,7 +6,8 @@ extraer_datos.py — saca de los storyboards HTML los datos del animatic.
 
 Lee los <script> de:
   · storyboard-flashback/index.html     → animatic-ae/datos/cap1.json
-  · storyboard-cap2-lapiz/index.html    → animatic-ae/datos/cap2.json (con los finales A, B y C)
+  · storyboard-cap2-lapiz/index.html    → animatic-ae/datos/cap2.json (capítulo 3, con los finales A, B y C;
+                                          el id interno «cap2» y la carpeta conservan el número viejo)
 
 y reproduce exactamente el reloj del reproductor del storyboard:
   · cada unidad dura max(dur, LEAD + Σ(voz + GAP) − GAP + TAIL) (se estira si la voz no entra);
@@ -37,8 +38,8 @@ FPS = 24
 CAPS = [
     dict(id='cap1', carpeta='storyboard-flashback', nombre='Cap 1 · El hijo de la viuda',
          comp='Cap1 · El hijo de la viuda', render='cap1_hijo_de_la_viuda'),
-    dict(id='cap2', carpeta='storyboard-cap2-lapiz', nombre='Cap 2 · Lo que se reclama',
-         comp='Cap2 · Lo que se reclama (final A)', render='cap2_lo_que_se_reclama'),
+    dict(id='cap2', carpeta='storyboard-cap2-lapiz', nombre='Cap 3 · Lo que se reclama',
+         comp='Cap3 · Lo que se reclama (final A)', render='cap3_lo_que_se_reclama'),
 ]
 
 
@@ -78,7 +79,7 @@ def transicion(tr, final):
 
 
 def placa_txt(txt):
-    """«2 · Lo que se reclama» → kicker «Capítulo 2» + «Lo que se reclama» (como el storyboard)."""
+    """«3 · Lo que se reclama» → kicker «Capítulo 3» + «Lo que se reclama» (como el storyboard)."""
     p = txt.split(' · ')
     if re.fullmatch(r'\d+', p[0]):
         return dict(kicker='Capítulo ' + p[0], titulo=' · '.join(p[1:]))
@@ -362,7 +363,7 @@ def main():
             sub_e = subtitulos_de([dict(texto=e['texto'], quien=e['quien'], ini=e['audio_entra'] + i0, fin=e['audio_entra'] + i1)])
             e['subtitulos'] = sub_e
             for L in out['finales']['finales']:
-                srt(sub_e, os.path.join(AQUI, 'render', f'cap2_final_{L}_con_entrada.srt'))
+                srt(sub_e, os.path.join(AQUI, 'render', f'cap3_final_{L}_con_entrada.srt'))
         dest = os.path.join(AQUI, 'datos', c['id'] + '.json')
         with open(dest, 'w', encoding='utf-8') as fh:
             json.dump(out, fh, ensure_ascii=False, indent=1)

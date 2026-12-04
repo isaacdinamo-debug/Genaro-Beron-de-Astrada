@@ -1,5 +1,5 @@
 {
- "version": "guion v7 · ronda 6 · capítulo 2 «Lo que se reclama» (versión en flashback)",
+ "version": "guion v7 · ronda 6 · capítulo 3 «Lo que se reclama» (versión en flashback)",
  "duracion_con_final_A": "9:09",
  "unidades": [
   {
@@ -108,11 +108,11 @@
    "n": 5,
    "t": "0:48–0:56",
    "title": true,
-   "txt": "2 · Lo que se reclama",
+   "txt": "3 · Lo que se reclama",
    "ev": [
     [
      "rec",
-     "Placa tipográfica hecha en posproducción. Renumerada como capítulo 2 de la estructura en flashback."
+     "Placa tipográfica hecha en posproducción. Renumerada como capítulo 3 de la serie de cuatro capítulos."
     ]
    ]
   },
@@ -1355,7 +1355,7 @@
    "acc": "Nadie se mueve en la otra orilla. Corte a negro, un solo golpe de tambor.",
    "voz": [],
    "son": "Sin narrador y sin música. Agua y viento; el viento se corta al aparecer las lanzas. Negro: un solo golpe de tambor.",
-   "tr": "Negro → «3 · El precio».",
+   "tr": "Negro → «Capítulo 4 · Continuará».",
    "imgs": [
     "img/vA_rio.jpg",
     "img/vA_orilla.jpg",
@@ -1377,11 +1377,11 @@
    "n": 51,
    "t": "9:05–9:09",
    "title": true,
-   "txt": "3 · EL PRECIO",
+   "txt": "4 · Continuará",
    "ev": [
     [
      "rec",
-     "Placa tipográfica hecha en posproducción. Reemplaza «Continuará · 3 · El precio»."
+     "Placa tipográfica hecha en posproducción. Anuncia el capítulo 4, todavía sin título."
     ]
    ],
    "nuevo_r6": true
@@ -1391,7 +1391,7 @@
   "A": {
    "nombre": "A · Las lanzas en el horizonte",
    "duracion_s": 19,
-   "descripcion": "La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «3 · El precio».",
+   "descripcion": "La barcaza se aleja hacia el río; la cámara sigue el agua hasta la otra orilla y en la bruma aparece, inmóvil y en silencio, una línea de lanzas con banderolas que ocupa todo el horizonte. Negro, un solo golpe de tambor y «Capítulo 4 · Continuará».",
    "ev": [
     [
      "int",
@@ -1415,7 +1415,7 @@
   "B": {
    "nombre": "B · La respuesta que llega",
    "duracion_s": 18,
-   "descripcion": "En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «3 · El precio».",
+   "descripcion": "En Palermo, una mano sin rostro recibe el pliego de Corrientes, no lo abre, lo deja sobre una pila de pliegos cerrados y toma la pluma. Corte a negro con el sonido de la pluma y «Capítulo 4 · Continuará».",
    "ev": [
     [
      "rec",
@@ -1438,7 +1438,7 @@
   "C": {
    "nombre": "C · La cinta",
    "duracion_s": 17,
-   "descripcion": "En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «3 · El precio».",
+   "descripcion": "En primer plano, Genaro saca del bolsillo de la levita una cinta clara (la del «Ejército Libertador» del tomo 2) y la anuda despacio alrededor de su sombrero. No se ve ningún texto. Corte a negro y «Capítulo 4 · Continuará».",
    "ev": [
     [
      "cit",

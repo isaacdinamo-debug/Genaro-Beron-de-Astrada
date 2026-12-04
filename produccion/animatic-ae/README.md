@@ -1,4 +1,10 @@
-# Animatic en After Effects · capítulos 1 y 2
+# Animatic en After Effects · capítulos 1 y 3
+
+> **Numeración (4/12/2026):** la serie pasó a cuatro capítulos y «Lo que se reclama», el ex capítulo 2,
+> es ahora el **capítulo 3**. Las composiciones, las placas y los renders dicen capítulo 3
+> (`Cap3 · …`, `cap3_*.mp4`); el id interno `cap2`, `datos/cap2.json`, la música `cap2_musica.wav` y la
+> carpeta `storyboard-cap2-lapiz/` conservan el número viejo para no romper rutas. Las secciones con
+> fecha de más abajo cuentan cómo se hizo cada ronda y nombran «cap. 2» al capítulo de entonces.
 
 Los dos storyboards a lápiz con voces, pasados a un proyecto de **Adobe After Effects 2026**
 (`Beron_animatic.aep`) y renderizados a MP4 para verlos de corrido.
@@ -6,14 +12,14 @@ Los dos storyboards a lápiz con voces, pasados a un proyecto de **Adobe After E
 | Composición | Origen | Duración |
 |---|---|---|
 | `Cap1 · El hijo de la viuda` | `storyboard-flashback/index.html` (versión en flashback) | 8:00 |
-| `Cap2 · Lo que se reclama (final A)` | `storyboard-cap2-lapiz/index.html` (guion v7, ronda 6) | 9:09 |
-| `Final A/B/C · …` (carpeta *Cap 2 › Finales*) | el objeto `FIN` del mismo HTML | 19 / 18 / 17 s |
+| `Cap3 · Lo que se reclama (final A)` | `storyboard-cap2-lapiz/index.html` (guion v7, ronda 6) | 9:09 |
+| `Final A/B/C · …` (carpeta *Cap 3 › Finales*) | el objeto `FIN` del mismo HTML | 19 / 18 / 17 s |
 | `Comparar · Final X con entrada` | la entrada («Ahora le toca contestar», U49) + el final | 22,6 / 21,6 / 20,6 s |
-| `Cap2 · Lo que se reclama (final B)` y `(final C)` | el capítulo hasta la U49 + ese final | 9:08 / 9:07 |
+| `Cap3 · Lo que se reclama (final B)` y `(final C)` | el capítulo hasta la U49 + ese final | 9:08 / 9:07 |
 
-Renders (con `--finales`, también los tres `cap2_final_X_con_entrada`):
+Renders (con `--finales`, también los tres `cap3_final_X_con_entrada`):
 
-- `render/cap1_hijo_de_la_viuda.mp4`, `render/cap2_lo_que_se_reclama.mp4`: 1080p, H.264 CRF 20.
+- `render/cap1_hijo_de_la_viuda.mp4`, `render/cap3_lo_que_se_reclama.mp4`: 1080p, H.264 CRF 20.
   El grano del lápiz con el Ken Burns pesa unos 50 MB por minuto, así que **no van a git**
   (`.gitignore`); se rehacen con `node animatic-ae/armar.mjs --solo-render`.
 - `render/liviano/*_720p.mp4`: 720p, CRF 28, para ver de corrido y compartir. Éstos sí están en git.
@@ -40,6 +46,7 @@ cd "/Users/isaac/Documents/Genaro Beron de Astrada/produccion"
 node animatic-ae/armar.mjs                # datos → .aep → hojas de contacto → MP4 de los dos capítulos
 node animatic-ae/armar.mjs --finales      # lo mismo y además los tres finales con su entrada
 node animatic-ae/armar.mjs --solo-armar   # sólo el .aep (sin render)
+node animatic-ae/armar.mjs --solo=cap2     # sólo el capítulo 3 (id interno cap2); se combina con --finales
 node animatic-ae/armar.mjs --solo-render  # sólo el render del .aep que ya está (p. ej. después de ajustarlo a mano)
 python3 animatic-ae/extraer_datos.py      # sólo los JSON (avisa si una unidad se estira por la voz o falta un archivo)
 ```
@@ -69,7 +76,7 @@ del storyboard. Todo está ajustado al cuadro de 24 fps.
   sirven para saltar de unidad en unidad.
 - **Capas de imagen** (`U07a · u07a.jpg`): Ken Burns lento del 100 al 106 % con un leve
   desplazamiento que crece con la escala, así nunca se ve el borde. Las unidades con «empuje» del
-  storyboard (U27 y U50 del cap. 2, los últimos cuadros de los finales) van al 112 % sin
+  storyboard (U27 y U50 del cap. 3, los últimos cuadros de los finales) van al 112 % sin
   desplazamiento. Para cambiar un cuadro: *Reemplazar metraje* sobre el ítem de *Imágenes*.
 - **Transiciones:** entre cuadros de una misma unidad, disolvencia de 0,6 s (como el storyboard).
   Entre unidades, lo que dice la transición del guion: «Fundido» → fundido encadenado de 1 s
@@ -80,9 +87,9 @@ del storyboard. Todo está ajustado al cuadro de 24 fps.
   se corre la capa; si se estira una unidad, hay que correr a mano las capas que siguen (o cambiar
   la duración en el storyboard y regenerar).
 - **Placas** (*Cap › Placas*): precomposiciones con papel blanco y capas de texto serif en tinta
-  negra («Capítulo 2 / Lo que se reclama», «Meses antes», «El hijo de la viuda / Continuará»,
-  «Capítulo 3 / El precio»). Se editan con doble clic en el texto. Las **fechas** («31 de marzo de
-  1839 · Pago Largo», «Corrientes · hacia 1811», «1838») y el rótulo «Constitución» (U25 del cap. 2)
+  negra («Capítulo 3 / Lo que se reclama», «Meses antes», «El hijo de la viuda / Continuará»,
+  «Capítulo 4 / Continuará»). Se editan con doble clic en el texto. Las **fechas** («31 de marzo de
+  1839 · Pago Largo», «Corrientes · hacia 1811», «1838») y el rótulo «Constitución» (U25 del cap. 3)
   son capas de texto en la composición principal, con un halo blanco para leerse sobre el lápiz.
   Tipografía: Cormorant Garamond si está instalada (la del storyboard); si no, Baskerville, y si no,
   Georgia. En esta máquina salió **Baskerville**.
@@ -93,16 +100,16 @@ del storyboard. Todo está ajustado al cuadro de 24 fps.
 - **Sonido:** sólo voces y los dos efectos de los finales (tambor y pluma). Los ambientes de la
   columna «Sonido» del storyboard no tienen archivo todavía.
 
-## Finales del capítulo 2
+## Finales del capítulo 3
 
 La composición principal usa el **final A** («Las lanzas en el horizonte», recomendado), que en el
 storyboard ya son las unidades 50 y 51. Los finales **B** («La respuesta que llega») y **C** («La
-cinta») están en *Cap 2 › Finales*, cada uno en tres formas: el final solo, el final con su entrada
+cinta») están en *Cap 3 › Finales*, cada uno en tres formas: el final solo, el final con su entrada
 para comparar, y el capítulo completo con ese final. Para cambiar de final en el render:
 
 ```bash
 "/Applications/Adobe After Effects 2026/aerender" -project animatic-ae/Beron_animatic.aep \
-  -comp "Cap2 · Lo que se reclama (final B)" -output /tmp/cap2_finalB.mov
+  -comp "Cap3 · Lo que se reclama (final B)" -output /tmp/cap3_finalB.mov
 ```
 
 ## Archivos grandes
@@ -119,9 +126,9 @@ node animatic-ae/empaquetar.mjs              # recursos + .aep + verificación +
 node animatic-ae/empaquetar.mjs --sin-render # igual, copiando los MP4 de animatic-ae/render
 ```
 
-Arma `entregables/Beron_animatic_AE_caps1-2/` y su `.zip` (fuera de git, por el peso): un
+Arma `entregables/Beron_animatic_AE_caps1-3/` y su `.zip` (fuera de git, por el peso): un
 `Beron_animatic.aep` regenerado con `build_animatic.jsx` que sólo apunta a archivos del paquete
-(`(Footage)/cap1|cap2/imagenes|audio` y `(Footage)/finales_cap2/A|B|C`, con las imágenes en su
+(`(Footage)/cap1|cap3/imagenes|audio` y `(Footage)/finales_cap3/A|B|C`, con las imágenes en su
 original de alta resolución), los MP4 en `Render/`, los scripts y datos en `Scripts/` y un `LEEME.txt`
 (copia en `animatic-ae/LEEME_entregable.txt`). Antes de comprimir, copia el paquete a una carpeta
 temporal, esconde el original y abre la copia en After Effects: si un recurso falta o apunta fuera
@@ -185,7 +192,7 @@ animatic-ae/.venv-musica/bin/python animatic-ae/musica.py verificar   # niveles 
 
 `extraer_datos.py` arma los subtítulos con el texto exacto de cada línea y sus tiempos reales (entrada
 de la capa más el sonido audible del MP3, sin su silencio inicial ni final) y escribe
-`render/cap1_hijo_de_la_viuda.srt`, `render/cap2_lo_que_se_reclama.srt` y los de los tres finales con
+`render/cap1_hijo_de_la_viuda.srt`, `render/cap3_lo_que_se_reclama.srt` y los de los tres finales con
 entrada. Hasta dos líneas de 42 caracteres; una línea de voz más larga se parte en subtítulos
 sucesivos (por frase, por coma o por palabra) y el tiempo se reparte por caracteres. La voz lectora
 (cartas y documentos) va en cursiva. Como cada subtítulo es una sola voz, no hace falta el guion de
