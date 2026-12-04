@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 4 · Maqueta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f6f4ef; --hoja:#fffefb; --grafito:#1f1f1d; --gris:#5d5b55; --tenue:#8c897f; --linea:#d9d5ca;
+  --celeste:#6fa8d6; --celeste-suave:#e4f0f9; --punzo:#a3322a;
+  --doc:#1f6f4a; --docx:#2f7f8f; --cit:#6b5b16; --int:#5b4a8a; --rec:#8a5a2b; --fic:#9a3b3b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--grafito);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 24px 80px}
+header h1{font:600 44px/1.05 "Cormorant Garamond",Georgia,serif;margin:2px 0 6px;letter-spacing:.2px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.arco{font:italic 500 21px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--gris);max-width:1100px;margin:6px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--gris)}
+.meta b{color:var(--grafito)}
+nav.tabs{display:flex;gap:6px;margin:20px 0 14px;flex-wrap:wrap}
+nav.tabs a{font-size:13px;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;text-decoration:none;color:var(--grafito);background:var(--hoja)}
+nav.tabs a:hover{border-color:var(--grafito)}
+
+/* línea de tiempo */
+.tl{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--linea);background:var(--hoja)}
+.tl div{position:relative;border-right:1px solid var(--papel);display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--gris);cursor:pointer}
+.tl div:last-child{border-right:0}
+.tl div .v{position:absolute;left:0;top:0;height:9px;background:var(--grafito);opacity:.75}
+.tl div span{padding-bottom:3px}
+.tl div:hover{background:#efece4}
+.actos{display:flex;margin-top:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.actos div{border-left:1px solid var(--linea);padding-left:6px}
+.leyenda-tl{font-size:12px;color:var(--tenue);margin:6px 0 18px}
+.leyenda-tl i{display:inline-block;width:18px;height:6px;background:var(--grafito);opacity:.75;vertical-align:middle;margin-right:4px}
+
+/* tira */
+.tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+@media (max-width:1300px){.tira{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:800px){.tira{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tira{grid-template-columns:1fr}.wrap{padding:18px 16px 60px}header h1{font-size:34px}}
+.c{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.c .img{position:relative;aspect-ratio:16/9;background:#eee;cursor:zoom-in}
+.c img{width:100%;height:100%;object-fit:cover;display:block}
+.c .n{position:absolute;left:6px;top:6px;background:rgba(255,254,251,.92);border-radius:4px;font:600 12px Inter;padding:1px 6px}
+.c .t{position:absolute;right:6px;top:6px;background:rgba(31,31,29,.82);color:#fff;border-radius:4px;font:500 11px Inter;padding:1px 6px}
+.c .reuso{position:absolute;left:6px;bottom:6px;background:rgba(255,254,251,.92);border-radius:4px;font-size:10.5px;padding:1px 6px;color:var(--gris)}
+.c .body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c h3{margin:0;font:600 19px/1.1 "Cormorant Garamond",Georgia,serif}
+.c .acc{font-size:12.5px;line-height:1.4;color:var(--grafito)}
+.c .voz{font-size:12px;line-height:1.35;color:var(--gris);border-left:2px solid var(--grafito);padding-left:7px}
+.c .voz b{font-weight:600;font-size:10.5px;letter-spacing:.06em;color:var(--grafito)}
+.c .voz.muda{border-left-color:var(--linea);font-style:italic}
+.ev{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.evt{font-size:11px;line-height:1.35;color:var(--tenue);display:none}
+.c:hover .evt{display:block}
+.chip{font-size:10.5px;font-weight:600;letter-spacing:.04em;border-radius:3px;padding:1px 5px;color:#fff;cursor:help}
+.chip.doc{background:var(--doc)}.chip.docx{background:var(--docx)}.chip.cit{background:var(--cit)}.chip.int{background:var(--int)}.chip.rec{background:var(--rec)}.chip.fic{background:var(--fic)}
+.actag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);line-height:1.3}.actag b{color:var(--grafito)}
+.c.inicio{border-top:3px solid var(--grafito)}
+.ac{grid-column:1/-1;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);margin:6px 0 -4px;border-top:1px solid var(--linea);padding-top:8px}
+.ac b{color:var(--grafito);font-weight:600}
+
+section{margin-top:40px}
+section>h2{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr}}
+.box{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:14px 16px}
+.box h4{margin:0 0 6px;font:600 18px "Cormorant Garamond",Georgia,serif}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.small{font-size:13px;color:var(--gris)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.no li{color:var(--gris)}
+.no li b{color:var(--grafito)}
+
+/* decisiones */
+.dec{background:var(--hoja);border:1px solid var(--linea);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.dec h4{margin:0 0 3px;font:600 20px "Cormorant Garamond",Georgia,serif}
+.dec .q{font-size:13px;color:var(--gris);margin-bottom:8px}
+.op{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--linea);border-radius:6px;margin:6px 0;cursor:pointer;background:#fff}
+.op:hover{border-color:var(--gris)}
+.op input{margin-top:3px}
+.op.sel{border-color:var(--grafito);background:#f3f1ea}
+.op .rec{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--doc);margin-left:6px}
+.op .d{font-size:12.5px;color:var(--gris)}
+.dec textarea{width:100%;min-height:44px;margin-top:6px;border:1px solid var(--linea);border-radius:6px;padding:7px 9px;font:13px Inter;background:#fff;resize:vertical}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button{font:600 13px Inter;border:1px solid var(--grafito);background:var(--grafito);color:#fff;border-radius:6px;padding:9px 14px;cursor:pointer}
+button.sec{background:transparent;color:var(--grafito)}
+.ok{font-size:13px;color:var(--doc)}
+
+.fichas{display:flex;gap:12px;flex-wrap:wrap}
+.fichas figure{margin:0;width:200px;background:var(--hoja);border:1px solid var(--linea);border-radius:8px;overflow:hidden}
+.fichas img{width:100%;display:block;cursor:zoom-in}
+.fichas figcaption{font-size:12px;padding:6px 8px;color:var(--gris)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--gris);margin-top:8px}
+
+#lb{position:fixed;inset:0;background:rgba(20,20,18,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;flex-direction:column;gap:10px}
+#lb img{max-width:96vw;max-height:84vh;border-radius:4px}
+#lb p{color:#eee;margin:0;max-width:900px;text-align:center;font-size:14px}
+footer{margin-top:50px;font-size:12px;color:var(--tenue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">El héroe olvidado · La decisión de Genaro · Capítulo 4 · Maqueta visual</div>
+  <h1 id="titulo">4 · Antes que doblada, rota</h1>
+  <p class="arco">Euforia de un pueblo que se arma → la espera y la soledad → la caída que ya habíamos visto, ahora entendida → el silencio del terror → la memoria que guardan las mujeres. Corrientes no se arrodilla: recuerda.</p>
+  <div class="meta">
+    <span><b>14 momentos</b> en <b>6:50</b></span>
+    <span>Voz en <b id="pvoz">40 %</b> del tiempo, con la música por delante</span>
+    <span>Violencia siempre fuera de campo</span>
+    <span>Fuentes: tomo 2, cap. 5 a 9 y epílogo, más hechos verificados fuera de los tomos (marcados)</span>
+  </div>
+  <nav class="tabs">
+    <a href="#tira">La tira</a><a href="#enlaces">Enlace con los capítulos 1 y 3</a><a href="#entra">Qué entra y qué no</a><a href="#decisiones">Decisiones</a><a href="#fichas">Fichas</a>
+  </nav>
+</header>
+
+<div id="tlwrap"></div>
+<div class="tira" id="tira"></div>
+
+<section id="enlaces">
+  <h2>Enlace con los capítulos 1 y 3</h2>
+  <div class="cols">
+    <div class="box"><h4>Viene del capítulo 3</h4>
+      <p class="small">«Lo que se reclama» cierra con la barcaza que se va y una línea de lanzas inmóviles en el horizonte. El capítulo 4 abre con el mismo lacre del capítulo 3, ahora en tres pliegos: la respuesta que Corrientes eligió. Las lanzas del horizonte son las que se cierran en el momento 8.</p></div>
+    <div class="box"><h4>Cierra el prólogo del capítulo 1</h4>
+      <p class="small">El capítulo 1 abre en Pago Largo sin explicar nada: Silva, el caballo, las lanzas, el cielo. Acá vuelve <b>desde los ojos de Silva</b>, que se aleja (momento 8), y el espectador ya sabe por qué Genaro está solo: Rivera no vino (5) y la reserva se fue (7). El cielo (9) es el mismo cuadro, pero esta vez no hay corte a la infancia: se sostiene.</p></div>
+    <div class="box"><h4>Rimas con la infancia</h4>
+      <ul class="small">
+        <li><b>Los muebles que salen por la puerta</b>: en 1811, por el pleito; en 1839, por el embargo (12). La misma pobreza, ahora como prueba.</li>
+        <li><b>La beba</b> que cargan las hermanas en el capítulo 1 es Margarita, que en 1903, a los 92 años, dona el rizo (14).</li>
+        <li><b>San Sebastián atravesado por flechas</b>: nunca se muestran las lanzas en el cuerpo; la rima la completa el espectador.</li>
+        <li><b>Los ojos claros mirando el cielo</b>: el chico de 1811, el hombre de 1839 y, al final, un chico del aula de 1903.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="entra">
+  <h2>Qué entra y qué no</h2>
+  <div class="dos">
+    <div class="box"><h4>Entra</h4>
+      <ul class="small">
+        <li><b>Los tres papeles</b>: pronunciamiento (28/12/1838), tratado con Rivera (31/12/1838) y decreto de guerra a <i>las personas</i> de Rosas y Echagüe (28/2/1839), resueltos en un solo plano de lacre y tres placas.</li>
+        <li><b>El pueblo que llega solo</b> y la <b>divisa celeste y blanca</b> que reemplaza a la punzó: Corrientes como protagonista colectivo.</li>
+        <li><b>La espera de Rivera</b> y el chasque que vuelve sin nada: es el giro de thriller del capítulo.</li>
+        <li><b>Pago Largo, 31/3/1839</b>: el caballo bayo, la reserva que se retira, Silva, el cielo. Nada de impactos.</li>
+        <li><b>La matanza de prisioneros</b>, solo por el sonido de la banda y el montón de armas entregadas.</li>
+        <li><b>Las hermanas recuperando el cuerpo</b> de noche con un fraile y enterrándolo con la madre.</li>
+        <li><b>«Hijo ingrato», el edicto y el embargo</b> de la casa de Bernarda, con el inventario real.</li>
+        <li><b>La memoria</b>: la cruz de ñandubay de un sobreviviente y el rizo que Margarita dona en 1903.</li>
+      </ul></div>
+    <div class="box no"><h4>Queda afuera (y por qué)</h4>
+      <ul class="small">
+        <li><b>Federico, Gamarra y el teniente Alarcón</b> (T2, cap. 6 y 8): son ficción. Su núcleo, la promesa de vida y la música, queda sin personajes inventados. Ver la decisión 2.</li>
+        <li><b>Echagüe mostrándole la carta de Rosas a Alarcón</b>: la carta del 25/3/1839 no menciona prisioneros; usarla como orden del degüello es una interpretación del tomo.</li>
+        <li><b>La manea y la mutilación</b>: la manea es «incierta» según otras fuentes; fuera de campo y fuera del guion.</li>
+        <li><b>El kepí bordado con «Constitución en Federación»</b>: es del tomo y anacrónico; Genaro usa sombrero (ver la investigación de vestuario).</li>
+        <li><b>Las polcas</b> de la banda y del fogón: la polca llega a París hacia 1840-44; van cielitos y marchas.</li>
+        <li><b>El fogón del epílogo con Leónidas y Héctor</b> y el discurso de las Termópilas: explican lo que la imagen ya muestra.</li>
+        <li><b>El tratado de Curuzú Cuatiá</b> (60.000 pesos, ganado, Misiones), el fusilamiento de Cullen en junio y el guaraní usado como señuelo en el monte: verdaderos, pero abren otro capítulo. Quedan para el documental.</li>
+        <li><b>El retrato de Paysen</b> para las hermanas: posible inserto de 3 s en el momento 4 si sobra tiempo.</li>
+      </ul></div>
+  </div>
+  <div class="box" style="margin-top:14px"><h4>Avisos de rigor</h4>
+    <ul class="small">
+      <li>El tomo 2 dice «sin tumba» e «insepulto» (cap. 8). Es falso: la familia recuperó el cuerpo y lo enterró con la madre en el cementerio de La Cruz; hoy está en la Catedral y es Sepulcro Histórico Nacional. El propio tomo lo admite en las referencias del cap. 7.</li>
+      <li>El tomo 2 describe un «caballo oscuro»; las fuentes fuera de los tomos dicen <b>bayo</b>. La maqueta usa bayo, como el capítulo 1.</li>
+      <li>El tomo 2 funde en una escena de abril el «hijo ingrato» (9/4/1839) y el embargo (12/8/1839). En el inventario omite «una casa con tres piezas» y cambia el farol por un velador. La casa era de Bernarda.</li>
+      <li>El tomo 2 lee 1.960 y 800 como suma; otras fuentes dan «cerca de 2.000, incluidos 800». Si va una cifra en placa, conviene la segunda forma.</li>
+      <li>Silva es alférez en el relato y capitán en las referencias del tomo. La maqueta mantiene la ficha del capítulo 1.</li>
+    </ul></div>
+</section>
+
+<section id="decisiones">
+  <h2>Decisiones</h2>
+  <p class="small">Cada elección se guarda sola en este navegador. Las marcadas como recomendadas son las que usa la tira de arriba.</p>
+  <div id="decs"></div>
+  <div class="bar"><button id="copiar">Copiar mis decisiones</button><button class="sec" id="reset">Volver a las recomendadas</button><span class="ok" id="okmsg"></span></div>
+</section>
+
+<section id="fichas">
+  <h2>Fichas de personaje usadas</h2>
+  <div class="fichas">
+    <figure><img src="../storyboard-flashback/img/ficha_genaro.jpg" alt="Ficha de Genaro en campaña"><figcaption>Genaro en campaña · del capítulo 1</figcaption></figure>
+    <figure><img src="../storyboard-flashback/img/ficha_silva.jpg" alt="Ficha de Silva"><figcaption>Alférez Justino Silva · del capítulo 1</figcaption></figure>
+    <figure><img src="../storyboard-flashback/img/ficha_hermanas.jpg" alt="Ficha de las hermanas niñas"><figcaption>Las hermanas en 1811 · del capítulo 1</figcaption></figure>
+    <figure><img src="img/f_hermanas.jpg" alt="Ficha de Bernarda y Margarita de luto"><figcaption>Bernarda y Margarita en 1839, de luto · nueva, a partir de la de 1811</figcaption></figure>
+  </div>
+  <div class="leyenda">
+    <span><span class="chip doc">doc</span> hecho documentado, también en los tomos</span>
+    <span><span class="chip docx">doc+</span> documentado fuera de los tomos</span>
+    <span><span class="chip cit">cit</span> cita o dato de las referencias del tomo, sin cotejar</span>
+    <span><span class="chip int">int</span> interpretación</span>
+    <span><span class="chip rec">rec</span> recreación (puesta en escena inventada)</span>
+    <span><span class="chip fic">fic</span> ficción del tomo</span>
+  </div>
+</section>
+
+<footer>Maqueta del capítulo 4 · 4 de diciembre de 2026 · Cuadros a lápiz de trabajo, no definitivos. Los textos en pantalla (fechas, lema) se agregan en edición.</footer>
+</div>
+
+<div id="lb"><img alt=""><p></p></div>
+
+<script>
+const ACTOS=[
+  {desde:1,nombre:"I · El pueblo en armas",lugar:"Corrientes y Ávalos, dic. 1838 – feb. 1839"},
+  {desde:4,nombre:"II · La espera",lugar:"La marcha al sur, marzo de 1839"},
+  {desde:6,nombre:"III · Pago Largo",lugar:"31 de marzo de 1839"},
+  {desde:11,nombre:"IV · Lo que guardan",lugar:"1839 – 1903"}
+];
+const M=[
+ {n:1,tit:"Tres sellos",ini:0,dur:25,voz:12,img:"img/m01.jpg",
+  acc:"Una mano lacra tres pliegos a la luz de una vela. Tres placas: 28 de diciembre, 31 de diciembre, 28 de febrero. El mismo lacre del capítulo 3, ahora para no volver atrás.",
+  linea:["NARRADOR","En dos meses, Corrientes firmó tres papeles. El último no tenía vuelta atrás."],
+  ev:[["doc","Fechas del pronunciamiento, el tratado con Rivera y el decreto de guerra (dossier; el decreto, citado en T2 cap. 4)."],["int","El tomo 2 dice guerra «solo a la persona de Rosas»; el decreto nombra también a Echagüe."],["rec","El gesto del lacre."]]},
+ {n:2,tit:"Llegan solos",ini:25,dur:45,voz:25,img:"img/m02.jpg",
+  acc:"Llegan a caballo y a pie, con sus propias armas. El estanciero y el peón comparten el mate. Genaro revisa las monturas él mismo; un viejo le habla en guaraní.",
+  linea:["EL VIEJO (en guaraní)","Ya no puedo montar como antes, pero todavía sé cargar un fusil."],
+  ev:[["cit","Voluntarios con sus caballos y armas, empréstito patriótico (T2 cap. 5, referencias)."],["docx","«En su gran mayoría ni uniformes tenían» (El Litoral)."],["fic","El viejo y su diálogo (T2 cap. 5)."]]},
+ {n:3,tit:"El color",ini:70,dur:25,voz:10,img:"img/m03.jpg",
+  acc:"Una cinta punzó cae al barro. Manos de mujeres cosen cintas celestes y blancas en los sombreros. Miles de cintas al viento.",
+  linea:["GENARO","Ese color no es Corrientes."],
+  ev:[["cit","Orden general que cambia la divisa punzó por cintas celestes y blancas (T2 cap. 5, referencias)."],["rec","La frase."],["int","El kepí bordado con el lema es del tomo y anacrónico: no se usa."]]},
+ {n:4,tit:"Cartas a Rivera",ini:95,dur:35,voz:18,img:"img/m04.jpg",
+  acc:"De noche, en la tienda, Genaro escribe a la luz de una vela de sebo. Lacra, entrega, los chasques salen al galope. Cada noche, la misma pregunta.",
+  linea:["GENARO (lee lo que escribe)","Cuanto antes nos aproximemos, más segura será la victoria."],
+  ev:[["cit","Carta real a Rivera citada en T2 cap. 6, sin cotejar."],["doc","Tratado con Rivera del 31/12/1838 (dossier)."],["rec","La tienda, el ayudante, la rutina."]]},
+ {n:5,tit:"No están",ini:130,dur:35,voz:20,img:"img/m05.jpg",
+  acc:"Vuelve un chasque embarrado con el caballo reventado. Genaro no dice nada. Afuera la tropa canta un cielito. Decide no decírselo esa noche.",
+  linea:["EL CHASQUE","No están, señor. No cruzaron el río."],
+  ev:[["cit","Rivera nunca cruzó para apoyarlo (T2 cap. 6, referencias)."],["rec","El chasque y el diálogo."],["int","El tomo dice «polca temprana»: anacrónico, va un cielito."]]},
+ {n:6,tit:"Buena tierra",ini:165,dur:30,voz:15,img:"img/m06.jpg",
+  acc:"Placa: Pago Largo, 31 de marzo de 1839. Amanecer gris. Genaro recorre la línea en su caballo bayo. Un sargento viejo le acomoda la cinta a un muchacho.",
+  linea:["EL SARGENTO","Si no vuelvo, decile a la vieja que caí en buena tierra."],
+  ev:[["doc","Fecha y lugar."],["docx","Caballo bayo (Mantilla, citado por la Legislatura en 2013); el tomo dice oscuro."],["fic","El sargento y el muchacho (T2 cap. 7)."]]},
+ {n:7,tit:"La reserva",ini:195,dur:20,voz:0,img:"img/m07.jpg",
+  acc:"En medio de la batalla, Genaro se da vuelta: la reserva se retira sin haber peleado. El sonido se vacía.",
+  linea:null,
+  ev:[["cit","La reserva de Ramírez se retira sin combatir (Palma, citado en T2 cap. 7)."],["rec","El encuadre desde su espalda."]]},
+ {n:8,tit:"El testigo",ini:215,dur:30,voz:12,img:"img/m08.jpg",
+  acc:"El prólogo del capítulo 1, desde los ojos de Silva que se aleja al galope: a lo lejos, Genaro solo, y un anillo de lanzas que se cierra.",
+  linea:["GENARO (eco del capítulo 1)","Alguien tiene que contarlo."],
+  ev:[["cit","La escena con Silva y el caballo fresco (T2 cap. 7, referencias)."],["docx","Tradición: «Seguid vosotros, yo he venido a vencer o morir» (El Litoral)."],["int","El punto de vista del testigo."]]},
+ {n:9,tit:"El cielo",ini:245,dur:30,voz:8,img:"img/m09_cap1_u04a.jpg",reuso:"Cuadro del capítulo 1",
+  acc:"El mismo cielo del capítulo 1. Esta vez no hay corte a la infancia: se sostiene, y todo se apaga. Nunca se ve el impacto.",
+  linea:["GENARO","He venido a vencer o a morir."],
+  ev:[["cit","La frase (Gómez, p. 247, citado en T2 cap. 7)."],["docx","Caballo boleado y 17 o 18 lanzazos: no se muestran."],["fic","El cielo «celeste y blanco» que ve al morir (T2)."]]},
+ {n:10,tit:"La música",ini:275,dur:30,voz:0,img:"img/m10.jpg",
+  acc:"Una banda toca piezas alegres. Adelante, el montón de armas entregadas por quienes se rindieron. La cámara no se da vuelta.",
+  linea:null,
+  ev:[["docx","Cerca de 800 prisioneros degollados con banda de música (Infobae)."],["cit","«Alegres piezas, como si se tratase de una fiesta» (crónicas de 1939, en T2 cap. 8)."],["int","La carta de Rosas como orden del degüello es una inferencia del tomo: no se usa."]]},
+ {n:11,tit:"La noche de las hermanas",ini:305,dur:30,voz:0,img:"img/m11.jpg",
+  acc:"De noche, Bernarda y Margarita, con un fraile y un farol tapado, envuelven el cuerpo en un poncho y se lo llevan para enterrarlo con su madre.",
+  linea:null,
+  ev:[["docx","Un cura y las hermanas recuperan el cuerpo y lo entierran en la tumba de la madre (Legislatura 2013, Infobae)."],["int","El tomo 2 dice «sin tumba»: contradice este hecho."],["rec","El farol, el carro, el fraile."]]},
+ {n:12,tit:"Catorce libros",ini:335,dur:30,voz:20,img:"img/m12.jpg",
+  acc:"Placa: Corrientes, 1839. Los soldados sacan la mesa y las sillas al carro mientras se lee el inventario. Bernarda, de luto, no se mueve de la puerta.",
+  linea:["EL SARGENTO (lee)","Una mesa ordinaria. Catorce libros. Dos docenas de sillas de esterilla."],
+  ev:[["doc","«Hijo ingrato» (9/4/1839), edicto que emplaza al muerto y embargo de la casa de Bernarda (12/8/1839), con su inventario."],["int","El tomo funde abril y agosto y cambia el farol por un velador."],["fic","El discurso de Bernarda ante el comandante (T2 cap. 9)."]]},
+ {n:13,tit:"La cruz de ñandubay",ini:365,dur:15,voz:10,img:"img/m13.jpg",
+  acc:"Años después, un carpintero viejo, sobreviviente de Pago Largo, clava una cruz de ñandubay al pie del árbol.",
+  linea:["NARRADOR","Antes que doblada, rota."],
+  ev:[["docx","Victorio Gauna, sobreviviente y carpintero, levanta la cruz (dossier)."],["cit","La cruz al pie del ñandubay (Udaondo, en T2 epílogo) y el verso de Roldán."]]},
+ {n:14,tit:"El rizo",ini:380,dur:30,voz:15,img:"img/m14.jpg",
+  acc:"1903. Margarita, de 92 años, entrega a una escuela un mechón de pelo claro guardado en un papel. Un chico del aula mira por la ventana, al cielo. Placa final: Patria · Libertad · Constitución.",
+  linea:["MARGARITA","Era de mi hermano."],
+  ev:[["docx","Margarita dona el rizo el 21/4/1903, a los 92 años, a la Escuela Graduada N.º 1 (Legislatura 2013)."],["cit","El lema en la bandera de Corrientes desde 1840 (T2 epílogo II)."],["rec","La frase, el aula y el chico que mira el cielo."]]}
+];
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const TOTAL=M.reduce((a,m)=>a+m.dur,0), VOZ=M.reduce((a,m)=>a+m.voz,0);
+document.getElementById("pvoz").textContent=Math.round(VOZ/TOTAL*100)+" %";
+const etiqueta={doc:"doc",docx:"doc+",cit:"cit",int:"int",rec:"rec",fic:"fic"};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+
+// línea de tiempo
+let tl='<div class="tl">'+M.map(m=>`<div style="flex:${m.dur}" title="${m.n} · ${esc(m.tit)} · ${fmt(m.ini)}–${fmt(m.ini+m.dur)} · voz ${m.voz} s" onclick="document.getElementById('c${m.n}').scrollIntoView({behavior:'smooth',block:'center'})"><i class="v" style="width:${m.voz/m.dur*100}%"></i><span>${m.n}</span></div>`).join("")+'</div>';
+tl+='<div class="actos">'+ACTOS.map((a,i)=>{const fin=(ACTOS[i+1]?ACTOS[i+1].desde:15);const d=M.filter(m=>m.n>=a.desde&&m.n<fin).reduce((s,m)=>s+m.dur,0);return `<div style="flex:${d}">${a.nombre}</div>`}).join("")+'</div>';
+tl+='<div class="leyenda-tl"><i></i>Barra oscura: parte del momento con voz. El tramo de Pago Largo a la noche de las hermanas (7 a 11) va casi sin palabras: lo cuentan la música y el sonido.</div>';
+document.getElementById("tlwrap").innerHTML=tl;
+
+// tira
+let h="";
+M.forEach(m=>{
+  const a=ACTOS.find(x=>x.desde===m.n);
+  h+=`<article class="c${a?' inicio':''}" id="c${m.n}">
+   <div class="img" data-cap="${m.n} · ${esc(m.tit)} — ${esc(m.acc)} || ${esc(m.ev.map(e=>etiqueta[e[0]]+': '+e[1]).join('  ·  '))}"><img src="${m.img}" alt="${esc(m.tit)}" loading="lazy"><span class="n">${m.n}</span><span class="t">${fmt(m.ini)} · ${m.dur} s</span>${m.reuso?`<span class="reuso">${m.reuso}</span>`:""}</div>
+   <div class="body">${a?`<div class="actag"><b>${a.nombre}</b><br>${a.lugar}</div>`:""}<h3>${m.tit}</h3><div class="acc">${m.acc}</div>
+   ${m.linea?`<div class="voz"><b>${m.linea[0]}</b><br>«${m.linea[1]}»</div>`:`<div class="voz muda">Sin voz: música y sonido</div>`}
+   <div class="ev">${m.ev.map(e=>`<span class="chip ${e[0]}" title="${esc(e[1])}">${etiqueta[e[0]]}</span>`).join("")}</div>
+   <div class="evt">${m.ev.map(e=>`<b>${etiqueta[e[0]]}</b> ${e[1]}`).join("<br>")}</div>
+   </div></article>`;
+});
+document.getElementById("tira").innerHTML=h;
+
+// lightbox
+const lb=document.getElementById("lb");
+document.addEventListener("click",e=>{
+  const d=e.target.closest(".img"); const f=e.target.closest(".fichas img");
+  if(d){lb.querySelector("img").src=d.querySelector("img").src;lb.querySelector("p").innerHTML=esc(d.dataset.cap).replace(" || ","<br><small style='color:#bbb'>")+"</small>";lb.style.display="flex";}
+  else if(f){lb.querySelector("img").src=f.src;lb.querySelector("p").textContent=f.alt;lb.style.display="flex";}
+  else if(e.target.closest("#lb")) lb.style.display="none";
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.style.display="none"});
+
+// decisiones
+const D=[
+ {id:"titulo",t:"1. Título del capítulo",q:"La serie ya tiene «El hijo de la viuda» y «Lo que se reclama». El 2 todavía no tiene título.",
+  ops:[["Antes que doblada, rota","El verso del ñandubay que cierra el capítulo; dice la idea sin nombrar la derrota.",1],
+       ["El precio","El que anunciaba el capítulo 3; claro, pero no se apoya en ninguna imagen del capítulo.",0],
+       ["La lanza y el cielo","El título del cap. 7 del tomo 2; muy visual, pero adelanta la muerte.",0],
+       ["Lo que no cabe en los carros","Viene de Bernarda en el embargo; pone el centro en la memoria.",0]]},
+ {id:"matanza",t:"2. Cuánto mostrar de la matanza",q:"Los tomos la cuentan con detalle y con personajes de ficción (Federico, Alarcón).",
+  ops:[["Solo sonido: la banda y el montón de armas","Nada de cuerpos ni cuchillos. La música alegre hace el horror (momento 10).",1],
+       ["Sonido y una placa sobre negro","Lo mismo, y al final una línea: «Cerca de 2.000 muertos. 800 de ellos, prisioneros».",0],
+       ["Con Federico y Alarcón, fuera de campo","La promesa de vida y la traición contadas con los personajes del tomo; suma 40 s y es ficción.",0]]},
+ {id:"hermanas",t:"3. El rescate del cuerpo por las hermanas",q:"Es un hecho documentado fuera de los tomos y el tomo 2 lo contradice («sin tumba»).",
+  ops:[["Sí, sin palabras, 30 s","Bernarda, Margarita, un fraile y un farol. Es la Antígona correntina (momento 11).",1],
+       ["Sí, y con el mechón","Suma 10 s: unas jóvenes le cortan un mechón antes de enterrarlo; prepara el rizo de 1903.",0],
+       ["No: solo lo dice el narrador","Ahorra 30 s y sigue más de cerca al tomo, pero pierde la escena más fuerte del final.",0]]},
+ {id:"prologo",t:"4. Cómo vuelve el prólogo del capítulo 1",q:"Tiene que cerrar el círculo sin repetirse.",
+  ops:[["Desde los ojos de Silva, el testigo","Genaro, pequeño a lo lejos, y el anillo de lanzas; después, el mismo cielo sostenido (momentos 8 y 9).",1],
+       ["El mismo plano, con otro sonido","Se repite el cuadro del capítulo 1, pero ahora se oye la reserva que se va y la banda a lo lejos.",0],
+       ["No vuelve: solo el cielo","El capítulo salta de la reserva al cielo; el espectador completa el resto.",0]]},
+ {id:"final",t:"5. Cómo termina la serie",q:"El final tiene que darle sentido a los cuatro capítulos: memoria y Corrientes.",
+  ops:[["El rizo de 1903 y un chico que mira el cielo","Margarita, la beba del capítulo 1, entrega el mechón a una escuela; un chico mira por la ventana. Placa: Patria · Libertad · Constitución.",1],
+       ["La vela ante San Sebastián","Margarita, anciana, enciende una vela ante el nicho del capítulo 1. Cierra la rima del santo, pero el nicho en 1903 es inventado.",0],
+       ["La cruz de ñandubay en Pago Largo","Termina en el campo, con la cruz y el cielo. Más solemne, menos humano.",0]]},
+ {id:"color",t:"6. El color",q:"Todo es lápiz. En lápiz, el celeste y blanco y el punzó solo se leen como claro y oscuro.",
+  ops:[["Lápiz hasta el último plano, y ahí el celeste","La única vez que entra color en la serie: la placa final con la bandera.",1],
+       ["Lápiz sin ninguna excepción","Fiel a la estética aprobada; el contraste de las cintas se cuenta con claro y oscuro.",0],
+       ["Un toque de color en las cintas desde el momento 3","Más claro para el público, pero rompe la estética antes de tiempo.",0]]}
+];
+const KEY="cap4-maqueta-decisiones-v1";
+let est={}; try{est=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(est))}catch(e){}};
+function pintar(){
+  document.getElementById("decs").innerHTML=D.map(d=>{
+    const sel=est[d.id]?.op ?? d.ops.findIndex(o=>o[2]);
+    return `<div class="dec"><h4>${d.t}</h4><div class="q">${d.q}</div>${d.ops.map((o,i)=>`<label class="op ${i===sel?"sel":""}"><input type="radio" name="${d.id}" value="${i}" ${i===sel?"checked":""}><div><b>${o[0]}</b>${o[2]?'<span class="rec">Recomendada</span>':""}<div class="d">${o[1]}</div></div></label>`).join("")}<textarea data-id="${d.id}" placeholder="Nota (opcional)">${esc(est[d.id]?.nota||"")}</textarea></div>`;
+  }).join("");
+  const tit=D[0].ops[est.titulo?.op ?? 0][0];
+  document.getElementById("titulo").textContent="4 · "+tit;
+}
+pintar();
+document.getElementById("decs").addEventListener("change",e=>{
+  if(e.target.type==="radio"){const id=e.target.name;est[id]={...(est[id]||{}),op:+e.target.value};guardar();pintar();}
+});
+document.getElementById("decs").addEventListener("input",e=>{
+  if(e.target.tagName==="TEXTAREA"){const id=e.target.dataset.id;est[id]={...(est[id]||{}),nota:e.target.value};guardar();}
+});
+document.getElementById("reset").onclick=()=>{est={};guardar();pintar();msg("Volviste a las recomendadas.")};
+function msg(t){const o=document.getElementById("okmsg");o.textContent=t;setTimeout(()=>o.textContent="",2500)}
+document.getElementById("copiar").onclick=async()=>{
+  const txt="Capítulo 4 · mis decisiones\n\n"+D.map(d=>{const i=est[d.id]?.op ?? d.ops.findIndex(o=>o[2]);const n=est[d.id]?.nota;return `${d.t}: ${d.ops[i][0]}${d.ops[i][2]?" (recomendada)":""}${n?"\n   Nota: "+n:""}`}).join("\n");
+  try{await navigator.clipboard.writeText(txt);msg("Copiado.")}
+  catch(e){const t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");msg("Copiado.")}catch(_){msg("No se pudo copiar.")}t.remove()}
+};
+</script>
+</body>
+</html>

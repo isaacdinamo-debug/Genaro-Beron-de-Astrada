@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-12-04T19:59:13.951165Z",
+    "display_name": "GPT Image 2",
+    "id": "b2e5a6fb-0d07-4a9b-ace1-10a1a2f6ad68",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195913_b2e5a6fb-0d07-4a9b-ace1-10a1a2f6ad68_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Late afternoon under a heavy leaden sky: a military band of drummers and clarinet players plays in the foreground, faces blank and indifferent; in front of them on the ground a large heap of surrendered lances, knives and facones. Behind the band, out of focus, only rising smoke and the backs of a crowd of soldiers. Nothing violent is shown, no blood, no bodies.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195913_b2e5a6fb-0d07-4a9b-ace1-10a1a2f6ad68.png",
+    "status": "completed"
+  }
+]

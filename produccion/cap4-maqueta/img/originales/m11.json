@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:00:18.879669Z",
+    "display_name": "GPT Image 2",
+    "id": "0d70c133-8f28-4feb-b224-28ebbc222243",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200018_0d70c133-8f28-4feb-b224-28ebbc222243_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "afdb0180-10eb-487e-a212-cd3570a0d2ff",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/afdb0180-10eb-487e-a212-cd3570a0d2ff_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Night in the open grassland: two women in black mourning dresses and black mantillas (the sisters in the reference) and a priest in a hooded brown friar's habit with a rope belt kneel beside a long shape completely wrapped in a dark poncho on the grass; one woman holds a shuttered lantern giving a small light; a cart and a tired horse wait behind. The wrapped body is fully covered, nothing visible.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200018_0d70c133-8f28-4feb-b224-28ebbc222243.png",
+    "status": "completed"
+  }
+]

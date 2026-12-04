@@ -1,0 +1,23 @@
+[
+  {
+    "created_at": "2026-12-04T19:59:13.344194Z",
+    "display_name": "GPT Image 2",
+    "id": "f848980a-178c-4943-a1e5-1c467888f926",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195913_f848980a-178c-4943-a1e5-1c467888f926_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Close-up: women's hands sewing pale white-and-light ribbons around the crowns of men's wide-brim hats; in the foreground a calloused man's hand lets a dark ribbon fall into the mud. Behind, out of focus, a row of hats with pale ribbons fluttering in the wind.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195913_f848980a-178c-4943-a1e5-1c467888f926.png",
+    "status": "completed"
+  }
+]

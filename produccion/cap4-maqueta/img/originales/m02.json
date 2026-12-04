@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T19:59:21.27504Z",
+    "display_name": "GPT Image 2",
+    "id": "f4913994-ecdd-4aa5-8ab1-af375e150f05",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195921_f4913994-ecdd-4aa5-8ab1-af375e150f05_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "64ea67c2-ae21-4919-a989-badf0c4b0f1c",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/64ea67c2-ae21-4919-a989-badf0c4b0f1c.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Wide shot of a volunteer army camp in open grassland: men arriving on horseback and on foot carrying their own lances and old muskets, in ponchos, chiripá and wide-brim hats; a well-dressed rancher and a barefoot peon share a mate gourd by a campfire. In the middle ground Genaro (the man in the reference sheet), in shirt sleeves with a campaign jacket, checks a saddle with his own hands while an old gaucho, hat pressed to his chest, speaks to him.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195921_f4913994-ecdd-4aa5-8ab1-af375e150f05.png",
+    "status": "completed"
+  }
+]

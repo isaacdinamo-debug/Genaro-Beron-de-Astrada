@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T19:59:16.582712Z",
+    "display_name": "GPT Image 2",
+    "id": "a82926cc-de1f-4f7c-88a8-ee7bb09b1b4d",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195916_a82926cc-de1f-4f7c-88a8-ee7bb09b1b4d_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "c02afdb0-f007-4474-abd9-ef02a7442407",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/c02afdb0-f007-4474-abd9-ef02a7442407.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Dusk outside a campaign tent: a mud-covered courier stands with his hat crushed in his hands and head lowered, beside his exhausted collapsed-looking horse; facing him, Genaro (reference) stands very still, officers behind him silent. Far in the background, campfires and soldiers gathered around a man playing a guitar, unaware.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_195916_a82926cc-de1f-4f7c-88a8-ee7bb09b1b4d.png",
+    "status": "completed"
+  }
+]

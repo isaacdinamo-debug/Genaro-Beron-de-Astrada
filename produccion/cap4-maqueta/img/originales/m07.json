@@ -1,0 +1,32 @@
+[
+  {
+    "created_at": "2026-12-04T20:01:33.345259Z",
+    "display_name": "GPT Image 2",
+    "id": "6cf0a64c-4d49-4a98-8ec6-bb5fe687d767",
+    "job_type": "gpt_image_2",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200133_6cf0a64c-4d49-4a98-8ec6-bb5fe687d767_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "18dfa0b6-26aa-4e43-b58b-93a245f73200",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/18dfa0b6-26aa-4e43-b58b-93a245f73200.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "videotape-alpha",
+      "prompt": "Hand-drawn film storyboard frame in black graphite pencil on white drawing paper: loose confident pencil sketch lines, faint construction lines, cross-hatching and smudged graphite shading, visible paper grain. Strictly black-and-white monochrome graphite: no color, no sepia, no warm tint, not a photograph, not digital painting. Absolutely no text, no letters, no words, no numbers, no captions, no labels anywhere. Cinematic 16:9 film frame composition, period-accurate, Corrientes, Argentina, 1839, nothing anachronistic. Shot from behind and to the side of Genaro (reference) on his pale dun horse, turning in the saddle to look back with disbelief: in the middle distance a whole column of reserve horsemen in ponchos is riding AWAY from him toward the horizon, all of them seen from behind, their backs and the horses' hindquarters to camera, dust rising, abandoning the field. Battle smoke drifting, overcast sky.",
+      "quality": "medium",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FXrrLipLJyqS7zv4HlOFsutXto/hf_20261204_200133_6cf0a64c-4d49-4a98-8ec6-bb5fe687d767.png",
+    "status": "completed"
+  }
+]
