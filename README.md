@@ -21,6 +21,7 @@ Archivo de trabajo del proyecto sobre Genaro Berón de Astrada: los libros de ba
 - [Biblia de las tres series audiovisuales](analisis/BIBLIA_TRES_SERIES_AUDIOVISUALES.html)
 - [Informe de fuentes y archivo](analisis/INFORME.md)
 - Fuente nueva: [folleto del Instituto Histórico de la Legislatura (2013), con fotos, transcripción literal y análisis](<Genaro Beron de Astrada  instituto historico/>) · [transcripción](<Genaro Beron de Astrada  instituto historico/transcripcion-literal.md>) · [análisis](<Genaro Beron de Astrada  instituto historico/analisis.md>)
+- Fuente nueva: [Federico Palma, *Pago Largo. Noticias biográficas sobre los jefes de la batalla* (Imprenta del Estado, 1939), con fotos del ejemplar del dueño, transcripción literal y análisis](<Pago Largo Federico Palma  />) · [transcripción](<Pago Largo Federico Palma  /transcripcion-literal.md>) · [análisis](<Pago Largo Federico Palma  /analisis.md>)
 
 ## La serie: cuatro capítulos
 
