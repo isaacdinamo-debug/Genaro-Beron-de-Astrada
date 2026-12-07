@@ -12,7 +12,7 @@
 | Láminas | Retratos de Manuel Vicente Ramírez (entre pp. 28 y 29), Manuel de Olazábal (entre pp. 42 y 43) y Santiago Báez (entre pp. 84 y 85), y el facsímil de la firma de José López (entre pp. 18 y 19). Fuera de la numeración. |
 | Páginas | Numeración impresa de 10 a 94; páginas preliminares, portadillas y comienzos de capítulo sin número. Último número impreso: 94; el colofón cae en [95]. El libro tiene unas 96 páginas más las 4 láminas, en rústica, cosido con grapas. |
 | Fotos | 53 JPG de 5712 × 4284, cada una con una doble página. 3 son segundas tomas de la misma doble página (ver tabla). Quedan **50 dobles páginas distintas**. |
-| **Páginas que faltan** | **68 y 69** (una hoja: entre «…a comerciar en los puertos del litoral» al pie de la p. 67 y «después de Pago Largo). Así fué como perdió…» en la p. 70). Es la parte de la biografía de Rolón entre 1836 y la formación del ejército en Ávalos. **Posible faltante: [6]–[8]**: entre la dedicatoria [3] y el prólogo [9] solo está fotografiado el epígrafe de Mitre; falta una hoja preliminar (en blanco, una portadilla o un índice: no se puede saber). Conviene revisar también si hay un índice al final y si la contratapa lleva texto. |
+| **Páginas que faltan** | Las páginas 68 y 69 se agregaron el 7/12/2026 (foto `p68-69.jpg`). **Posible faltante: [6]–[8]**: entre la dedicatoria [3] y el prólogo [9] solo está fotografiado el epígrafe de Mitre; falta una hoja preliminar (en blanco, una portadilla o un índice: no se puede saber). Conviene revisar también si hay un índice al final y si la contratapa lleva texto. |
 | Fecha de la transcripción | 7 de diciembre de 2026. |
 | Método | Lectura de cada foto completa, mitad por mitad, y recortes ampliados de los pasajes dudosos y de las notas al pie (Python/PIL y `sips` en una carpeta temporal fuera del repo, borrada al terminar). Las fotos no traen la fecha de toma (DateTimeOriginal) en sus datos EXIF: solo la orientación. 21 tienen la marca de orientación de 180° (el libro estaba cabeza abajo) y se giraron en copias; dos de ellas (`170535F3…` y `B8BFD1E4…`) igual quedan cabeza abajo y se giraron a mano. Las fechas del sistema de archivos (dos tandas, 17:54:56–17:55:03 y 17:55:32–17:55:50 UTC del 7/12/2026) son de la copia a la computadora y no sirven para ordenar. El orden sale de la numeración impresa y de la continuidad del texto, y se verificó con el texto transparentado del reverso de cada hoja. |
 
@@ -67,7 +67,7 @@
 | [62]–[63] | `17BC752F-11C6-43A7-B1F2-320D86B83B7C.JPG` | Comienzo de «Teniente coronel Tiburcio Antonio Rolón» | |
 | 64–65 | `4ACC4147-8BE6-4F37-A01B-7EFE9D72D0BE.JPG` | Rolón | **Duplicado:** `94E7055E-D676-44EA-952C-EF4DA2E83499.JPG` |
 | 66–67 | `8F774EA2-680A-4A77-B5F4-1D8B4D60D63A.JPG` | Rolón | |
-| **68–69** | — | **FALTAN** | Volver a fotografiar |
+| 68–69 | `p68-69.jpg` | Rolón; misión de Falcón y Suárez | Agregada el 7/12/2026 |
 | 70–71 | `5DA351C2-3666-49E2-BAC7-A6116E409ED2.JPG` | Rolón; Pago Largo | |
 | 72–73 | `386DCD51-0D50-4113-A653-C8590136854C.JPG` | Muerte de Rolón | |
 | [74]–[75] | `CFF1D379-8FF5-4FCC-945C-7A3DB5C2FB22.JPG` | Portadilla de Ocana | |
@@ -804,9 +804,25 @@ A su regreso de Córdoba, acaecido en las postrimerías de 1834, durante el año
 ---
 (2) Original en el Archivo de la Provincia.
 
-<!-- páginas 68 y 69 · FALTAN: no están entre las fotos -->
+<!-- página 68 · archivo p68-69.jpg (foto agregada el 7/12/2026) -->
 
-[Faltan las páginas 68 y 69. La p. 67 termina en «…a comerciar en los puertos del litoral» y la p. 70 empieza con «después de Pago Largo). Así fué como perdió el concepto básico de su personalidad…».]
+— 68 —
+
+con frutos del país en sociedad con sus cuñados Rafael de Atienza y el gibraltarino Agustín Pedro Justo. Sin embargo, estas tareas no fueron óbice para que el gobernador Atienza le nombre por decreto del 22 de marzo de 1836 para que conjuntamente con Ferré y el coronel de la Independencia Manuel de Olazábal redacten un reglamento militar completo para el ejército de la provincia. Esta comisión de acuerdo al decreto se expidió por secciones separadas, enviándolas al gobierno para su aprobación. La muerte del gobernador impidió que su deseo cristalizara benéficamente.
+
+Reintegrado a la vida militar desempeñó desde fines de 1836 el cargo de Sargento Mayor de Plaza, en el que se mantuvo hasta octubre de 1838. En tal carácter tocóle intervenir en varios procesos, siendo el de más resonancia, el abierto en diciembre de 1837, contra el comandante militar de San Roque, coronel José Antonio Romero, por haber aplicado una descomunal paliza al vecino de ese pueblo, José del Rosario Torres. Rolón fué el Juez instructor del sumario. La misión se hizo delicada por la condición del acusado y por los intereses políticos que entraron en juego, más el actuó con el conocimiento pleno de la legislación militar de la época, ajustándose en un todo al cumplimiento del deber, hasta pasar el proceso a manos del Consejo de Guerra.
+
+Desgraciadamente no ha quedado retrato alguno de Rolón y si lo hubo se ha perdido. Confiaba qui-
+
+<!-- página 69 · archivo p68-69.jpg -->
+
+— 69 —
+
+zá demasiado en su destino y no imaginó nunca que la suerte le jugaría la mala carta de Pago Largo. La senda debía serle muy grata, si se recuerda que había entregado su corazón a una prima suya, doña Sinforosa Rolón, dama de rostro agraciado, que vivía en Goya. Su imagen hacía huir sin duda, todo pensamiento fatalista de la mente del infortunado joven.
+
+La ascención de Berón de Astrada al gobierno despertó las sospechas de Rosas. Echagüe su fiel teniente, que se decía Restaurador del sosiego público, destacó ante el gobierno de Corrientes en mentida misión diplomática al presbítero Higinio Falcón y Suárez, un canario tan rico en ardides como obtuso de sentimientos que había sido párroco de las Saladas y a quien la muerte de Atienza le salvó por unos días de ser expulsado de la provincia, cosa que hizo Berón de Astrada. A su paso por los pueblos fué sembrando intrigas y discordias y trabajando ánimos débiles en contra del gobernador, a quien Echagüe se había propuesto quitar de en medio.
+
+A tal fin, el “clériguito” según le llama Ferré en sus Memorias, planeó con gran actividad una revolución contra el gobierno. José Teodoro Gauna, Gregorio Araujo, Garrido y el comandante militar de San Roque, Coronel Romero fueron los colaboradores eficaces del presbítero. El primero se encargó de trabajar el ánimo de Tiburcio Rolón. (Esto le ha de valer una recomendación de Echagüe a Rosas
 
 <!-- página 70 · archivo 5DA351C2-3666-49E2-BAC7-A6116E409ED2.JPG -->
 

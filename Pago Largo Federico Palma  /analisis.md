@@ -13,7 +13,7 @@ Análisis hecho el 7 de diciembre de 2026, contra el dossier del proyecto (`memo
 5. **Justino Silva aparece una sola vez, sin grado y sin diálogo**: en la lista de los que pelearon junto a Rolón (p. 72). No hay caballo fresco ni orden de salvarse.
 6. **Rolón fue fusilado por orden de Urquiza**, después de rendido, con la mayoría de los infantes que sobrevivieron: «Formado el cuadro, Rolón intentó hablarle a Urquiza, su amigo de años atrás, ahora convertido en verdugo suyo, mas éste […] indicó con el sable a los soldados para que hicieran fuego» (pp. 72-73). Fuente: tradición oral de Mantilla a su hijo, contada a Palma en 1935.
 7. **Hallazgo para la serie: Ocana y Genaro.** El capitán corso Juan Bautista Ocana, de unos cincuenta años, se ofreció para mandar la artillería, y «el alférez que en 1827 estuvo bajo sus órdenes era el coronel que ahora le mandaba» (p. 80). Antes de partir dejó disposiciones testamentarias «con el presentimiento de que no retornaría jamás» y fue «de los últimos en morir» (pp. 80-81). El tomo 1 ya pone al capitán Ocana instruyendo al alférez Berón: este libro lo respalda.
-8. **Faltan las páginas 68 y 69** (biografía de Rolón, 1836-1838) y posiblemente una hoja preliminar entre la dedicatoria y el prólogo. Hay que volver a fotografiarlas.
+8. Las páginas 68 y 69 se agregaron el 7/12/2026. Traen la biografía de Rolón entre 1836 y 1838 y un dato nuevo: Echagüe envió a Corrientes al presbítero Higinio Falcón y Suárez en una «mentida misión diplomática». Falcón conspiró contra Berón con José Teodoro Gauna, Gregorio Araujo, Garrido y el coronel José Antonio Romero, y Gauna trabajó el ánimo de Rolón. Puede faltar todavía una hoja preliminar entre la dedicatoria y el prólogo.
 
 ## 1. Qué es la obra
 
@@ -185,7 +185,7 @@ Bando: L = Ejército Libertador de Corrientes; F = federales (Echagüe, Urquiza,
 
 ## 7. Qué queda pendiente
 
-1. **Fotografiar las páginas 68 y 69** y revisar si falta una hoja entre la dedicatoria y el prólogo, y si hay índice o texto en la contratapa.
+1. Revisar si falta una hoja entre la dedicatoria y el prólogo, y si hay índice o texto en la contratapa (las páginas 68 y 69 ya están).
 2. **Buscar *El Coronel Genaro Berón de Astrada*** de Palma (anterior a 1939): es la obra que cita el tomo 2, con las frases del cadáver insepulto y del «hijo ingrato».
 3. **Corregir la ficha del momento 7 de la maqueta** y la nota del tomo 2 en nuestros materiales: «vanguardia», no «reserva»; tres jefes, no uno; «ineptitud y sospecha de soborno», no «traición documentada».
 4. Cotejar a **José María Llano** (juez del proceso, p. 57) con el «Llanos» del dossier que firma el edicto.
