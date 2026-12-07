@@ -20,6 +20,7 @@ Archivo de trabajo del proyecto sobre Genaro Berón de Astrada: los libros de ba
 - [Tres prototipos de adaptación](analisis/PROTOTIPOS_DE_ADAPTACION.html)
 - [Biblia de las tres series audiovisuales](analisis/BIBLIA_TRES_SERIES_AUDIOVISUALES.html)
 - [Informe de fuentes y archivo](analisis/INFORME.md)
+- Fuente nueva: [folleto del Instituto Histórico de la Legislatura (2013), con fotos, transcripción literal y análisis](<Genaro Beron de Astrada  instituto historico/>) · [transcripción](<Genaro Beron de Astrada  instituto historico/transcripcion-literal.md>) · [análisis](<Genaro Beron de Astrada  instituto historico/analisis.md>)
 
 ## La serie: cuatro capítulos
 
