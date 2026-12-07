@@ -40,3 +40,5 @@ Archivo de trabajo del proyecto sobre Genaro Berón de Astrada: los libros de ba
 - Animatic en After Effects: [produccion/animatic-ae/](produccion/animatic-ae/). El paquete completo para abrirlo está en `produccion/entregables/`, que queda solo en esta computadora porque pesa demasiado para GitHub.
 
 Los archivos HTML se abren directamente en el navegador. Los tomos son obras narrativas: el OCR y las capturas requieren cotejo con las ediciones originales antes de usarse como fuente definitiva.
+
+- [Hernán F. Gómez, *Berón de Astrada* (1939)](Beron%20de%20Astrada%20-%20Hernan%20F%20Gomez%201939/LEEME.md): la biografía oficial del centenario, escaneada completa (PDF y OCR).
