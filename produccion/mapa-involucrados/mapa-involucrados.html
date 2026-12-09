@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de los involucrados</title>
+<style>
+:root{
+ --paper:#f6f1e6; --paper2:#efe7d6; --card:#fbf8f1; --ink:#2a251f; --ink2:#5a5247; --ink3:#8b8174; --rule:#d9cfbc;
+ --punzo:#a3261d;
+ --c-corr:#3b6a94; --c-fed:#a3261d; --c-fr:#6a58a6; --c-br:#3c7a4a; --c-uy:#b8841f; --c-neu:#7b7366;
+ --e-doc:#2f6b3a; --e-hist:#2f5f8f; --e-tomo:#8a6a2a; --e-ia:#8b3f86; --e-dudoso:#b4471f;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+ --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+html,body{height:100%}
+body{display:flex;flex-direction:column}
+.top{flex:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.005em;margin:0}
+a{color:var(--c-corr)}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px 22px 12px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.top h1{font-size:26px;line-height:1.1}
+.top .sub{color:var(--ink2);font-size:14px;margin-top:4px}
+.tabs{display:flex;gap:4px}
+.tab{border:1px solid var(--rule);background:transparent;padding:7px 14px;border-radius:999px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.view{display:none}.view.on{display:block;flex:1;min-height:0;overflow:auto}
+#v-mapa.on{display:flex;flex-direction:column;overflow:hidden}
+/* layout del mapa */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr) 360px;flex:1;min-height:0}
+.side{border-right:1px solid var(--rule);overflow:auto;padding:14px 16px 24px}
+.side h3{font-size:13px;font-family:var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:18px 0 8px}
+.side h3:first-child{margin-top:4px}
+.search{position:relative}
+.search input{width:100%;padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.search input:focus{outline:2px solid var(--c-corr);outline-offset:1px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(40,30,10,.12);z-index:30;display:none;max-height:300px;overflow:auto}
+.sugg button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 12px;border:0;background:none;cursor:pointer}
+.sugg button:hover,.sugg button.act{background:var(--paper2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px;cursor:pointer;user-select:none}
+.chip[aria-pressed="false"]{opacity:.45;background:transparent;text-decoration:line-through}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.sw{width:22px;height:0;border-top:2px solid;flex:none}
+.tours{display:grid;gap:6px}
+.tourbtn{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer;font-family:var(--serif);font-size:15px}
+.tourbtn:hover{border-color:var(--ink2)}
+.tourbtn span{font-family:var(--sans);font-size:12px;color:var(--ink3)}
+.legend-shapes{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px;color:var(--ink2)}
+.legend-shapes div{display:flex;align-items:center;gap:7px}
+.reset{margin-top:14px;border:0;background:none;color:var(--c-corr);cursor:pointer;padding:0;text-decoration:underline;font-size:13px}
+.mapwrap{position:relative;display:flex;flex-direction:column;min-width:0}
+.map{position:relative;flex:1;min-height:0;overflow:hidden;background:
+ radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%), var(--paper);touch-action:none;cursor:grab}
+.map.drag{cursor:grabbing}
+svg#g{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zoom button{width:34px;height:34px;border:1px solid var(--rule);background:var(--card);border-radius:9px;cursor:pointer;font-size:18px;line-height:1}
+.counts{position:absolute;left:12px;top:12px;right:60px;width:max-content;max-width:calc(100% - 72px);font-size:12px;color:var(--ink3);background:rgba(251,248,241,.85);padding:4px 9px;border-radius:8px;z-index:5}
+.node{cursor:pointer}
+.node text{font-size:11.5px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.node.big text{font-weight:650;font-size:13px}
+.node.k-tema text{font-family:var(--serif);font-style:italic;font-size:13px}
+.node.k-hecho text{font-size:11px;fill:var(--ink2)}
+.node .shape{stroke:var(--paper);stroke-width:2}
+.node.sel .shape{stroke:var(--ink);stroke-width:3}
+.link{fill:none;stroke-width:1.4;opacity:.75}
+.link.t-part{stroke-width:1;opacity:.55}
+.link.hl{stroke-width:2.6;opacity:1}
+.linkhit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}
+.dim{opacity:.1 !important}
+.link.dim{opacity:.05 !important}
+.hidden{display:none}
+/* línea de tiempo */
+.tl{border-top:1px solid var(--rule);background:var(--paper2);padding:8px 0 6px;flex:none}
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 14px 2px}
+.tl-head b{font-family:var(--serif);font-size:14px}
+.tl-head span{font-size:12px;color:var(--ink3)}
+.tl-scroll{overflow-x:auto;overflow-y:hidden}
+.tl svg{display:block}
+.ev{cursor:pointer}
+.ev circle{stroke:var(--paper2);stroke-width:2}
+.ev.on circle{stroke:var(--ink);stroke-width:2.5}
+.ev.faint{opacity:.25}
+/* ficha */
+.panel{border-left:1px solid var(--rule);overflow:auto;background:var(--card);padding:18px 18px 28px}
+.panel .close{display:none}
+.empty{color:var(--ink2)}
+.empty h2{font-size:20px;margin-bottom:8px}
+.empty p{margin:0 0 10px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.panel h2{font-size:23px;line-height:1.15;margin:4px 0 6px}
+.meta{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.blk{margin:14px 0}
+.blk h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:600}
+.pos{font-family:var(--serif);font-size:16px;line-height:1.4}
+.fact{padding:9px 0;border-top:1px solid var(--rule)}
+.fact:first-of-type{border-top:0}
+.fact p{margin:4px 0 0}
+.q{font-family:var(--serif);font-style:italic;color:var(--ink2);margin-top:4px}
+.ref{font-size:12px;color:var(--ink3);margin-top:3px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 7px;color:#fff;white-space:nowrap}
+.b-doc{background:var(--e-doc)}.b-hist{background:var(--e-hist)}.b-tomo{background:var(--e-tomo)}.b-ia{background:var(--e-ia)}.b-dudoso{background:var(--e-dudoso)}
+.lk{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:8px 0;border-top:1px solid var(--rule)}
+.lk:first-of-type{border-top:0}
+.lk .ty{font-size:12px;color:var(--ink3);white-space:nowrap;display:flex;align-items:center;gap:6px;padding-top:2px}
+.lk button.to{border:0;background:none;padding:0;cursor:pointer;font-weight:600;text-align:left;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.lk button.to:hover{text-decoration-color:var(--ink)}
+.lk p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2);background:var(--paper2);border-radius:8px;padding:8px 10px;margin-top:8px}
+.hiddenfacts{font-size:12px;color:var(--ink3);margin-top:6px}
+/* recorrido */
+.tourcard{position:absolute;left:12px;bottom:12px;max-width:min(520px,calc(100% - 24px));background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 30px rgba(40,30,10,.16);padding:12px 14px 10px;z-index:10;display:none}
+.tourcard.on{display:block}
+.tourcard .tk{font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between}
+.tourcard h3{font-size:18px;margin:2px 0 6px}
+.tourcard p{margin:0 0 10px;font-family:var(--serif);font-size:16px;line-height:1.4}
+.tournav{display:flex;gap:8px;align-items:center}
+.tournav button{border:1px solid var(--rule);background:var(--paper);border-radius:9px;padding:6px 12px;cursor:pointer}
+.tournav button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tournav .x{margin-left:auto;border:0;background:none;color:var(--ink3);text-decoration:underline}
+.tourdots{display:flex;gap:4px;margin-left:6px}
+.tourdots i{width:7px;height:7px;border-radius:50%;background:var(--rule)}
+.tourdots i.on{background:var(--punzo)}
+/* textos largos */
+.prose{max-width:820px;margin:0 auto;padding:26px 22px 60px}
+.prose h2{font-size:28px;margin:0 0 6px}
+.prose h3{font-size:20px;margin:28px 0 8px}
+.prose p,.prose li{font-size:16px;line-height:1.6}
+.prose .lead{font-family:var(--serif);font-size:19px;color:var(--ink2);margin:8px 0 18px}
+.prose ul{padding-left:20px}
+.prose li{margin:6px 0}
+.prose .src{font-size:13px;color:var(--ink3)}
+.prose .badge{vertical-align:2px;margin-right:4px}
+.callout{border-left:3px solid var(--punzo);background:var(--card);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.tbl th,.tbl td{border-bottom:1px solid var(--rule);text-align:left;padding:8px 6px;vertical-align:top}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
+.mobilebar{display:none}
+.drawer-bg{display:none}
+@media (max-width:1280px){ .app{grid-template-columns:250px minmax(0,1fr) 330px} }
+@media (max-width:1100px){
+ html,body{height:auto}
+ body{display:block}
+ #v-mapa.on{display:block;overflow:visible}
+ .view.on{overflow:visible}
+ .top{padding:12px 16px 10px}
+ .top h1{font-size:21px}
+ .tabs{width:100%;overflow-x:auto}
+ .app{display:block;height:auto}
+ .mobilebar{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--rule);align-items:center}
+ .mobilebar .search{flex:1}
+ .mobilebar button{border:1px solid var(--rule);background:var(--card);border-radius:10px;padding:9px 12px;white-space:nowrap}
+ .side{position:fixed;inset:0 18% 0 0;max-width:340px;background:var(--paper);z-index:60;transform:translateX(-105%);transition:transform .25s ease;border-right:1px solid var(--rule)}
+ .side.open{transform:none}
+ .drawer-bg.on{display:block;position:fixed;inset:0;background:rgba(30,20,10,.35);z-index:55}
+ .side .search{display:none}
+ .mapwrap{height:68vh;min-height:420px}
+ .panel{position:fixed;left:0;right:0;bottom:0;max-height:62vh;z-index:50;border-left:0;border-top:1px solid var(--rule);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(40,30,10,.18);transform:translateY(105%);transition:transform .25s ease;padding:14px 16px 26px}
+ .panel.open{transform:none}
+ .panel .close{display:block;position:sticky;top:0;margin:-4px 0 6px auto;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px}
+ .panel .empty{display:none}
+ .tourcard{left:8px;right:8px;bottom:8px;max-width:none}
+ .tourcard p{font-size:15px}
+ .prose{padding:20px 16px 50px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div>
+  <h1>Los involucrados en la causa de Berón de Astrada</h1>
+  <div class="sub">Corrientes, Rosas y las potencias extranjeras · 1835–1840</div>
+ </div>
+ <nav class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-v="v-mapa">Mapa</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="v-brasil">Brasil a fondo</button>
+  <button class="tab" role="tab" aria-selected="false" data-v="v-fuentes">Fuentes y etiquetas</button>
+ </nav>
+</header>
+
+<section id="v-mapa" class="view on">
+ <div class="mobilebar">
+  <div class="search"><input id="q2" type="search" placeholder="Buscar persona, país o tema" autocomplete="off"><div class="sugg" id="sg2"></div></div>
+  <button id="openF">Filtros y recorridos</button>
+ </div>
+ <div class="drawer-bg" id="dbg"></div>
+ <div class="app">
+  <aside class="side" id="side">
+   <div class="search"><input id="q" type="search" placeholder="Buscar persona, país o tema" autocomplete="off"><div class="sugg" id="sg"></div></div>
+   <h3>Recorridos</h3>
+   <div class="tours" id="tours"></div>
+   <h3>Bando</h3>
+   <div class="chips" id="f-bando"></div>
+   <h3>Qué es</h3>
+   <div class="chips" id="f-kind"></div>
+   <h3>Tipo de vínculo</h3>
+   <div class="chips" id="f-link"></div>
+   <h3>Respaldo</h3>
+   <div class="chips" id="f-ev"></div>
+   <h3>País o lugar</h3>
+   <div class="chips" id="f-pais"></div>
+   <button class="reset" id="reset">Mostrar todo otra vez</button>
+  </aside>
+  <div class="mapwrap">
+   <div class="map" id="map">
+    <div class="counts" id="counts"></div>
+    <div class="zoom"><button id="zin" aria-label="Acercar">+</button><button id="zout" aria-label="Alejar">−</button><button id="zfit" aria-label="Ver todo" style="font-size:13px">⤢</button></div>
+    <svg id="g" aria-label="Mapa de relaciones"><defs id="defs"></defs><g id="vp"><g id="lk"></g><g id="nd"></g></g></svg>
+    <div class="tourcard" id="tourcard"></div>
+   </div>
+   <div class="tl">
+    <div class="tl-head"><b>Línea de tiempo</b><span>Tocá un punto para ver el hecho y quiénes participaron</span></div>
+    <div class="tl-scroll" id="tlscroll"><svg id="tl"></svg></div>
+   </div>
+  </div>
+  <aside class="panel" id="panel"></aside>
+ </div>
+</section>
+
+<section id="v-brasil" class="view"><div class="prose" id="brasil"></div></section>
+<section id="v-fuentes" class="view"><div class="prose" id="fuentes"></div></section>
+
+<script>
+/* Datos del mapa. Hecho: [etiqueta, texto, fuente, cita corta]. Vínculo: [desde, hasta, tipo, texto, etiqueta, fuente, cita]. */
+const G = 'Gómez 1939';
+const P = 'Palma 1939';
+const IH = 'Instituto Histórico 2013';
+const DEB = 'Debate del cuaderno «El alzamiento de Corrientes contra Rosas» (audio, 24 min)';
+
+const NODES = [
+/* ───────── Corrientes y antirrosistas ───────── */
+{id:'beron', n:'Genaro Berón de Astrada', k:'persona', b:'corr', p:['Corrientes'], imp:3, ev:'doc',
+ f:'Nace en 1804 (el folleto de 2013 dice 1801) · muere el 31/3/1839 en Pago Largo',
+ pos:['hist','Federal constitucionalista: autonomía de la provincia, Constitución nacional dictada por un congreso, libre navegación de los ríos. Rechazaba el mote de «unitario».', G+'; dossier del proyecto'],
+ rol:'Gobernador de Corrientes desde diciembre de 1837 y jefe del Primer Ejército Libertador.',
+ F:[
+  ['doc','Jura como gobernador provisorio el 14/12/1837. La jura como titular se atrasa del 16 al 21/1/1838, «invocando […] estar rodeado de impedimentos».', IH+', p. 6','estar rodeado de impedimentos'],
+  ['dudoso','Año de nacimiento: el folleto escribe 1801, pero sus propias edades (33 años en enero de 1838) dan 1804.', IH+', pp. 3 y 7; dossier del proyecto',''],
+  ['doc','Al principio contemporiza con Rosas. Después le comunica la apertura de pasos al Brasil como «exigencias de la necesidad sobre la amistad» (30/6/1838).', G+', p. 140','exigencias de la necesidad sobre la amistad'],
+  ['doc','Pide a Leiva convocar la Convención prevista en el Pacto del 4 de enero de 1831, por el «estado de aislamiento e inconstitución» del país.', IH+', p. 11','su estado de aislamiento e inconstitución'],
+  ['doc','Rosas lo describe ante Echagüe como «sencillo, con la mejor intención», enredado en «la red tendida por sus amigos» (23/9/1838).', IH+', p. 11','sencillo, con la mejor intención'],
+  ['doc','Decreto: «Declárase la guerra a las personas de los brigadieres D. Juan Manuel de Rosas y Don Pascual Echagüe», no a sus provincias.', IH+', p. 12','a las personas de los brigadieres'],
+  ['doc','Muere en la batalla: lo certifica la posdata del parte de Echagüe a Rosas.', P+', p. 58','entre los muertos se encuentra el gobernador Berón'],
+  ['dudoso','La frase final. Gómez la da en condicional («le habría expresado»): «Seguid vosotros, yo he venido a vencer o a morir». El folleto dice «Vine a vencer o a morir».', G+', p. 247; '+IH+', p. 1',''],
+  ['doc','Ley del 9/4/1839: el Congreso, con la provincia ocupada, lo declara «hijo ingrato de la Provincia».', G+', p. 252','hijo ingrato'],
+  ['tomo','La arenga de las Termópilas en Ávalos y el cambio de la divisa punzó por cintas celestes y blancas.','Tomo 2, cap. 5','']
+ ]},
+{id:'ferre', n:'Pedro Ferré', k:'persona', b:'corr', p:['Corrientes'], imp:3, ev:'hist',
+ f:'Gobernador en la guerra con el Brasil y de 1830 a 1833; vuelve en abril y en octubre de 1839',
+ pos:['hist','Federal doctrinario: autonomía, libre navegación, protección de la producción del Litoral y nacionalización de la renta de la aduana.', G+', p. 26'],
+ rol:'Principal político correntino antes y después de Berón. Aliado incómodo.',
+ F:[
+  ['hist','Su programa de 1830 pedía «la nacionalización de la renta de la aduana». Buenos Aires lo rechazó y el Pacto Federal se firmó sin Corrientes, que adhirió después.', G+', p. 26; resumen 04 del cuaderno','La nacionalización de la renta de la aduana'],
+  ['hist','Palma le atribuye un «hondo encono» contra Berón y señala que los tres jefes que dejaron el campo en Pago Largo eran sus compadres.', P+', pp. 70-71','hondo encono'],
+  ['hist','El presbítero Falcón y Suárez paró en su casa, pero Ferré se negó a secundarlo.', G+', pp. 206-207 (cita las Memorias de Ferré)','cuando Ferré se negó a secundarlo'],
+  ['hist','Elegido gobernador tras Pago Largo, Echagüe trabaja para que Rosas no apruebe el nombramiento; asume Romero.', G+', p. 251',''],
+  ['doc','En su mensaje de 1839: «las tenemos [relaciones] con el presidente de la República de Río Grande».', G+', p. 120','las tenemos con el presidente de la República de Río Grande'],
+  ['tomo','Rechaza un soborno de Falcón y Suárez y lo echa de la ciudad.','Tomo 1, cap. 17','']
+ ]},
+{id:'olazabal', n:'Manuel de Olazábal', k:'persona', b:'corr', p:['Corrientes','Uruguay'], imp:2, ev:'hist',
+ f:'Llega a Corrientes en enero de 1834 · muere en 1872',
+ pos:['hist','Antirrosista; Rosas lo tenía por unitario peligroso.', P+', pp. 37-47'],
+ rol:'Jefe de Estado Mayor y segundo jefe del ejército; negociador del tratado con Rivera.',
+ F:[
+  ['hist','Granadero de San Martín. Llega a Corrientes huyendo de Rosas y Atienza lo protege.', P+', pp. 37-47',''],
+  ['doc','Firma en Montevideo la alianza con Rivera (31/12/1838) «contra Rosas y su bárbaro sistema».', P+', p. 50','contra Rosas y su bárbaro sistema'],
+  ['hist','Ferré, en sus Memorias, lo acusa de retirar 8.000 patacones.', P+', p. 50',''],
+  ['hist','En Pago Largo «emprendió una fuga vergonzosa». Su parte desde San Roque desapareció del archivo.', P+', pp. 51 y 71','fuga vergonzosa'],
+  ['tomo','En los tomos es amigo leal y ayudante de Genaro: choca con Palma.','Tomos 1 y 2','']
+ ]},
+{id:'diazcol', n:'Pedro Díaz Colodrero', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Federal constitucionalista, como Berón.', G+', p. 183'],
+ rol:'Ministro de Berón.',
+ F:[
+  ['hist','Conferencia con Leiva y acepta «en principio» el plan santafesino.', G+', pp. 183-184',''],
+  ['hist','Trabaja con Berón el proyecto de Constitución de 1838.', IH+', p. 8',''],
+  ['hist','Procesado como promotor de la guerra (junio de 1839).', P+', p. 57','']
+ ]},
+{id:'leiva', n:'Manuel Leiva', k:'persona', b:'corr', p:['Santa Fe','Corrientes'], imp:2, ev:'doc',
+ pos:['hist','Federal autonomista; santafesino, «amigo de López y Cullen».', G+', p. 16'],
+ rol:'Diputado por Corrientes en 1831; enviado de Cullen a Corrientes en 1838.',
+ F:[
+  ['hist','En 1831 lleva la instrucción de invitar al Congreso Federativo; los diputados de Buenos Aires y Entre Ríos se ausentan.', G+', p. 16','no quiere organizar a la Nación'],
+  ['hist','Llega a Goya el 11/9/1838. Propone apartar primero a Echagüe y después exigir a Buenos Aires el fin del bloqueo.', G+', pp. 182-184',''],
+  ['doc','Su informe a Cullen del 18/9/1838 lo intercepta Rosas, porque Cullen ya había renunciado; Rosas le pasa una copia a Berón.', G+', p. 182 (nota 110)','que Rosas interceptó a su llegada'],
+  ['doc','En 1839 escribe a Félix Frías sobre los riograndenses: «son nuestros amigos».', G+', p. 117','son nuestros amigos'],
+  ['tomo','Llega bajo un aguacero, con las botas llenas de barro.','Tomo 2, cap. 1','']
+ ]},
+{id:'cullen', n:'Domingo Cullen', k:'persona', b:'corr', p:['Santa Fe'], imp:2, ev:'doc',
+ f:'Fusilado el 22/6/1839 en la Posta de Bergara',
+ pos:['hist','Federal autonomista santafesino; Rosas no reconoció su gobierno.', G+', pp. 182-185'],
+ rol:'Ministro de Estanislao López y gobernador de Santa Fe en 1838.',
+ F:[
+  ['hist','En 1832 preside la Comisión Representativa del Pacto Federal.', G+', p. 16',''],
+  ['hist','Renuncia el 15/9/1838. El 3 de octubre Juan Pablo López queda como gobernador propietario.', G+', pp. 184-185',''],
+  ['doc','Ibarra lo entrega «con barra y grillos» (3/6/1839); una escolta del coronel Ramos lo fusila el 22 de junio.', G+', p. 185 (nota 111)','con barra y grillos'],
+  ['hist','Rosas le reprochaba haber negociado directamente con los agentes franceses.', G+', según el resumen 06 del cuaderno (página sin cotejar)',''],
+  ['dudoso','El Tomo 2 lo da «cazado» en enero de 1839; en realidad lo fusilan en junio, después de Pago Largo.','Dossier del proyecto; Tomo 2, caps. 3-4','']
+ ]},
+{id:'lavalle', n:'Juan Lavalle', k:'persona', b:'corr', p:['Buenos Aires','Uruguay','Entre Ríos','Corrientes'], imp:2, ev:'hist',
+ pos:['hist','Unitario. Sostenía que ningún jefe ajeno a la Confederación debía dirigir la guerra contra Rosas.', G+', p. 172'],
+ rol:'Jefe de la campaña que llega a Corrientes en octubre de 1839, después de Pago Largo.',
+ F:[
+  ['hist','Se pone de acuerdo con los argentinos de Montevideo y con los franceses que ocupaban Martín García, y desde la isla se lanza a la guerra.', G+', p. 172',''],
+  ['hist','Vence en Yeruá y ofrece su apoyo a Corrientes; el Congreso lo acepta el 10/10/1839.', G+', p. 263',''],
+  ['hist','La ley 533 de Corrientes aprueba sus convenios: devolver a la provincia lo invertido en la guerra y amistad con Río Grande y la Banda Oriental. «Pocos días después se legalizó la cooperación de Francia».', G+', pp. 172-173 (la fecha sale impresa como 21/11/1838; por el contexto es de 1839)','se legalizó la cooperación de Francia'],
+  ['doc','Recibe cartas de Bento Gonçalves y de Bento Manuel (noviembre-diciembre de 1839) que ofrecen tratar con Corrientes.', G+', p. 117 (Archivo del Museo Mitre)','']
+ ]},
+{id:'delcarril', n:'Salvador María del Carril', k:'persona', b:'corr', p:['Uruguay','Corrientes'], imp:1, ev:'dudoso',
+ pos:['hist','Unitario, ex ministro de Rivadavia; delegado de la Comisión Argentina de Montevideo.', P+', p. 49; '+G+', p. 171'],
+ rol:'Supuesto mediador de la alianza con Rivera.',
+ F:[
+  ['dudoso','¿Viajó a Corrientes? Palma y el folleto (que cita a Figuerero) dicen que su consejo decidió la guerra. Gómez dice que el viaje «no está documentado en nuestros archivos» ni en las Memorias de Ferré.', P+', p. 49; '+IH+', p. 12; '+G+', p. 171','no está documentado en nuestros archivos'],
+  ['doc','Firma un protocolo reservado con el cónsul general de Francia, Buchet Martigny (22/6/1840).', G+', p. 170 (nota 98)','']
+ ]},
+{id:'comision', n:'Emigrados de Montevideo (Comisión Argentina)', k:'actor', b:'corr', p:['Uruguay'], imp:1, ev:'hist',
+ pos:['hist','Unitarios y antirrosistas exiliados.', G+', pp. 170-172'],
+ rol:'Red de exiliados que trató con Francia y con Rivera.',
+ F:[
+  ['dudoso','Para Gómez, Berón obró con «desvinculación» de los emigrados; para Palma y el folleto, del Carril los representó ante él.', G+', p. 171; '+P+', p. 49',''],
+  ['hist','El artículo 3 de la Convención Mackau ofrecía a los proscriptos volver si abandonaban la hostilidad contra Rosas.', G+', p. 194','']
+ ]},
+{id:'congreso', n:'Congreso General de Corrientes', k:'actor', b:'corr', p:['Corrientes'], imp:2, ev:'doc',
+ pos:['hist','Autonomista y constitucionalista en 1838; dividido ante la guerra; sometido a Echagüe en abril de 1839.', G],
+ rol:'Legislatura provincial.',
+ F:[
+  ['hist','4/8/1838: los males del país vienen del «estado de inconstitución»; encarga a Berón gestionar la organización nacional.', G+', p. 162','inconstitución'],
+  ['hist','Teme una «california» (avance con saqueo) y vota una defensa condicionada (11/1/1839) antes de dar facultades plenas (22/1/1839).', G+', pp. 206-207','california'],
+  ['doc','9/4/1839, con la provincia ocupada: declara a Berón «hijo ingrato».', G+', p. 252','hijo ingrato'],
+  ['hist','Ya con Ferré, aprueba las negociaciones con Río Grande y reconoce su independencia.', G+', p. 121','reconoció la independencia de Río Grande']
+ ]},
+{id:'mdiaz', n:'Manuel Díaz', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'doc',
+ pos:['hist','Del círculo de Berón.', IH+', p. 8'],
+ rol:'Comisionado del gobierno de Corrientes ante los franceses del bloqueo.',
+ F:[
+  ['doc','Informa que obtuvo que se dejara circular a los barcos correntinos, acuerdo pasado al almirante francés para su aprobación. Echagüe se hace con ese comunicado.', G+', p. 240','']
+ ]},
+{id:'rolon', n:'Tiburcio Antonio Rolón', k:'persona', b:'corr', p:['Corrientes'], imp:2, ev:'hist',
+ f:'Nace el 13/8/1810 · muere en Pago Largo',
+ pos:['hist','«La expresión más acabada del unitario», según Palma; enemigo político de Ferré.', P+', pp. 63-70'],
+ rol:'Teniente coronel de la infantería.',
+ F:[
+  ['hist','«Trabajado» por Falcón y Suárez, encabeza en Ávalos un movimiento contra Berón, alentado por los hermanos Joaquín y Juan Madariaga. El movimiento fracasa.', P+', p. 70','Acaudilló en Avalos […] un movimiento en contra de Berón de Astrada'],
+  ['hist','Pelea en Pago Largo y es fusilado por orden de Urquiza, «su amigo de años atrás».', P+', pp. 72-73 (tradición oral de Mantilla)','su amigo de años atrás'],
+  ['dudoso','¿Fusilado o degollado? Palma dice fusilado; Yaben, degollado.', P+', p. 72; resumen 09 del cuaderno','']
+ ]},
+{id:'lopezchico', n:'José López («López Chico»)', k:'persona', b:'corr', p:['Corrientes'], imp:2, ev:'hist',
+ f:'Nacido en el Brasil · muere en 1840 en Don Cristóbal',
+ pos:['hist','Antirrosista; viejo lugarteniente de Artigas.', P+', pp. 13-22'],
+ rol:'General de caballería (la reserva, según Gómez).',
+ F:[
+  ['doc','A Berón (11/12/1838): «he jurado ante Dios y ella sacrificar mi existencia».', P+', pp. 17-18','he jurado ante Dios'],
+  ['hist','«Huyendo del campo de batalla no bien se empeñó el combate». Palma duda si pesaron los trabajos de Falcón.', P+', pp. 17 y 71',''],
+  ['hist','Compadre de Ferré.', P+', p. 70','']
+ ]},
+{id:'ramirezchico', n:'Manuel Vicente Ramírez («Ramírez Chico»)', k:'persona', b:'corr', p:['Corrientes'], imp:2, ev:'hist',
+ f:'Nace hacia 1800 en Curuzú Cuatiá · muere en 1866',
+ pos:['hist','Antirrosista en 1839; en 1847 se pasa a Urquiza.', P+', pp. 25-34'],
+ rol:'Jefe de la vanguardia (más de 1.500 jinetes).',
+ F:[
+  ['hist','No avisa la llegada del enemigo y, «tocando retirada», provoca la confusión.', P+', pp. 27 y 71','tocando retirada de triste manera'],
+  ['hist','Tentado por el comandante Góngora en noviembre de 1838 y «trabajado» por Falcón.', P+', p. 27',''],
+  ['dudoso','El Tomo 2 lo pone al mando de la reserva que «se retiró sin combatir»; Palma dice que mandaba la vanguardia.', P+', p. 27; Tomo 2, cap. 7','']
+ ]},
+{id:'jmadariaga', n:'Juan Madariaga', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Antirrosista; aparece en la intriga de Ávalos.', P+', p. 70'],
+ rol:'Hermano de Joaquín Madariaga.',
+ note:'Las fuentes del proyecto no dan más datos de Juan Madariaga para 1838-1839.',
+ F:[
+  ['hist','Con su hermano Joaquín alienta las «ilusorias promesas» que llevan a Rolón al movimiento de Ávalos.', P+', p. 70','los hermanos Joaquín y Juan Madariaga']
+ ]},
+{id:'joaquinmad', n:'Joaquín Madariaga', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Antirrosista; gobernador de Corrientes en la década de 1840.', G+', p. 217'],
+ rol:'Hermano de Juan Madariaga.',
+ F:[
+  ['dudoso','Figura en la reunión con del Carril que relata Figuerero (un viaje que Gómez niega).', IH+', p. 12',''],
+  ['hist','Alienta con su hermano el movimiento de Rolón en Ávalos.', P+', p. 70',''],
+  ['hist','Su alianza con el Paraguay, en los años 40, la recuerda Gómez.', G+', p. 217','']
+ ]},
+{id:'navarro', n:'José Antonio Navarro', k:'persona', b:'corr', p:['Corrientes','Brasil (Imperio)'], imp:1, ev:'hist',
+ f:'Muere en Pago Largo',
+ pos:['hist','Antirrosista.', P+', pp. 55-60'],
+ rol:'Coronel; jefe de la infantería.',
+ F:[
+  ['hist','Llega a Goya el 30/12/1838 con un convoy de carretas desde San Borja (Brasil) y lleva armas y pertrechos a Ávalos.', P+', p. 56',''],
+  ['doc','Firma una de las tres cartas a Palavecino que Echagüe remite a Rosas.', G+', p. 240',''],
+  ['hist','Procesado como promotor de la guerra después de muerto.', P+', p. 57','']
+ ]},
+{id:'ocana', n:'Juan Bautista Ocana', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ f:'Nace hacia 1789 · muere en Pago Largo',
+ pos:['hist','Capitán corso, ex artillero de Napoleón «según decía».', P+', pp. 77-81'],
+ rol:'Jefe de la artillería.',
+ F:[
+  ['hist','«El alférez que en 1827 estuvo bajo sus órdenes era el coronel que ahora le mandaba».', P+', p. 80','el alférez que en 1827 estuvo bajo sus órdenes'],
+  ['hist','«De los últimos en morir víctima de las lanzas federales».', P+', p. 81','']
+ ]},
+{id:'baez', n:'Santiago Fernando Báez', k:'persona', b:'corr', p:['Corrientes','Paraguay'], imp:1, ev:'hist',
+ f:'Muere en 1871',
+ pos:['hist','Antirrosista; paraguayo de Villa Rica criado en Corrientes.', P+', pp. 85-88'],
+ rol:'Capitán, segundo jefe de los artilleros.',
+ F:[
+  ['hist','Se salva de la matanza por pedido a Echagüe de los hermanos Querencio, ayudantes de Falcón y Suárez.', P+', p. 86','']
+ ]},
+{id:'silva', n:'Justino Silva', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'dudoso',
+ pos:['hist','Joven oficial de la capital.', P+', p. 72'],
+ rol:'Ayudante de Berón en Pago Largo.',
+ F:[
+  ['hist','Palma lo nombra entre los que pelearon junto a Rolón, sin grado.', P+', p. 72',''],
+  ['dudoso','Capitán según Gómez, que da la escena final en condicional; alférez en el relato del Tomo 2.', G+', p. 247; Tomo 2, cap. 7',''],
+  ['tomo','Berón le ordena escapar en un caballo fresco.','Tomo 2, cap. 7','']
+ ]},
+{id:'gramajo', n:'Juan Felipe Gramajo', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Del gobierno de Berón.', P+', p. 51'],
+ rol:'Gobernador delegado durante la campaña.',
+ F:[
+  ['hist','Recibe de Olazábal, desde San Roque, la noticia de la derrota y convoca al Congreso.', P+', p. 51; '+G+', p. 248','']
+ ]},
+{id:'hermanas', n:'Bernarda y Margarita Berón de Astrada', k:'persona', b:'corr', p:['Corrientes'], imp:1, ev:'hist',
+ rol:'Hermanas de Genaro.',
+ pos:['hist','—', IH],
+ F:[
+  ['hist','Reciben de noche los restos, que trae un desconocido («dícese» un sacerdote), y los entierran en la tumba de la madre.', IH+', p. 16 (tradición sin fuente citada)',''],
+  ['tomo','Enfrentan al comandante entrerriano en el careo del juicio.','Tomo 2, cap. 9','']
+ ]},
+{id:'bonpland', n:'Amado Bonpland', k:'persona', b:'neu', p:['Corrientes','Uruguay'], imp:1, ev:'hist',
+ pos:['hist','Naturalista francés radicado en Corrientes.', IH+', p. 7'],
+ rol:'Vive en Santa Ana; luego enviado comercial de Corrientes.',
+ F:[
+  ['hist','Instalado en Santa Ana durante el gobierno de Berón.', IH+', p. 7',''],
+  ['dudoso','Habría aludido en Montevideo (1842) a una confederación de Uruguay, Corrientes, Entre Ríos y Río Grande. Gómez no encuentra rastro en los archivos.', G+', p. 119','jamás existieron como expresión colectiva']
+ ]},
+
+/* ───────── Federales rosistas ───────── */
+{id:'rosas', n:'Juan Manuel de Rosas', k:'persona', b:'fed', p:['Buenos Aires'], imp:3, ev:'doc',
+ pos:['doc','Federal rosista: primero el orden y la autoridad; una Constitución «antes de la verdadera oportunidad» lleva a la guerra civil.', IH+', pp. 8 y 12'],
+ rol:'Gobernador de Buenos Aires y encargado de las Relaciones Exteriores de la Confederación.',
+ F:[
+  ['doc','Sobre la Constitución correntina (24/4/1838): «menos malo es no tenerla que hacerla antes de la verdadera oportunidad».', IH+', p. 8','menos malo es no tenerla'],
+  ['doc','A Echagüe (23/9/1838): convocar un congreso «sería el toque de generala en toda la República, para la guerra civil más sangrienta».', IH+', pp. 11-12','el toque de generala'],
+  ['doc','Le cuenta a Berón (19/12/1838) que San Martín le ofreció sus servicios contra Francia: «se ha enardecido el sentimiento americano».', G+', p. 191','se ha enardecido el sentimiento americano'],
+  ['doc','Faculta a Echagüe (borrador del 25/3/1839) a atacar hasta «que desaparezca el total malvado traidor».', G+', p. 241','que desaparezca el total malvado traidor'],
+  ['doc','Sobre Olazábal: «Es malo, malísimo, muy malo, funesto, traidor y en todos respectos peligroso».', P+', p. 39','malo, malísimo'],
+  ['hist','Para Gómez, el bloqueo le sirvió para cerrar el Paraná a las demás provincias mientras Buenos Aires conservaba salidas por Montevideo (con Oribe), Bahía Blanca y Patagones: «la llave la había forjado un tercero: la Francia».', G+', p. 149','la llave la había forjado un tercero'],
+  ['ia','La voz federal del debate lo defiende: negociar con un almirante armado y sin investidura diplomática era entregar la soberanía, y un congreso en 1838 habría fragmentado la Confederación.', DEB,''],
+  ['tomo','Monólogo en Palermo en el que decide guardar la carta interceptada como prueba.','Tomo 2, cap. 3','']
+ ]},
+{id:'echague', n:'Pascual Echagüe', k:'persona', b:'fed', p:['Entre Ríos'], imp:3, ev:'doc',
+ pos:['hist','Federal rosista; «fiel teniente» de Rosas, según Palma.', P+', p. 69'],
+ rol:'Gobernador de Entre Ríos y general en jefe del ejército federal en Pago Largo.',
+ F:[
+  ['hist','Envía a Corrientes al presbítero Falcón y Suárez en «mentida misión diplomática».', P+', p. 69','mentida misión diplomática'],
+  ['doc','El 18/3/1839, desde Villaguay, manda a Rosas las cartas de Berón, Olazábal y Navarro al comandante de Mandisoví y anuncia que marcha sobre Corrientes.', G+', p. 240',''],
+  ['hist','«Marchó sobre Corrientes sin permiso de Rosas y dio la batalla sin que la orden del tirano llegara a sus manos».', G+', p. 240','sin permiso de Rosas'],
+  ['doc','Su parte a Rosas cuenta «más de sesenta jefes y oficiales» muertos; Palma dice que sus listas estaban «muy distante de la verdad».', P+', p. 58',''],
+  ['doc','Impone el Tratado de Curuzú Cuatiá (20/4/1839): 60.000 pesos fuertes, 80.000 vacunos y 50.000 yeguarizos.', G+', p. 253',''],
+  ['ia','En el debate, la voz federal presenta el envío de Falcón como una «contención preventiva» para evitar una guerra abierta.', DEB,'']
+ ]},
+{id:'urquiza', n:'Justo José de Urquiza', k:'persona', b:'fed', p:['Entre Ríos'], imp:2, ev:'hist',
+ pos:['hist','Federal; jefe de la vanguardia entrerriana.', P+', p. 27'],
+ rol:'Coronel mayor; mandó el ala derecha y la vanguardia federal en Pago Largo.',
+ F:[
+  ['hist','Sus cargas deshacen las alas correntinas: «aniquilada la infantería por las cargas violentas de Urquiza».', P+', p. 81',''],
+  ['hist','Ordena fusilar a Rolón y a los infantes rendidos, alegando que habían violado su palabra.', P+', pp. 72-73 (tradición oral de Mantilla)',''],
+  ['hist','En enero de 1838 pide a Berón una ruta por el río Uruguay hacia Misiones y el Paraguay.', G+', según el resumen 05 (página sin cotejar)',''],
+  ['hist','Años después se alía con el Brasil imperial contra Rosas: la «cruzada de Caseros».', G+', p. 121','cruzada de Caseros'],
+  ['dudoso','La «manea» hecha con piel de Berón: regalada a Urquiza o enviada a Rosas según la versión. Wikipedia e Infobae la dan por incomprobable.','Resúmenes 09 y 10 del cuaderno; dossier del proyecto','']
+ ]},
+{id:'elopez', n:'Estanislao López', k:'persona', b:'fed', p:['Santa Fe'], imp:2, ev:'hist',
+ f:'Muere el 15/6/1838',
+ pos:['hist','Federal aliado de Rosas, pero con política propia para el Litoral.', G+', p. 117'],
+ rol:'Gobernador de Santa Fe hasta su muerte.',
+ F:[
+  ['doc','Aconseja a Berón la neutralidad ante Río Grande (cartas del 18/2 y del 23/4/1838): una política «paralela» con Corrientes.', G+', p. 117 (nota 71)',''],
+  ['hist','Interviene con Ferré en el plan de 1828 con Río Grande y en la Convención de Santa Fe.', G+', p. 115 (nota 68)',''],
+  ['hist','Exigió en 1830 que las Relaciones Exteriores se delegaran solo en el «gobernador actual de Buenos Aires».', G+', según el resumen 04 (página sin cotejar)',''],
+  ['hist','Su muerte deja a Cullen en el gobierno y abre la crisis de Santa Fe.','Resumen 06 del cuaderno, que cita a Gómez','']
+ ]},
+{id:'jplopez', n:'Juan Pablo López («Mascarilla»)', k:'persona', b:'fed', p:['Santa Fe'], imp:1, ev:'hist',
+ pos:['hist','Federal rosista.', G+', p. 185'],
+ rol:'Gobernador de Santa Fe desde el 3/10/1838, contra Cullen.',
+ F:[
+  ['hist','Con el apoyo de Rosas y Echagüe, queda como gobernador propietario el 3 de octubre de 1838.', G+', p. 185',''],
+  ['tomo','Su gente habría interceptado la carta de Leiva a Cullen.','Tomo 2, cap. 3','interceptado por la gente de Juan Pablo López']
+ ]},
+{id:'falcon', n:'Higinio Falcón y Suárez', k:'persona', b:'fed', p:['Entre Ríos','Corrientes'], imp:2, ev:'hist',
+ pos:['hist','Agente de Echagüe; «un canario tan rico en ardides como obtuso de sentimientos».', P+', p. 69'],
+ rol:'Presbítero, ex párroco de Saladas.',
+ F:[
+  ['hist','Llega en «mentida misión diplomática»; Berón ya lo había expulsado de la provincia.', P+', p. 69',''],
+  ['hist','Conspira con José Teodoro Gauna, Gregorio Araujo, Garrido y el coronel Romero, y «trabaja» a López Chico, Ramírez Chico y Rolón.', P+', pp. 27 y 69-70',''],
+  ['hist','Berón lo trata «duramente» en Bella Vista; en San Roque «el veneno formó un foco de infección». El general Paz lo documentó en 1841.', G+', pp. 206-207','el veneno formó un foco de infección'],
+  ['tomo','Emisario directo de Rosas que intenta sobornar a Ferré.','Tomo 1, cap. 17',''],
+  ['ia','El debate lo llama «operador político» y afirma que fue Berón quien abortó el motín; Palma solo dice que el movimiento fracasó.', DEB+'; '+P+', p. 70','']
+ ]},
+{id:'gauna', n:'José Teodoro Gauna', k:'persona', b:'fed', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','«Rosista de nota».', P+', p. 27'],
+ rol:'Conjurado con Falcón; después de Pago Largo, candidato de Echagüe a gobernador.',
+ note:'No confundir con Victorio Gauna, el sobreviviente que levantó la cruz de ñandubay.',
+ F:[
+  ['hist','Trabaja el ánimo de Rolón.', P+', p. 70',''],
+  ['hist','Echagüe propone a Rosas las candidaturas de Romero o de Teodoro Gauna (mayo de 1839).', G+', p. 251',''],
+  ['hist','Integra la comisión que negocia con Echagüe el Tratado de Curuzú Cuatiá.','Resumen 10 del cuaderno, que cita a Gómez','']
+ ]},
+{id:'araujo', n:'Gregorio Araujo', k:'persona', b:'fed', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','«Rosista de nota».', P+', p. 27'],
+ rol:'Conjurado con Falcón y Suárez.',
+ F:[['hist','Secunda a Falcón; Palma habla de «la mala fé de Gauna y Araujo».', P+', pp. 27 y 70','la mala fé de Gauna y Araujo']]},
+{id:'garrido', n:'Garrido', k:'persona', b:'fed', p:['Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Federal.', P+', p. 69'],
+ rol:'Conjurado con Falcón y Suárez.',
+ note:'Palma no da el nombre de pila.',
+ F:[['hist','Nombrado entre los conspiradores contra Berón.', P+', p. 69','']]},
+{id:'romero', n:'José Antonio Romero', k:'persona', b:'fed', p:['Corrientes'], imp:2, ev:'hist',
+ pos:['hist','Federal; hombre de Echagüe.', P+', p. 58'],
+ rol:'Comandante de San Roque; gobernador puesto por Echagüe en 1839.',
+ F:[
+  ['hist','Falcón lo visita en San Roque. Gómez dice que era compadre de Ferré.', G+', p. 207 (nota 128)','compadre de Ferré'],
+  ['hist','Gobernador tras Pago Largo, «sanchopancesca criatura de Echagüe»; cae con la revolución del 6/10/1839.', P+', pp. 58-59','sanchopancesca criatura de Echagüe'],
+  ['doc','A Echagüe (31/5/1839): «el placer de abrazarlo como protector de la República».', G+', p. 256','protector de la República']
+ ]},
+{id:'palavecino', n:'Telémaco Palavecino', k:'persona', b:'fed', p:['Entre Ríos'], imp:1, ev:'doc',
+ pos:['hist','Federal.', G+', p. 240'],
+ rol:'Comandante de Mandisoví (Entre Ríos).',
+ F:[['doc','Berón, Olazábal y Navarro le escriben «en que se buscaba seducirlo». Las cartas terminan en manos de Echagüe, que las remite a Rosas el 18/3/1839.', G+', p. 240','se buscaba seducirlo']]},
+{id:'ibarra', n:'Juan Felipe Ibarra', k:'persona', b:'fed', p:['Santiago del Estero'], imp:1, ev:'hist',
+ pos:['hist','Federal.', G+', p. 185'],
+ rol:'Gobernador de Santiago del Estero.',
+ F:[['hist','Da refugio a Cullen y después, presionado por Rosas, lo entrega.', G+', p. 185','']]},
+{id:'llanos', n:'José María Llano(s)', k:'persona', b:'neu', p:['Corrientes'], imp:1, ev:'dudoso',
+ pos:['dudoso','Cambia de lado: delegado de Berón según el Tomo 2, juez de los vencedores según Palma.', P+', p. 57; dossier'],
+ rol:'Juez del proceso contra los «promotores de la guerra».',
+ F:[
+  ['hist','Juez del proceso abierto el 6/6/1839 contra Berón, Díaz Colodrero, Olazábal y Navarro.', P+', pp. 57-59',''],
+  ['tomo','Firma el edicto del 13/8/1839 que cita al gobernador muerto a presentarse en la cárcel.','Tomo 2 (referencias documentales); dossier',''],
+  ['dudoso','¿Llano o Llanos? ¿Es el mismo hombre que el delegado de gobierno de enero de 1839? Falta cotejar.', P+', p. 57; dossier del proyecto','']
+ ]},
+{id:'atienza', n:'Rafael León de Atienza', k:'persona', b:'neu', p:['Corrientes'], imp:1, ev:'hist',
+ f:'Gobierna de fines de 1833 a fines de 1837',
+ pos:['hist','Federal cercano a Rosas, aunque protegió a Olazábal.', P+', pp. 37-47'],
+ rol:'Gobernador anterior a Berón.',
+ F:[
+  ['doc','Recibe la carta de Rosas del 21/7/1836 contra los «indiferentistas» y contra Olazábal.', P+', pp. 42-47',''],
+  ['hist','Le hace creer a Rosas que arrestó a Olazábal, cuando en verdad le aconsejó cruzar al Uruguay.','Resumen 04 del cuaderno, que cita a Palma','']
+ ]},
+{id:'sanmartin', n:'José de San Martín', k:'persona', b:'neu', p:['Francia'], imp:1, ev:'doc',
+ pos:['hist','Ajeno a la contienda interna; ofrece servir contra una agresión extranjera.', G+', p. 191'],
+ rol:'Libertador, residente en Europa.',
+ F:[['doc','Escribe a Rosas que, ante la cuestión con Francia, «conocía su deber, como americano»; Rosas usa la carta ante Berón.', G+', p. 191','como americano']]},
+{id:'alarcon', n:'Teniente Leandro Alarcón', k:'persona', b:'fed', p:['Entre Ríos'], imp:1, ev:'tomo',
+ pos:['tomo','Personaje de ficción.','Tomo 2, cap. 8'],
+ rol:'Oficial entrerriano inventado por la novela.',
+ F:[['tomo','Obligado a presenciar el degüello, confronta a Echagüe en su tienda.','Tomo 2, cap. 8','']]},
+
+/* ───────── Francia ───────── */
+{id:'francia', n:'Reino de Francia', k:'actor', b:'fr', p:['Francia'], imp:3, ev:'doc',
+ pos:['hist','Potencia que exige para sus súbditos el trato de los ingleses y la exención de las milicias.', G+', pp. 131-135'],
+ rol:'Bloquea el Río de la Plata (1838-1840), ocupa Martín García con Rivera y apoya a Lavalle.',
+ F:[
+  ['hist','Gómez: Francia nunca levantó el bloqueo para Corrientes. El decreto de Berón que daba a los franceses trato de nación más favorecida (marzo de 1839) no llegó a resolverse antes de Pago Largo.', G+', según el resumen 05 (página sin cotejar)',''],
+  ['tomo','«Francia incluso ofreció levantar el bloqueo para las provincias del Litoral» (lo dice Ferré en la novela).','Tomo 2, cap. 2','Francia incluso ofreció levantar el bloqueo'],
+  ['hist','En 1840 obtuvo más de lo que había reclamado en 1837: el trato de nación más favorecida y la exención del servicio militar.', G+', p. 199','']
+ ]},
+{id:'leblanc', n:'Almirante Leblanc', k:'persona', b:'fr', p:['Francia','Brasil (Imperio)'], imp:2, ev:'doc',
+ pos:['hist','Jefe naval francés; actuó sin orden expresa del rey.', G+', p. 135'],
+ rol:'Jefe de la escuadra francesa de estación en el Brasil.',
+ F:[
+  ['doc','Declara el bloqueo de Buenos Aires y del litoral (28/3/1838).', G+', pp. 131-135',''],
+  ['doc','Su diario íntimo reconoce que bloqueó «sin orden expresa del Gobierno del Rey».', G+', p. 135 (diario en la Biblioteca del Jockey Club)','sin orden expresa del Gobierno del Rey'],
+  ['hist','Rosas objeta que un jefe naval sin investidura diplomática declare un bloqueo.','Resumen 07 del cuaderno, que cita a Gómez','']
+ ]},
+{id:'roger', n:'Cónsul Roger', k:'persona', b:'fr', p:['Francia','Buenos Aires'], imp:1, ev:'doc',
+ pos:['hist','Diplomático francés.', G+', p. 131'],
+ rol:'Vicecónsul de Francia en Buenos Aires.',
+ F:[
+  ['doc','El 30/11/1837 reclama para los franceses el trato que el tratado de 1825 daba a los ingleses.', G+', p. 131',''],
+  ['doc','Rosas desconoce su personería. Pide el pasaporte, pasa a Montevideo y escribe al almirante.', G+', pp. 131-132','']
+ ]},
+{id:'mackau', n:'Barón de Mackau', k:'persona', b:'fr', p:['Francia'], imp:1, ev:'doc',
+ pos:['hist','Enviado de Francia.', G+', p. 194'],
+ rol:'Negociador que cierra el conflicto en 1840.',
+ F:[
+  ['doc','Firma con Felipe Arana la convención del 29/10/1840: indemnizaciones, devolución de Martín García y amnistía condicionada a los proscriptos.', G+', p. 194',''],
+  ['hist','Gómez sostiene que Rosas necesitaba la autorización de las provincias para ratificarla, y que siete le habían retirado esa facultad.', G+', p. 198','']
+ ]},
+{id:'buchet', n:'Buchet Martigny', k:'persona', b:'fr', p:['Francia','Uruguay'], imp:1, ev:'doc',
+ pos:['hist','Diplomático francés.', G+', p. 170'],
+ rol:'Cónsul general de Francia en el Plata.',
+ F:[['doc','Protocolo reservado con del Carril (22/6/1840).', G+', p. 170 (nota 98)','']]},
+
+/* ───────── Brasil ───────── */
+{id:'imperio', n:'Imperio del Brasil', k:'actor', b:'br', p:['Brasil (Imperio)'], imp:3, ev:'hist',
+ pos:['hist','Monarquía; garante de la independencia oriental por la Convención de 1828.', G+', p. 108'],
+ rol:'Vecino que vigila la injerencia de Rosas en el Uruguay y combate a los republicanos de Río Grande.',
+ F:[
+  ['hist','Nota del 25/8/1838: reclama por la entrada de tropas de la Confederación en el Uruguay, que viola la Convención de 1828. Rosas responde el 27/9 que desde el Uruguay se ataca a la Confederación.', G+', pp. 108-109',''],
+  ['hist','Rosas exige a Corrientes neutralidad ante Río Grande por «la buena amistad guardada con el emperador del Brasil».', G+', p. 115','la buena amistad guardada con el emperador'],
+  ['hist','Para Gómez, Rosas «vulneró los intereses más respetables del Imperio» en el Uruguay, y por eso el Imperio se alió para Caseros.', G+', p. 121','']
+ ]},
+{id:'riogrande', n:'República de Río Grande (los «farrapos»)', k:'actor', b:'br', p:['Río Grande del Sur'], imp:3, ev:'hist',
+ pos:['hist','Republicanos y separatistas del sur del Brasil, en guerra con el Imperio.', G+', pp. 115-121'],
+ rol:'Busca reconocimiento, una bandera respetada en el mar y vecinos amigos en el Plata.',
+ note:'El nombre «farrapos» y las fechas de esa guerra (1835-1845) no figuran en las fuentes del proyecto: son referencia general.',
+ F:[
+  ['hist','Hasta 1802, sus Misiones Orientales eran jurisdicción correntina; en 1828 Rivera las reconquista con fuerzas del Litoral.', G+', p. 115',''],
+  ['doc','Propone tratados a Corrientes (documento del 29/1/1838); Corrientes se mantiene neutral, como exige Rosas.', G+', p. 117 (nota 72)',''],
+  ['hist','Busca que Francia respete su bandera en el mar; le contestan que lo asegurará si protege a Lavalle y a la revolución argentina.', G+', p. 119',''],
+  ['hist','Envía a Corrientes al negociador Sebastián Riveiro. El Congreso correntino aprueba las negociaciones y reconoce su independencia.', G+', pp. 120-121',''],
+  ['doc','El diario «O Povo» (4 y 11/1/1840) exalta a Ferré y a Lavalle y sostiene que Río Grande no debe ser neutral.', G+', p. 121','']
+ ]},
+{id:'bento', n:'Bento Gonçalves da Silva', k:'persona', b:'br', p:['Río Grande del Sur'], imp:1, ev:'doc',
+ pos:['hist','Republicano riograndense.', G+', p. 120'],
+ rol:'Presidente de la República de Río Grande.',
+ F:[
+  ['doc','Desde Alegrete (19/11/1839) felicita a Lavalle: los riograndenses combaten «por los principios democráticos».', G+', p. 117 (Archivo del Museo Mitre)','principios democráticos'],
+  ['hist','Lavalle y Ferré le escriben prometiendo «una sincera amistad».', G+', p. 120','']
+ ]},
+{id:'bentomanuel', n:'Bento Manuel', k:'persona', b:'br', p:['Río Grande del Sur'], imp:1, ev:'doc',
+ pos:['hist','Jefe militar riograndense.', G+', p. 117'],
+ rol:'Autorizado por el gobierno de Río Grande para tratar con Corrientes.',
+ note:'Gómez lo escribe «Bentos Manuel da Silva».',
+ F:[['doc','Avisa a Lavalle (8/12/1839) que puede tratar con Corrientes «de cuanto convenga a ambos países»; en 1842 promete ayudar a «nuestros hermanos correntinos».', G+', p. 117 (Archivo del Museo Mitre)','de cuanto convenga a ambos países']]},
+{id:'riveiro', n:'Sebastián Riveiro', k:'persona', b:'br', p:['Río Grande del Sur','Corrientes'], imp:1, ev:'hist',
+ pos:['hist','Republicano riograndense.', G+', p. 120'],
+ rol:'Negociador enviado a Corrientes.',
+ F:[['hist','El gobierno revolucionario de Río Grande lo envía a Corrientes como negociador.', G+', p. 120','']]},
+{id:'matos', n:'Coronel Matos', k:'persona', b:'br', p:['Río Grande del Sur'], imp:1, ev:'doc',
+ pos:['hist','Republicano riograndense.', G+', p. 118'],
+ rol:'Representante de los republicanos ante Rivera.',
+ F:[['doc','Firma con Rivera un tratado privado (septiembre de 1838), según una carta de Rivera a Lavalleja publicada por La Gaceta.', G+', p. 118 (nota 74)','']]},
+
+/* ───────── Banda Oriental ───────── */
+{id:'rivera', n:'Fructuoso Rivera', k:'persona', b:'uy', p:['Uruguay'], imp:3, ev:'doc',
+ pos:['hist','Caudillo oriental, enemigo de Rosas y de Oribe; aliado de Francia, de los emigrados y de los republicanos de Río Grande.', G+', pp. 108 y 118'],
+ rol:'Jefe del alzamiento contra Oribe; presidente del Uruguay desde 1839.',
+ F:[
+  ['hist','Vence a Oribe en el Palmar (15/6/1838).', G+', p. 108',''],
+  ['hist','Con fuerzas francesas toma la isla Martín García (11/10/1838).', G+', p. 108',''],
+  ['doc','Tratado de alianza con Corrientes (31/12/1838), firmado por Olazábal en Montevideo.', P+', p. 50',''],
+  ['doc','Una carta suya a Lavalleja (10/7/1839) alude a un tratado privado con los republicanos de Río Grande (septiembre de 1838).', G+', p. 118 (nota 74)',''],
+  ['hist','Jura como presidente en el Durazno en marzo de 1839.', G+', p. 113',''],
+  ['hist','Nunca cruzó el Uruguay para tomar a Echagüe por la retaguardia. Palma habla de «la traición del presidente oriental».', P+', p. 71','traición del presidente oriental'],
+  ['dudoso','Cuántos hombres prometía el tratado: 2.000 orientales y 5.000 correntinos (Yaben), 2.000 y 4.000 (Wikipedia) o 4.000 orientales (Infobae).','Resumen 08 del cuaderno','']
+ ]},
+{id:'oribe', n:'Manuel Oribe', k:'persona', b:'uy', p:['Uruguay'], imp:2, ev:'hist',
+ pos:['hist','Presidente oriental aliado de Rosas.', G+', p. 105'],
+ rol:'Presidente del Uruguay hasta octubre de 1838.',
+ F:[
+  ['hist','Vence a Rivera en el Yí; Berón felicita a Rosas por esa victoria (5/1/1838).', G+', p. 105; resumen 06',''],
+  ['hist','Con Oribe en Montevideo, Buenos Aires conservaba una salida comercial durante el bloqueo.', G+', p. 149',''],
+  ['hist','Renuncia el 23-24/10/1838, después de la caída de Martín García.','Resumen 06 del cuaderno, que cita a Gómez','']
+ ]},
+{id:'lavalleja', n:'Juan Antonio Lavalleja', k:'persona', b:'uy', p:['Uruguay','Buenos Aires'], imp:1, ev:'hist',
+ pos:['hist','Aliado de Oribe y de Rosas en 1838.', G+', p. 108'],
+ rol:'Jefe oriental.',
+ F:[
+  ['hist','En agosto de 1838 sale de Buenos Aires con una fuerza «armada por Rosas» para auxiliar a Oribe; el Brasil protesta.', G+', p. 108','armada por Rosas'],
+  ['hist','Antes, Berón le había ordenado desarmarse para recibir asilo en Corrientes: «SE ORDENA MUY SERIAMENTE».', IH+', p. 5','']
+ ]},
+
+/* ───────── Otros actores ───────── */
+{id:'gb', n:'Gran Bretaña', k:'actor', b:'neu', p:['Gran Bretaña'], imp:1, ev:'doc',
+ pos:['hist','Potencia con tratado vigente con Buenos Aires desde 1825.', G+', p. 131'],
+ rol:'Punto de comparación del reclamo francés; árbitro rechazado.',
+ F:[
+  ['doc','El tratado de 1825 daba a los ingleses el trato que Francia reclamó para los suyos.', G+', p. 131',''],
+  ['hist','Berón llegó a sugerir denunciar el tratado con Inglaterra para igualar a todos los extranjeros; Rosas y su prensa se burlaron.','Resumen 06 del cuaderno, que cita a Gómez',''],
+  ['hist','El agente francés rechaza el arbitraje de Inglaterra.', G+', p. 142',''],
+  ['hist','La intervención anglo-francesa de 1845 (Obligado) es posterior y tiene otra causa.', G+', p. 131','']
+ ]},
+{id:'paraguay', n:'Paraguay', k:'actor', b:'neu', p:['Paraguay'], imp:1, ev:'hist',
+ pos:['hist','Aislado bajo el doctor Francia; vecino de Misiones.', G+', p. 217'],
+ rol:'Vecino del norte.',
+ F:[
+  ['hist','Fuerzas paraguayas entran en Misiones en 1832 y 1834; Rosas niega ayuda a Corrientes.','Resumen 04 del cuaderno, que cita a Gómez',''],
+  ['hist','Instrucción a Berón en la frontera (hacia 1831-32): «si eran paraguayos, tratarlos con toda consideración».', IH+', p. 5','tratarlos con toda consideración'],
+  ['hist','El tratado de Corrientes con el Paraguay (1841) rompe el aislamiento; para Rosas, el Paraguay era una provincia argentina.', G+', p. 217','']
+ ]},
+{id:'santacruz', n:'Confederación Perú-Boliviana (Santa Cruz)', k:'actor', b:'neu', p:['Bolivia y Perú'], imp:1, ev:'hist',
+ pos:['hist','Enemiga de Rosas en la misma época.', G+', p. 142'],
+ rol:'Otro frente exterior de Rosas.',
+ note:'Las fuentes del proyecto solo la mencionan de paso.',
+ F:[['hist','Rosas le declara la guerra al general Santa Cruz y lo justifica en un manifiesto «en nombre de la nación».', G+', p. 142','']]},
+
+/* ───────── Temas ───────── */
+{id:'t_aduana', n:'Aduana y libre navegación', k:'tema', b:'neu', p:['Buenos Aires','Corrientes','Santa Fe','Entre Ríos'], imp:3, ev:'hist',
+ rol:'El reclamo de fondo del Litoral: que los ríos fueran libres y que la renta de la aduana porteña fuera de todos.',
+ F:[
+  ['hist','El puerto único obligaba a descargar en Buenos Aires, con «gabelas y gastos de trasbordo excesivos».', G+', según el resumen 04',''],
+  ['hist','El Pacto de 1831 (art. 8) redujo la libre navegación del Tratado del Cuadrilátero (1822) a una franquicia entre puertos litorales.','Resumen 04 del cuaderno, que cita a Gómez',''],
+  ['hist','La «paz armada» que exigía Rosas en la frontera se llevaba dos tercios del presupuesto correntino.', G+', pp. 105-108; resumen 04','paz armada'],
+  ['hist','Corrientes tenía papel moneda propio; sin el río, necesitaba vender en la frontera con el Brasil, que pagaba en metálico.', G+', según el resumen 05',''],
+  ['ia','En el debate: «las naciones […] se construyen en base a quien controla los puntos de asfixia, los ríos, las aduanas».', DEB,'']
+ ]},
+{id:'t_ley1835', n:'Ley de Aduana de 1835', k:'tema', b:'neu', p:['Buenos Aires'], imp:1, ev:'dudoso',
+ rol:'Ley de Rosas sobre aranceles.',
+ note:'Conviene buscarla en Gómez completo o en otra fuente antes de usarla en la serie.',
+ F:[['dudoso','No figura en ninguna fuente del proyecto. Referencia general: ley de Rosas de diciembre de 1835 que subió aranceles para proteger algunas producciones del interior, sin abrir los ríos ni repartir la renta de la aduana.','Referencia general, sin cotejar con las fuentes del proyecto','']]},
+{id:'t_const', n:'Constitución nacional', k:'tema', b:'neu', p:['Corrientes','Buenos Aires'], imp:3, ev:'doc',
+ rol:'El reclamo político de Corrientes: un congreso que organizara el país, como preveía el Pacto de 1831.',
+ F:[
+  ['hist','En 1832 Leiva propone convocar el congreso; Buenos Aires se opone y la Comisión Representativa se disuelve.','Resumen 04 del cuaderno, que cita a Gómez',''],
+  ['doc','Rosas: «menos malo es no tenerla que hacerla antes de la verdadera oportunidad» (24/4/1838).', IH+', p. 8','menos malo es no tenerla'],
+  ['hist','Congreso de Corrientes (4/8/1838): la raíz de los males es el «estado de inconstitución».', G+', p. 162',''],
+  ['doc','Rosas: el congreso «sería el toque de generala» de la guerra civil (23/9/1838).', IH+', pp. 11-12','toque de generala']
+ ]},
+{id:'t_bloqueo', n:'Bloqueo francés (1838-1840)', k:'tema', b:'neu', p:['Francia','Buenos Aires','Corrientes'], imp:3, ev:'doc',
+ rol:'El cierre del Río de la Plata y del Paraná por la escuadra francesa.',
+ F:[
+  ['doc','Leblanc lo declara el 28/3/1838 sobre Buenos Aires y «todo el litoral del Río de la Plata».', G+', p. 135',''],
+  ['hist','Los barcos de las provincias del Paraná quedaban detenidos o eran desviados a Colonia y Montevideo.','Resumen 05 del cuaderno, que cita a Gómez',''],
+  ['hist','Para Gómez, Rosas lo prolongó para cerrar el Paraná; para la lectura federal, defendía la soberanía ante una agresión.', G+', p. 149; resumen 07',''],
+  ['hist','Termina con la Convención Mackau (29/10/1840).', G+', p. 194','']
+ ]},
+{id:'t_carta', n:'La carta interceptada', k:'tema', b:'neu', p:['Santa Fe','Buenos Aires','Corrientes','Entre Ríos'], imp:2, ev:'dudoso',
+ rol:'La correspondencia de Corrientes que cayó en manos federales y sirvió de prueba.',
+ F:[
+  ['doc','Gómez: Rosas intercepta el informe de Leiva a Cullen (18/9/1838) y le pasa una copia a Berón.', G+', p. 182 (nota 110)',''],
+  ['doc','Rosas a Echagüe (23/9/1838): lo que era «un hecho verosímil» pasó «a ser una evidencia por la revelación de la carta del señor Astrada».', IH+', p. 12','la revelación de la carta del señor Astrada'],
+  ['dudoso','¿Quién interceptó? Rosas (Gómez); Echagüe (biografía basada en Yaben, que cita el dossier); la gente de Juan Pablo López (Tomo 2).', G+', p. 182; resumen 06; Tomo 2, cap. 3',''],
+  ['doc','En marzo de 1839, Echagüe consigue tres cartas de Berón, Olazábal y Navarro a Palavecino y las manda a Rosas.', G+', p. 240',''],
+  ['ia','En el debate se dice que Rosas mandó la copia a Berón «para demostrarle que estaba al tanto»; Gómez no da el motivo.', DEB,'']
+ ]},
+{id:'t_alianza', n:'Alianza con Rivera', k:'tema', b:'neu', p:['Corrientes','Uruguay'], imp:2, ev:'doc',
+ rol:'El tratado entre Corrientes y la República Oriental contra Rosas.',
+ F:[
+  ['doc','Firmado el 31/12/1838 en Montevideo: alianza «contra Rosas y su bárbaro sistema».', P+', p. 50',''],
+  ['hist','Aclara que «en ninguna forma» es contra la Confederación Argentina ni sus provincias.','Resúmenes 07 y 08 del cuaderno, que citan a Gómez',''],
+  ['hist','Rivera no cumple: nunca cruza el Uruguay.', P+', p. 71; '+G,''],
+  ['dudoso','El papel de del Carril y de los emigrados (ver su ficha).', G+', p. 171; '+P+', p. 49','']
+ ]},
+{id:'t_conspir', n:'Conspiración contra Berón', k:'tema', b:'neu', p:['Corrientes','Entre Ríos'], imp:2, ev:'hist',
+ rol:'La intriga de Falcón y Suárez y de los jefes federales correntinos.',
+ F:[
+  ['hist','Echagüe manda a Falcón y Suárez; conspiran Gauna, Araujo, Garrido y Romero.', P+', p. 69',''],
+  ['hist','Rolón encabeza en Ávalos un movimiento contra Berón, que fracasa.', P+', p. 70',''],
+  ['hist','El general Paz (1841): esa «vieja anarquía» fue la causa del desastre de Pago Largo.', G+', p. 207','vieja anarquía'],
+  ['dudoso','Palma vincula la fuga de Olazábal, López Chico y Ramírez Chico con Falcón y con el encono de Ferré; Gómez prefiere la ineptitud y la desigualdad militar.', P+', pp. 70-71; resumen 09','']
+ ]},
+{id:'t_neutral', n:'Neutralidad ante Río Grande', k:'tema', b:'neu', p:['Corrientes','Río Grande del Sur','Brasil (Imperio)'], imp:2, ev:'doc',
+ rol:'La barrera que Rosas levantó sobre el río Uruguay.',
+ F:[
+  ['hist','La neutralidad y la «regulación» de la guerra oriental formaron un «muro» que aislaba a la Mesopotamia de los puertos atlánticos del Brasil.', G+', p. 114','como un muro que aislaba'],
+  ['doc','Documento correntino de neutralidad (17/12/1835) y reclamo a Rosas por agravios de gente del Brasil (22/7/1836).', G+', p. 116 (nota 69)',''],
+  ['doc','Rosas a Berón (9/1/1838): prohibir la exportación de artículos de guerra, sobre todo caballos.', G+', p. 116 (nota 70)','']
+ ]},
+
+/* ───────── Hechos ───────── */
+{id:'h_pacto', n:'Pacto Federal (4/1/1831)', k:'hecho', b:'neu', p:['Buenos Aires','Santa Fe','Entre Ríos','Corrientes'], imp:2, ev:'hist', d:'1831',
+ rol:'Liga del Litoral. Corrientes adhiere el 19/8/1831.',
+ F:[
+  ['hist','Se firma sin Corrientes, que se había retirado de las conferencias de 1830; adhiere en agosto de 1831.', G+', p. 16; resumen 04',''],
+  ['hist','Su base quinta preveía convocar un congreso general federativo: es lo que reclama Berón.','Resumen 07 del cuaderno, que cita a Gómez','']
+ ]},
+{id:'h_pasos', n:'Pasos al Brasil (20/6/1838)', k:'hecho', b:'neu', p:['Corrientes','Brasil (Imperio)'], imp:2, ev:'hist', d:'1838-06-20',
+ rol:'Corrientes habilita puertos sobre el río Uruguay.',
+ F:[
+  ['hist','Ley del 20/6/1838: Paso de Higos, Paso de Santa Ana e Itaquí, para el comercio con el Brasil.', G+', pp. 160-161; resumen 05',''],
+  ['hist','Ley del 9/10/1838: trato de buque nacional a los barcos extranjeros refaccionados en la provincia.', G+', p. 162; resumen 05','']
+ ]},
+{id:'h_mg', n:'Toma de Martín García (11/10/1838)', k:'hecho', b:'neu', p:['Francia','Uruguay'], imp:2, ev:'hist', d:'1838-10-11',
+ rol:'La isla que embotellaba el Paraná cae en manos de Francia y Rivera.',
+ F:[['hist','«Su posición geográfica embotellaba» el río; con su pérdida, Rosas siente el bloqueo y Corrientes queda aislada.', G+', p. 150; resumen 06','embotellaba']]},
+{id:'h_tratado', n:'Tratado con Rivera (31/12/1838)', k:'hecho', b:'neu', p:['Corrientes','Uruguay'], imp:2, ev:'doc', d:'1838-12-31',
+ rol:'Alianza ofensiva y defensiva contra Rosas.',
+ F:[['doc','Firmado por Olazábal en Montevideo.', P+', p. 50','']]},
+{id:'h_guerra', n:'Declaración de guerra (1839)', k:'hecho', b:'neu', p:['Corrientes'], imp:2, ev:'dudoso', d:'1839-01-22',
+ rol:'Ley de facultades y decreto de guerra contra Rosas y Echagüe.',
+ F:[
+  ['doc','«Declárase la guerra a las personas de los brigadieres…», refrendado por Díaz Colodrero.', IH+', p. 12',''],
+  ['dudoso','Fecha: 22/1/1839 según el folleto; 28/2/1839, en Ávalos, según Gómez. Wikipedia e Infobae hablan de un pronunciamiento del 28/12/1838 que Gómez no registra.', IH+', p. 12; resúmenes 06 y 08','']
+ ]},
+{id:'h_pago', n:'Batalla de Pago Largo (31/3/1839)', k:'hecho', b:'neu', p:['Corrientes','Entre Ríos'], imp:3, ev:'doc', d:'1839-03-31',
+ rol:'Derrota del ejército correntino y muerte de Berón.',
+ F:[
+  ['hist','«Chocaron en la siesta del domingo 31 de marzo de 1839 […] cuando el ejército se disponía para almorzar».', P+', p. 71','en la siesta del domingo'],
+  ['hist','«Cinco horas duró aquella formidable lucha. Un puñado de valientes contra seis a siete mil federales».', P+', p. 72',''],
+  ['dudoso','Muertos: 1.960 más 800 prisioneros degollados (Mantilla, vía Gómez), 1.900 más 800 (Yaben) o cerca de 2.000 incluidos los 800 (Wikipedia, Infobae).','Resúmenes 09 y 10 del cuaderno; dossier del proyecto','']
+ ]},
+{id:'h_curuzu', n:'Tratado de Curuzú Cuatiá (20/4/1839)', k:'hecho', b:'neu', p:['Corrientes','Entre Ríos'], imp:1, ev:'doc', d:'1839-04-20',
+ rol:'La paz que impone el vencedor.',
+ F:[['doc','Gobernador aceptado por Rosas, 60.000 pesos fuertes, 80.000 vacunos y 50.000 yeguarizos.', G+', p. 253','']]},
+{id:'h_octubre', n:'Revolución del 6/10/1839', k:'hecho', b:'neu', p:['Corrientes'], imp:1, ev:'hist', d:'1839-10-06',
+ rol:'Cae Romero; vuelve Ferré y llega Lavalle.',
+ F:[['hist','«La revolución del 6 de octubre de 1839, puso fin al asunto».', P+', p. 59',''],['hist','El Congreso acepta la cooperación de Lavalle el 10 de octubre.', G+', p. 263','']]},
+{id:'h_mackau', n:'Convención Mackau (29/10/1840)', k:'hecho', b:'neu', p:['Francia','Buenos Aires'], imp:2, ev:'doc', d:'1840-10-29',
+ rol:'Fin del bloqueo francés, un año y medio después de Pago Largo.',
+ F:[['doc','Indemnizaciones a los franceses, devolución de Martín García y amnistía condicionada a los proscriptos.', G+', p. 194','']]},
+{id:'h_caseros', n:'Caseros (1852)', k:'hecho', b:'neu', p:['Brasil (Imperio)','Entre Ríos','Buenos Aires'], imp:1, ev:'hist', d:'1852',
+ rol:'Desenlace posterior: Urquiza y el Imperio derrotan a Rosas.',
+ F:[['hist','La «cruzada de Caseros», con fuerzas brasileñas.', G+', pp. 116 y 121','']]}
+];
+
+/* tipos: al alianza · en enemistad · sub subordinación · cor correspondencia · con conspiración · int comercio o interés · par parentesco o compadrazgo · part participa / tema */
+const LINKS = [
+['beron','rosas','cor','Correspondencia de 1838: Berón contemporiza y explica la apertura de pasos; Rosas archiva sin responder y contesta recién el 19 de diciembre.','doc',G+', pp. 140 y 191','exigencias de la necesidad sobre la amistad'],
+['beron','rosas','en','Guerra declarada «a las personas de los brigadieres» Rosas y Echagüe, no a sus provincias.','doc',IH+', p. 12','a las personas de los brigadieres'],
+['beron','echague','en','Mismo decreto de guerra.','doc',IH+', p. 12',''],
+['beron','ferre','al','Aliados en la causa constitucional, con roces: Palma habla de un «hondo encono» de Ferré hacia Berón.','dudoso',P+', pp. 70-71; resumen 04','hondo encono'],
+['olazabal','beron','sub','Jefe de Estado Mayor y segundo jefe del ejército.','hist',P+', pp. 37-52',''],
+['diazcol','beron','sub','Ministro de gobierno.','hist',IH+', p. 8',''],
+['leiva','cullen','sub','Enviado de Cullen a Corrientes (septiembre de 1838).','hist',G+', pp. 182-183',''],
+['leiva','beron','cor','Conferencias en Corrientes y carta de Berón pidiendo la Convención del Pacto de 1831.','doc',G+', p. 183; '+IH+', p. 11',''],
+['leiva','diazcol','cor','Conferencias sobre el plan de apartar a Echagüe.','hist',G+', pp. 183-184',''],
+['beron','cullen','al','Corrientes acepta «en principio» secundar a Santa Fe y pregunta a Echagüe y a Rosas por qué no reconocen a Cullen.','hist',G+', pp. 183-184',''],
+['rosas','cullen','en','No reconoce su gobierno, lo reclama como reo de Estado y ordena fusilarlo (22/6/1839).','doc',G+', p. 185',''],
+['echague','cullen','en','Fomenta desde Paraná la sublevación contra Cullen.','hist','Resumen 06 del cuaderno, que cita a Gómez',''],
+['jplopez','rosas','sub','Gobernador de Santa Fe con el apoyo de Rosas y Echagüe.','hist',G+', p. 185',''],
+['jplopez','cullen','en','Lo desplaza del gobierno de Santa Fe.','hist',G+', pp. 184-185',''],
+['ibarra','cullen','en','Lo entrega «con barra y grillos» (3/6/1839).','doc',G+', p. 185',''],
+['ibarra','rosas','sub','Cede a la presión de Rosas.','hist',G+', p. 185',''],
+['cullen','elopez','sub','Ministro de Estanislao López y su sucesor en 1838.','hist',G+', pp. 16 y 182-185',''],
+['elopez','beron','cor','Cartas del 18/2 y del 23/4/1838: aconseja neutralidad ante Río Grande.','doc',G+', p. 117',''],
+['elopez','rosas','al','Aliado federal; le hizo delegar las Relaciones Exteriores (1830).','hist',G+', según el resumen 04',''],
+['elopez','ferre','al','Juntos en el plan de 1828 con Río Grande y en la Convención de Santa Fe.','hist',G+', p. 115 (nota 68)',''],
+['echague','rosas','sub','«Fiel teniente» de Rosas; le pide autorización y marcha sin esperarla.','doc',G+', pp. 240-241; '+P+', p. 69',''],
+['rosas','echague','cor','Carta del 23/9/1838 sobre «la carta del señor Astrada»; borrador del 25/3/1839.','doc',IH+', pp. 11-12; '+G+', p. 241',''],
+['urquiza','echague','sub','Manda el ala derecha y la vanguardia federal.','hist',P+', p. 27; resumen 09',''],
+['falcon','echague','sub','Enviado de Echagüe en «mentida misión diplomática».','hist',P+', p. 69','mentida misión diplomática'],
+['falcon','beron','con','Conspira para levantar a jefes correntinos contra Berón.','hist',P+', pp. 69-70; '+G+', pp. 206-207',''],
+['falcon','gauna','con','Conjurados.','hist',P+', p. 69',''],
+['falcon','araujo','con','Conjurados.','hist',P+', p. 69',''],
+['falcon','garrido','con','Conjurados.','hist',P+', p. 69',''],
+['falcon','romero','con','Lo visita en San Roque y lo suma a la conjura.','hist',G+', p. 207; '+P+', p. 69',''],
+['falcon','ferre','con','Para en su casa; Ferré se niega a secundarlo.','hist',G+', pp. 206-207',''],
+['falcon','lopezchico','con','Lo «trabaja»; Palma duda si dio frutos.','hist',P+', pp. 17 y 27',''],
+['falcon','ramirezchico','con','Lo «trabaja».','hist',P+', p. 27',''],
+['gauna','rolon','con','Gauna trabaja el ánimo de Rolón.','hist',P+', p. 70',''],
+['jmadariaga','rolon','con','Los hermanos Madariaga alientan el movimiento de Ávalos.','hist',P+', p. 70',''],
+['joaquinmad','rolon','con','Los hermanos Madariaga alientan el movimiento de Ávalos.','hist',P+', p. 70',''],
+['jmadariaga','joaquinmad','par','Hermanos.','hist',P+', p. 70',''],
+['rolon','beron','en','Encabeza en Ávalos un movimiento contra Berón, que fracasa; después pelea y muere en Pago Largo.','hist',P+', pp. 70-72',''],
+['ferre','rolon','en','Enemigos políticos: Ferré no quería que Rolón le disputara el gobierno.','hist',P+', p. 70',''],
+['ferre','lopezchico','par','Compadres.','hist',P+', p. 70',''],
+['ferre','olazabal','par','Compadres. Ferré le da una carta de recomendación para Rivera y después lo acusa por 8.000 patacones.','hist',P+', pp. 50 y 70',''],
+['ferre','ramirezchico','par','Compadres.','hist',P+', p. 70',''],
+['ferre','romero','par','Compadres, según Gómez.','hist',G+', p. 207 (nota 128)',''],
+['olazabal','rivera','cor','Negocia y firma en Montevideo el tratado (31/12/1838).','doc',P+', p. 50',''],
+['beron','rivera','al','Alianza contra Rosas «no contra la Confederación». Rivera nunca cruza el Uruguay.','doc',P+', pp. 50 y 71',''],
+['delcarril','beron','cor','Supuesta reunión en Corrientes que habría decidido la guerra y la misión de Olazábal. Gómez la niega.','dudoso',P+', p. 49; '+IH+', p. 12; '+G+', p. 171',''],
+['delcarril','comision','sub','Delegado de la Comisión Argentina.','hist',P+', p. 49',''],
+['delcarril','buchet','cor','Protocolo reservado del 22/6/1840.','doc',G+', p. 170',''],
+['comision','francia','al','Los emigrados y Francia sostienen a Lavalle.','hist',G+', p. 172',''],
+['lavalle','comision','al','Se pone de acuerdo con los argentinos de Montevideo.','hist',G+', p. 172',''],
+['lavalle','francia','al','Sale desde Martín García, ocupada por los franceses; después se legaliza la cooperación de Francia.','hist',G+', pp. 172-173',''],
+['lavalle','ferre','al','Convenios con Corrientes (ley 533) tras la revolución del 6/10/1839.','hist',G+', pp. 172 y 263',''],
+['ferre','lavalle','cor','Carta del 12/11/1839: conviene tener buenas relaciones con los republicanos de Río Grande.','doc',G+', p. 117 (Archivo del Museo Mitre)',''],
+['bento','lavalle','cor','Lo felicita desde Alegrete (19/11/1839).','doc',G+', p. 117',''],
+['bentomanuel','lavalle','cor','Autorizado para tratar con Corrientes (8/12/1839).','doc',G+', p. 117',''],
+['ferre','bento','cor','Le escribe prometiendo una sincera amistad.','hist',G+', p. 120',''],
+['leiva','riogrande','int','«Pierdan temores sobre los revolucionarios del Brasil; son nuestros amigos» (a Félix Frías, 18/11/1839).','doc',G+', p. 117','son nuestros amigos'],
+['riveiro','riogrande','sub','Negociador de la República de Río Grande.','hist',G+', p. 120',''],
+['riveiro','congreso','cor','Negocia en Corrientes; el Congreso aprueba y reconoce la independencia de Río Grande.','hist',G+', pp. 120-121',''],
+['bento','riogrande','sub','Presidente de la república.','hist',G+', p. 120',''],
+['bentomanuel','riogrande','sub','Jefe autorizado por el gobierno republicano.','doc',G+', p. 117',''],
+['matos','riogrande','sub','Representante de los republicanos.','doc',G+', p. 118',''],
+['matos','rivera','al','Tratado privado (septiembre de 1838).','doc',G+', p. 118 (nota 74)',''],
+['rivera','riogrande','al','«Los republicanos brasileños estaban en buenos términos con Rivera, con quien habían concluido pactos de cooperación».','hist',G+', p. 118','pactos de cooperación'],
+['riogrande','imperio','en','Guerra republicana y separatista contra el Imperio.','hist',G+', pp. 115-116',''],
+['riogrande','beron','int','Proponen tratados a Corrientes (29/1/1838); Berón mantiene la neutralidad.','doc',G+', p. 117',''],
+['riogrande','francia','int','Piden que se respete su bandera en el mar; Francia lo condiciona a que protejan a Lavalle.','hist',G+', p. 119',''],
+['rosas','imperio','int','Rosas invoca la amistad con el emperador para exigir neutralidad; el Imperio protesta por su injerencia en el Uruguay (25/8/1838).','hist',G+', pp. 108 y 115',''],
+['imperio','urquiza','al','Alianza posterior contra Rosas.','hist',G+', p. 121',''],
+['rivera','oribe','en','Guerra civil oriental: el Palmar (15/6/1838) y renuncia de Oribe en octubre.','hist',G+', p. 108',''],
+['oribe','rosas','al','Aliado de Rosas, que arma en su auxilio a Lavalleja.','hist',G+', pp. 105-108',''],
+['lavalleja','oribe','al','Lo auxilia en agosto de 1838.','hist',G+', p. 108',''],
+['beron','lavalleja','cor','Le ordena desarmarse para recibir asilo en Corrientes.','hist',IH+', p. 5','SE ORDENA MUY SERIAMENTE'],
+['beron','oribe','int','Felicita a Rosas por la victoria de Oribe en el Yí (5/1/1838): tiempo de contemporizar.','hist',G+', p. 105; resumen 06',''],
+['rivera','francia','al','Toman juntos Martín García (11/10/1838).','hist',G+', p. 108',''],
+['rivera','rosas','en','El tratado con Corrientes es «contra Rosas y su bárbaro sistema».','doc',P+', p. 50',''],
+['leblanc','francia','sub','Bloquea sin orden expresa del rey.','doc',G+', p. 135',''],
+['roger','francia','sub','Representante consular.','doc',G+', p. 131',''],
+['roger','rosas','en','Reclamo del 30/11/1837; Rosas desconoce su personería.','doc',G+', pp. 131-132',''],
+['roger','leblanc','cor','Escribe al almirante desde Montevideo y se formaliza el reclamo.','doc',G+', p. 132',''],
+['francia','rosas','en','Bloqueo de 1838 a 1840.','doc',G+', pp. 131-142',''],
+['mackau','francia','sub','Enviado que cierra el conflicto.','doc',G+', p. 194',''],
+['mackau','rosas','cor','Convención con el ministro Arana (29/10/1840).','doc',G+', p. 194',''],
+['buchet','francia','sub','Cónsul general de Francia.','doc',G+', p. 170',''],
+['mdiaz','beron','sub','Comisionado del gobierno ante los franceses.','doc',G+', p. 240',''],
+['mdiaz','francia','int','Obtiene que se deje circular a los barcos correntinos, sujeto a la aprobación del almirante.','doc',G+', p. 240',''],
+['beron','francia','int','Busca comerciar pese al bloqueo; decreto de trato de nación más favorecida a los franceses (3 o 6/3/1839).','hist',G+', según el resumen 08',''],
+['gb','rosas','int','El tratado de 1825 con los ingleses es la vara del reclamo francés.','doc',G+', p. 131',''],
+['gb','francia','int','Francia rechaza el arbitraje inglés.','hist',G+', p. 142',''],
+['rosas','santacruz','en','Guerra contra el general Santa Cruz.','hist',G+', p. 142',''],
+['urquiza','paraguay','int','Pide en 1838 una ruta por el Uruguay hacia Misiones y el Paraguay.','hist',G+', según el resumen 05',''],
+['beron','paraguay','int','Trato considerado en la frontera (hacia 1831-32).','hist',IH+', p. 5',''],
+['rosas','paraguay','int','Para Rosas, el Paraguay era una provincia argentina.','hist',G+', p. 217',''],
+['joaquinmad','paraguay','al','Alianza de Corrientes con el Paraguay en los años 40.','hist',G+', p. 217',''],
+['sanmartin','rosas','cor','Le ofrece sus servicios contra Francia.','doc',G+', p. 191',''],
+['rosas','atienza','cor','Carta del 21/7/1836 contra los «indiferentistas» y contra Olazábal.','doc',P+', pp. 42-47',''],
+['atienza','olazabal','al','Lo protege y le aconseja cruzar al Uruguay.','hist',P+', pp. 37-47',''],
+['rosas','olazabal','en','«Malo, malísimo… traidor».','doc',P+', p. 39',''],
+['beron','palavecino','cor','Berón, Olazábal y Navarro le escriben para atraerlo; las cartas terminan en manos de Rosas.','doc',G+', p. 240','se buscaba seducirlo'],
+['palavecino','echague','sub','Comandante de Mandisoví, en Entre Ríos.','hist',G+', p. 240',''],
+['navarro','beron','sub','Jefe de la infantería.','hist',P+', pp. 55-60',''],
+['ocana','beron','sub','Jefe de la artillería; antiguo jefe del alférez Berón.','hist',P+', p. 80',''],
+['baez','ocana','sub','Segundo jefe de los artilleros.','hist',P+', pp. 85-88',''],
+['lopezchico','beron','sub','General de caballería; deja el campo al empezar el combate.','hist',P+', pp. 17 y 71',''],
+['ramirezchico','beron','sub','Jefe de la vanguardia.','hist',P+', pp. 27 y 71',''],
+['silva','beron','sub','Ayudante (capitán o alférez, según la fuente).','dudoso',G+', p. 247; Tomo 2',''],
+['urquiza','rolon','en','Lo hace fusilar después de rendido.','hist',P+', pp. 72-73',''],
+['gramajo','beron','sub','Gobernador delegado durante la campaña.','hist',P+', p. 51',''],
+['olazabal','gramajo','cor','Desde San Roque avisa la derrota y la muerte de Berón.','hist',P+', p. 51',''],
+['romero','echague','sub','Gobernador puesto por Echagüe; le escribe que quiere «abrazarlo como protector de la República».','doc',G+', pp. 251 y 256',''],
+['gauna','echague','sub','Candidato de Echagüe a gobernador.','hist',G+', p. 251',''],
+['llanos','beron','en','Juez del proceso y del edicto contra el gobernador muerto.','dudoso',P+', pp. 57-59; Tomo 2; dossier',''],
+['hermanas','beron','par','Hermanas; recuperan y entierran sus restos.','hist',IH+', p. 16',''],
+['alarcon','echague','en','Personaje de ficción que lo confronta tras la matanza.','tomo','Tomo 2, cap. 8',''],
+['congreso','beron','int','Le exige reabrir el comercio (junio de 1838), le da facultades de guerra (22/1/1839) y, con la provincia ocupada, lo declara «hijo ingrato» (9/4/1839).','doc',G+', pp. 160-162 y 252',''],
+['congreso','echague','cor','Nota del 5/4/1839 a Echagüe que llama a Berón «hijo ingrato».','hist','Resumen 10 del cuaderno, que cita a Gómez',''],
+['bonpland','beron','sub','Vive en Santa Ana bajo su gobierno; luego enviado comercial de Corrientes.','hist',IH+', p. 7; '+G+', p. 119',''],
+['bonpland','riogrande','int','Supuesto proyecto de confederación con Río Grande (1842), sin rastro en los archivos.','dudoso',G+', p. 119',''],
+/* temas */
+['ferre','t_aduana','part','Su programa de 1830: nacionalizar la renta de la aduana y abrir los ríos.','hist',G+', p. 26',''],
+['rosas','t_aduana','part','Controla el puerto único y la renta de la aduana.','hist',G+', p. 149',''],
+['beron','t_aduana','part','Abre pasos al Brasil y rebaja derechos por necesidad.','hist',G+', pp. 140 y 160-162',''],
+['congreso','t_aduana','part','Le exige reabrir el comercio (7 y 22/6/1838).','hist',G+', según el resumen 05',''],
+['h_pacto','t_aduana','part','El art. 8 recorta la libre navegación.','hist','Resumen 04 del cuaderno, que cita a Gómez',''],
+['t_ley1835','t_aduana','part','Política aduanera de Rosas (dato externo, sin cotejar).','dudoso','Referencia general',''],
+['t_ley1835','rosas','part','Ley de Rosas (dato externo, sin cotejar).','dudoso','Referencia general',''],
+['beron','t_const','part','Pide la Convención del Pacto de 1831.','doc',IH+', p. 11',''],
+['rosas','t_const','part','«Menos malo es no tenerla…»; «toque de generala».','doc',IH+', pp. 8 y 12',''],
+['congreso','t_const','part','Declaración del 4/8/1838 sobre la «inconstitución».','hist',G+', p. 162',''],
+['leiva','t_const','part','Promotor del congreso en 1832 y en 1838.','hist',G+', pp. 16 y 183',''],
+['h_pacto','t_const','part','La base quinta preveía el congreso.','hist','Resumen 07 del cuaderno, que cita a Gómez',''],
+['diazcol','t_const','part','Trabaja el proyecto de Constitución de 1838.','hist',IH+', p. 8',''],
+['francia','t_bloqueo','part','Impone el bloqueo.','doc',G+', pp. 131-135',''],
+['leblanc','t_bloqueo','part','Lo declara el 28/3/1838.','doc',G+', p. 135',''],
+['rosas','t_bloqueo','part','Resiste; según Gómez, lo usa para cerrar el Paraná.','hist',G+', p. 149',''],
+['beron','t_bloqueo','part','Corrientes, asfixiada, busca salidas propias.','hist',G+', p. 140',''],
+['t_bloqueo','t_aduana','part','El bloqueo agrava el problema del puerto único.','hist',G+', p. 149',''],
+['h_mg','t_bloqueo','part','Con la isla en manos francesas, el bloqueo se cierra del todo.','hist',G+', p. 150',''],
+['h_mackau','t_bloqueo','part','Fin del bloqueo.','doc',G+', p. 194',''],
+['leiva','t_carta','part','Su informe a Cullen es el que intercepta Rosas.','doc',G+', p. 182',''],
+['rosas','t_carta','part','Intercepta el informe y lo usa como prueba.','doc',G+', p. 182; '+IH+', p. 12',''],
+['echague','t_carta','part','Recibe la prueba en 1838 (según Yaben, la intercepta él) y consigue las cartas de 1839.','dudoso',IH+', p. 12; '+G+', p. 240; resumen 06',''],
+['jplopez','t_carta','part','En la novela, su gente intercepta la carta.','tomo','Tomo 2, cap. 3',''],
+['palavecino','t_carta','part','Destinatario de las cartas de 1839.','doc',G+', p. 240',''],
+['beron','t_alianza','part','Firma por Corrientes.','doc',P+', p. 50',''],
+['rivera','t_alianza','part','Firma por la República Oriental.','doc',P+', p. 50',''],
+['olazabal','t_alianza','part','Negociador.','doc',P+', p. 50',''],
+['delcarril','t_alianza','part','Supuesto mediador.','dudoso',G+', p. 171; '+P+', p. 49',''],
+['h_tratado','t_alianza','part','Firma del tratado.','doc',P+', p. 50',''],
+['falcon','t_conspir','part','Agente de la conspiración.','hist',P+', p. 69',''],
+['echague','t_conspir','part','La ordena.','hist',P+', p. 69',''],
+['rolon','t_conspir','part','Encabeza el movimiento de Ávalos.','hist',P+', p. 70',''],
+['romero','t_conspir','part','Foco de San Roque.','hist',G+', p. 207',''],
+['rosas','t_neutral','part','La impone como encargado de las Relaciones Exteriores.','doc',G+', p. 116',''],
+['beron','t_neutral','part','La cumple hasta que la pobreza obliga a abrir pasos.','hist',G+', pp. 117-118',''],
+['riogrande','t_neutral','part','Es el vecino contra el que se exige neutralidad.','hist',G+', p. 115',''],
+['imperio','t_neutral','part','La neutralidad favorece al Imperio.','hist',G+', p. 121',''],
+['elopez','t_neutral','part','Aconseja respetarla.','doc',G+', p. 117',''],
+['h_pasos','t_neutral','part','Los pasos de 1838 rompen de hecho el muro.','hist',G+', pp. 117-118',''],
+/* hechos */
+['ferre','h_pacto','part','Negoció en 1830 y se retiró.','hist','Resumen 04 del cuaderno, que cita a Gómez',''],
+['elopez','h_pacto','part','Firmante por Santa Fe.','hist','Resumen 04 del cuaderno',''],
+['beron','h_pasos','part','Los comunica a Rosas el 30/6/1838.','doc',G+', p. 140',''],
+['congreso','h_pasos','part','Ley del 20/6/1838.','hist',G+', según el resumen 05',''],
+['h_pasos','imperio','int','Comercio directo con el Brasil por el río Uruguay.','hist',G+', pp. 160-161',''],
+['rivera','h_mg','part','La toma con los franceses.','hist',G+', p. 108',''],
+['francia','h_mg','part','Fuerzas francesas en la toma.','hist',G+', p. 108',''],
+['lavalle','h_mg','part','Parte desde la isla en 1839.','hist',G+', p. 172',''],
+['rivera','h_tratado','part','Firmante.','doc',P+', p. 50',''],
+['olazabal','h_tratado','part','Firmante por Corrientes.','doc',P+', p. 50',''],
+['congreso','h_guerra','part','Ley del 22/1/1839.','hist',G+', según el resumen 08',''],
+['beron','h_guerra','part','Decreto y manifiesto.','doc',IH+', p. 12',''],
+['beron','h_pago','part','Muere en la batalla.','doc',P+', p. 58',''],
+['echague','h_pago','part','General en jefe federal.','doc',P+', p. 58',''],
+['urquiza','h_pago','part','Sus cargas deciden la batalla.','hist',P+', p. 81',''],
+['olazabal','h_pago','part','Deja el campo.','hist',P+', p. 71',''],
+['lopezchico','h_pago','part','Deja el campo.','hist',P+', p. 71',''],
+['ramirezchico','h_pago','part','La vanguardia retrocede en desorden.','hist',P+', p. 71',''],
+['rolon','h_pago','part','Pelea y es fusilado.','hist',P+', p. 72',''],
+['navarro','h_pago','part','Muere.','doc',P+', p. 58',''],
+['ocana','h_pago','part','Muere junto a los cañones.','hist',P+', p. 81',''],
+['silva','h_pago','part','Pelea junto a Rolón.','hist',P+', p. 72',''],
+['rivera','h_pago','part','Nunca llega.','hist',P+', p. 71',''],
+['alarcon','h_pago','part','Testigo de ficción de la matanza.','tomo','Tomo 2, cap. 8',''],
+['echague','h_curuzu','part','Impone el tratado.','doc',G+', p. 253',''],
+['congreso','h_curuzu','part','Lo ratifica el 26/4/1839.','hist',G+', p. 253',''],
+['gauna','h_curuzu','part','Integra la comisión negociadora.','hist','Resumen 10 del cuaderno',''],
+['ferre','h_octubre','part','Vuelve al gobierno.','hist',G+', p. 263; resumen 10',''],
+['romero','h_octubre','part','Es depuesto.','hist',P+', p. 59',''],
+['lavalle','h_octubre','part','Su ayuda se acepta el 10/10/1839.','hist',G+', p. 263',''],
+['mackau','h_mackau','part','Firmante por Francia.','doc',G+', p. 194',''],
+['rosas','h_mackau','part','Su gobierno firma por medio de Arana.','doc',G+', p. 194',''],
+['comision','h_mackau','part','Afectados por el artículo 3.','hist',G+', p. 194',''],
+['urquiza','h_caseros','part','Encabeza la coalición.','hist',G+', p. 121',''],
+['imperio','h_caseros','part','Aporta fuerzas.','hist',G+', p. 116','']
+];
+
+/* Línea de tiempo 1835-1840: [fecha ISO, texto, etiqueta, fuente, nodos] */
+const EVENTS = [
+['1835-12-17','Documento correntino de neutralidad ante Río Grande.','doc',G+', p. 116',['t_neutral','riogrande']],
+['1835-12-18','Ley de Aduana de Rosas (dato externo, sin cotejar).','dudoso','Referencia general',['t_ley1835','rosas']],
+['1836-07-21','Rosas escribe a Atienza contra los «indiferentistas» y contra Olazábal.','doc',P+', pp. 42-47',['rosas','atienza','olazabal']],
+['1836-07-22','Corrientes reclama a Rosas por agravios de gente del Brasil.','doc',G+', p. 116',['t_neutral','imperio']],
+['1837-11-30','El cónsul francés Roger presenta su reclamo.','doc',G+', p. 131',['roger','francia','rosas']],
+['1837-12-14','Berón jura como gobernador provisorio.','doc',IH+', p. 6',['beron']],
+['1838-01-09','Rosas pide a Corrientes prohibir la venta de caballos y armas a Río Grande.','doc',G+', p. 116',['rosas','t_neutral','beron']],
+['1838-01-29','Los republicanos de Río Grande proponen tratados a Corrientes.','doc',G+', p. 117',['riogrande','beron']],
+['1838-03-28','Leblanc declara el bloqueo.','doc',G+', p. 135',['leblanc','francia','t_bloqueo']],
+['1838-04-24','Rosas: «menos malo es no tenerla…».','doc',IH+', p. 8',['rosas','t_const','beron']],
+['1838-06-15','Muere Estanislao López. Rivera vence a Oribe en el Palmar.','hist',G+', p. 108; resumen 06',['elopez','rivera','oribe']],
+['1838-06-20','Ley de pasos al Brasil por el río Uruguay.','hist',G+', pp. 160-161',['h_pasos','congreso','imperio']],
+['1838-06-30','Berón a Rosas: «exigencias de la necesidad sobre la amistad».','doc',G+', p. 140',['beron','rosas']],
+['1838-08-04','El Congreso de Corrientes denuncia la «inconstitución».','hist',G+', p. 162',['congreso','t_const']],
+['1838-08-25','Nota del Brasil contra la injerencia de Rosas en el Uruguay.','hist',G+', p. 108',['imperio','rosas','lavalleja']],
+['1838-09-11','Leiva llega a Goya.','hist',G+', p. 182',['leiva','beron']],
+['1838-09-15','Renuncia Cullen.','hist',G+', p. 184',['cullen','jplopez']],
+['1838-09-18','Informe de Leiva a Cullen, interceptado por Rosas.','doc',G+', p. 182',['leiva','rosas','t_carta']],
+['1838-09-23','Rosas a Echagüe: «la revelación de la carta del señor Astrada».','doc',IH+', pp. 11-12',['rosas','echague','t_carta']],
+['1838-09-30','Pacto privado de Rivera con los republicanos de Río Grande (septiembre).','doc',G+', p. 118',['rivera','matos','riogrande']],
+['1838-10-11','Francia y Rivera toman Martín García.','hist',G+', p. 108',['h_mg','rivera','francia']],
+['1838-10-24','Renuncia Oribe.','hist','Resumen 06 del cuaderno',['oribe']],
+['1838-12-07','Berón pide al Congreso llevar la guerra fuera de la provincia.','hist',G+', p. 207',['beron','congreso']],
+['1838-12-28','Supuesto pronunciamiento contra Rosas (Wikipedia, Infobae; Gómez no lo registra).','dudoso','Resúmenes 06 y 08 del cuaderno',['beron','h_guerra']],
+['1838-12-31','Tratado con Rivera.','doc',P+', p. 50',['h_tratado','rivera','olazabal','t_alianza']],
+['1839-01-11','Ley de defensa condicionada: el ejército no puede salir de la provincia.','hist',G+', p. 207',['congreso']],
+['1839-01-22','Ley de facultades plenas; decreto de guerra según el folleto.','dudoso',IH+', p. 12; resumen 08',['h_guerra','congreso','beron']],
+['1839-02-28','Manifiesto y decreto de guerra en Ávalos, según Gómez.','dudoso','Resumen 08 del cuaderno, que cita a Gómez',['h_guerra','beron']],
+['1839-03-18','Echagüe manda a Rosas las cartas a Palavecino y marcha sobre Corrientes.','doc',G+', p. 240',['echague','palavecino','t_carta']],
+['1839-03-25','Borrador de Rosas: «que desaparezca el total malvado traidor».','doc',G+', p. 241',['rosas','echague']],
+['1839-03-31','Pago Largo.','doc',P+', pp. 58 y 71',['h_pago','beron','echague','urquiza']],
+['1839-04-09','Ley del «hijo ingrato».','doc',G+', p. 252',['congreso','beron']],
+['1839-04-20','Tratado de Curuzú Cuatiá.','doc',G+', p. 253',['h_curuzu','echague','congreso']],
+['1839-06-22','Fusilamiento de Cullen en la Posta de Bergara.','doc',G+', p. 185',['cullen','rosas','ibarra']],
+['1839-08-13','Edicto que cita al gobernador muerto.','tomo','Tomo 2 (referencias documentales)',['llanos','beron']],
+['1839-10-06','Revolución en Corrientes; el 10 se acepta a Lavalle.','hist',P+', p. 59; '+G+', p. 263',['h_octubre','lavalle','ferre','romero']],
+['1839-11-12','Ferré a Lavalle: buenas relaciones con Río Grande.','doc',G+', p. 117',['ferre','lavalle','riogrande']],
+['1839-12-08','Bento Manuel, autorizado a tratar con Corrientes.','doc',G+', p. 117',['bentomanuel','riogrande','lavalle']],
+['1840-01-04','El diario riograndense «O Povo» exalta a Ferré y a Lavalle.','doc',G+', p. 121',['riogrande','ferre','lavalle']],
+['1840-06-22','Protocolo de del Carril con Buchet Martigny.','doc',G+', p. 170',['delcarril','buchet']],
+['1840-10-29','Convención Mackau-Arana: fin del bloqueo.','doc',G+', p. 194',['h_mackau','mackau','rosas']]
+];
+
+const TOURS = [
+{id:'red', t:'La red de Berón', steps:[
+ {n:['beron','congreso','diazcol'], tx:'Berón gobierna con su ministro Díaz Colodrero y con un Congreso que primero lo empuja a reabrir el comercio y después duda ante la guerra.'},
+ {n:['beron','ferre','olazabal','lopezchico','ramirezchico','romero'], tx:'Ferré es el político de peso. Palma le atribuye un «hondo encono» hacia Berón: Olazábal, López Chico y Ramírez Chico eran sus compadres, y según Gómez también Romero.'},
+ {n:['beron','leiva','cullen','elopez'], tx:'Desde Santa Fe llega Leiva, enviado de Cullen, que había sucedido a Estanislao López. Corrientes acepta «en principio» un frente con Santa Fe.'},
+ {n:['beron','rivera','olazabal','delcarril','comision'], tx:'La alianza exterior: Olazábal firma con Rivera en Montevideo. Si medió del Carril, el delegado de los emigrados, es dudoso: Gómez lo niega.'},
+ {n:['beron','navarro','ocana','rolon','silva','baez','gramajo'], tx:'El ejército: Navarro trae armas desde el Brasil, Ocana fue el jefe del alférez Berón, Rolón conspira y después muere peleando. Gramajo queda como delegado en la capital.'},
+ {n:['beron','hermanas','llanos','congreso'], tx:'Después de la muerte: las hermanas entierran sus restos en secreto mientras el Congreso ocupado lo declara «hijo ingrato» y el juez Llano(s) lo cita a juicio.'}
+]},
+{id:'bloqueo', t:'El bloqueo francés', steps:[
+ {n:['roger','rosas','gb','francia'], tx:'30/11/1837: el cónsul Roger reclama para los franceses el trato que los ingleses tenían por el tratado de 1825. Rosas desconoce su personería.'},
+ {n:['leblanc','francia','t_bloqueo','roger'], tx:'28/3/1838: el almirante Leblanc bloquea Buenos Aires y el litoral. Su diario íntimo confiesa que lo hizo «sin orden expresa del Gobierno del Rey».'},
+ {n:['rosas','oribe','t_bloqueo','t_aduana'], tx:'Para Gómez, Rosas aprovecha el bloqueo: Buenos Aires conserva salidas por Montevideo, Bahía Blanca y Patagones, y el Paraná queda cerrado para las demás provincias.'},
+ {n:['beron','congreso','h_pasos','mdiaz','francia'], tx:'Corrientes, sin río ni moneda, abre pasos al Brasil y manda a Manuel Díaz a negociar con los franceses que dejen pasar sus barcos.'},
+ {n:['rivera','francia','h_mg','oribe'], tx:'11/10/1838: Francia y Rivera toman Martín García. Oribe renuncia y Rosas siente el bloqueo de lleno.'},
+ {n:['lavalle','comision','francia','delcarril','buchet'], tx:'Francia sostiene después a Lavalle y a los emigrados; del Carril firma un protocolo reservado con Buchet Martigny.'},
+ {n:['mackau','rosas','h_mackau','comision'], tx:'29/10/1840: la Convención Mackau-Arana termina el bloqueo, un año y medio después de Pago Largo.'}
+]},
+{id:'brasil', t:'Brasil y los farrapos', steps:[
+ {n:['imperio','riogrande'], tx:'En la frontera hay dos Brasiles: el Imperio, con capital en Río de Janeiro, y la República de Río Grande, alzada contra él.'},
+ {n:['rosas','imperio','t_neutral','beron','elopez'], tx:'Rosas exige a Corrientes neutralidad ante Río Grande «por la buena amistad guardada con el emperador». Gómez lo llama un «muro» sobre el río Uruguay.'},
+ {n:['riogrande','beron','rivera','matos'], tx:'Los republicanos proponen tratados a Corrientes (enero de 1838), que se mantiene neutral. Con Rivera, en cambio, firman un pacto privado en septiembre.'},
+ {n:['h_pasos','imperio','navarro','beron'], tx:'La pobreza empuja a Corrientes a abrir pasos al Brasil en junio de 1838. Por esa frontera llegan después las carretas con armas de Navarro.'},
+ {n:['imperio','rosas','lavalleja','oribe'], tx:'El Imperio protesta (25/8/1838) porque Rosas mete tropas en el Uruguay a favor de Oribe.'},
+ {n:['riogrande','francia','lavalle','bento','bentomanuel','ferre','leiva','riveiro','congreso'], tx:'Después de Pago Largo, la alianza se hace: cartas con Bento Gonçalves y Bento Manuel, el negociador Riveiro, y el Congreso correntino reconoce la independencia de Río Grande.'},
+ {n:['imperio','urquiza','h_caseros'], tx:'Desenlace posterior: Urquiza se alía con el Brasil imperial y cae Rosas en Caseros (1852).'}
+]},
+{id:'pago', t:'Camino a Pago Largo', steps:[
+ {n:['leiva','rosas','t_carta','beron'], tx:'Septiembre de 1838: Rosas intercepta el informe de Leiva y la carta de Berón que pide un congreso. «Ha pasado a ser una evidencia».'},
+ {n:['echague','falcon','gauna','araujo','garrido','romero','t_conspir'], tx:'Echagüe manda a Falcón y Suárez a sembrar la discordia entre los jefes correntinos.'},
+ {n:['rolon','gauna','jmadariaga','joaquinmad','t_conspir'], tx:'En Ávalos, Rolón encabeza un movimiento contra Berón, alentado por Gauna y los hermanos Madariaga. Fracasa.'},
+ {n:['beron','rivera','h_tratado','h_guerra','congreso'], tx:'Corrientes firma con Rivera (31/12/1838) y declara la guerra a las personas de Rosas y de Echagüe.'},
+ {n:['echague','palavecino','rosas','t_carta'], tx:'18/3/1839: Echagüe consigue las cartas a Palavecino, se las manda a Rosas y marcha sin esperar su permiso. El 25, Rosas lo autoriza a todo.'},
+ {n:['h_pago','beron','urquiza','olazabal','lopezchico','ramirezchico','rivera'], tx:'31/3/1839: la vanguardia retrocede, Olazábal y López Chico dejan el campo, Urquiza deshace las alas y Rivera nunca llega.'},
+ {n:['h_pago','rolon','navarro','ocana','silva'], tx:'Resiste el centro. Navarro y Ocana mueren; Rolón es fusilado por orden de Urquiza.'},
+ {n:['h_curuzu','echague','congreso','romero','gauna'], tx:'20/4/1839: Curuzú Cuatiá. Echagüe impone gobernador, dinero y ganado.'}
+]}
+];
+
+const BRASIL_HTML = `
+<h2>Brasil a fondo</h2>
+<p class="lead">En la frontera de Corrientes había dos Brasiles enfrentados entre sí: el Imperio, con su capital en Río de Janeiro, y la República de Río Grande del Sur, alzada contra el emperador. Los dos pesaron en la suerte de Berón, aunque casi nunca aparecen en el relato de Pago Largo.</p>
+
+<div class="callout">Base: Hernán F. Gómez (1939), sobre todo las páginas 108-121, que citan documentos del Archivo de Corrientes, del Museo Mitre y de La Gaceta. Los tomos casi no tratan el tema. El nombre «farrapos» y las fechas de esa guerra (1835-1845) no figuran en las fuentes del proyecto: son referencia general.</div>
+
+<h3>1. Qué quería cada uno</h3>
+<ul>
+<li><b>El Imperio</b> quería un Uruguay independiente, como se había pactado en la Convención de 1828 al terminar la guerra con las Provincias Unidas. Las fuentes del proyecto no detallan qué esperaba de Corrientes, salvo la neutralidad que Rosas exigía en su nombre. En agosto de 1838 protestó porque Rosas había armado en Buenos Aires una fuerza al mando de Lavalleja para ayudar a Oribe: lo leyó como una violación de la Convención de 1828. Rosas contestó que desde el Uruguay se atacaba a la Confederación. [[hist]] <span class="src">Gómez, pp. 108-109</span></li>
+<li><b>Los republicanos de Río Grande</b> necesitaban ser reconocidos, que su bandera se respetara en el mar y que nadie los atacara por la espalda. Ya en enero de 1838 le propusieron tratados a Corrientes. [[doc]] <span class="src">Gómez, p. 117, nota 72</span></li>
+<li><b>Corrientes</b> necesitaba vender. Con el Paraná cerrado y un papel moneda propio sin respaldo, la salida era la frontera del Brasil, que pagaba en metálico. [[hist]] <span class="src">Gómez, según el resumen 05 del cuaderno</span></li>
+</ul>
+
+<h3>2. El «muro» de la neutralidad</h3>
+<p>Como encargado de las Relaciones Exteriores, Rosas exigió a Corrientes y a Entre Ríos neutralidad estricta ante la guerra de Río Grande, invocando «la buena amistad guardada con el emperador del Brasil». Gómez lo describe como un muro levantado sobre el río Uruguay que, sumado al cierre del Paraná, aislaba a la Mesopotamia de los puertos atlánticos. [[hist]] <span class="src">Gómez, pp. 114-115</span></p>
+<ul>
+<li>17/12/1835: Corrientes documenta su neutralidad. 22/7/1836: reclama a Rosas por agravios de gente del Brasil, sin éxito. [[doc]] <span class="src">Gómez, p. 116, nota 69</span></li>
+<li>9/1/1838: Rosas pide a Berón prohibir la exportación de artículos de guerra, sobre todo caballos. [[doc]] <span class="src">Gómez, p. 116, nota 70</span></li>
+<li>Estanislao López aconseja lo mismo a Berón en febrero y abril de 1838. [[doc]] <span class="src">Gómez, p. 117, nota 71</span></li>
+<li>Para Gómez, la neutralidad no era sincera: Rosas mismo intervenía en el Uruguay contra los intereses del Imperio. [[hist]] <span class="src">Gómez, p. 121</span></li>
+</ul>
+<p>Gómez recuerda además que hasta 1802 las Misiones Orientales, hoy parte de Río Grande, eran jurisdicción correntina, y que en 1828 Rivera las había reconquistado con fuerzas del Litoral. Por eso pedir indiferencia a Corrientes ante sus vecinos republicanos era pedir mucho. [[hist]] <span class="src">Gómez, pp. 115-116</span></p>
+
+<h3>3. Por qué todos terminaron buscando aliados</h3>
+<p>Los republicanos de Río Grande estaban solos frente a un Imperio mucho más fuerte. Corrientes estaba cercada por el bloqueo, por la neutralidad que le imponía Rosas y por la paz armada que le comía dos tercios del presupuesto. La alianza era conveniente para los dos lados:</p>
+<ul>
+<li>Para Corrientes, la seguridad de que por Río Grande no entrarían fuerzas de Rosas a atacarla por la retaguardia, y de que los pasos del río Uruguay quedarían «abiertos al comercio y la hospitalidad». [[hist]] <span class="src">Gómez, pp. 119-120</span></li>
+<li>Para Río Grande, el reconocimiento de su independencia. [[hist]] <span class="src">Gómez, p. 120</span></li>
+<li>Francia hizo de bisagra: a los agentes riograndenses que pedían respeto para su bandera en el mar les respondió que lo tendrían más seguro si protegían a Lavalle y a la revolución argentina. [[hist]] <span class="src">Gómez, p. 119</span></li>
+</ul>
+
+<h3>4. Cómo fueron las alianzas</h3>
+<table class="tbl">
+<tr><th>Cuándo</th><th>Qué</th><th>Respaldo</th></tr>
+<tr><td>Ene. 1838</td><td>Río Grande propone tratados a Corrientes. Berón se mantiene neutral, como exige Rosas.</td><td>[[doc]] Gómez, p. 117</td></tr>
+<tr><td>Jun. 1838</td><td>Corrientes abre los pasos de Higos, Santa Ana e Itaquí para comerciar con el Brasil, «exigidos por la pobreza», y se lo comunica a Rosas.</td><td>[[hist]] Gómez, pp. 118 y 160-161</td></tr>
+<tr><td>Sep. 1838</td><td>Rivera firma un tratado privado con los republicanos, representados por el coronel Matos.</td><td>[[doc]] Gómez, p. 118, nota 74</td></tr>
+<tr><td>Dic. 1838</td><td>Navarro llega a Goya con un convoy de carretas desde San Borja y lleva armas a Ávalos.</td><td>[[hist]] Palma, p. 56</td></tr>
+<tr><td>Nov.-dic. 1839</td><td>Después de Pago Largo: Ferré y Lavalle se escriben con Bento Gonçalves; Bento Manuel queda autorizado a tratar con Corrientes; Leiva escribe que los riograndenses «son nuestros amigos».</td><td>[[doc]] Gómez, p. 117 (Museo Mitre)</td></tr>
+<tr><td>1839-1840</td><td>Llega a Corrientes el negociador Sebastián Riveiro. El Congreso aprueba las negociaciones y reconoce la independencia de Río Grande. Ferré: «las tenemos [relaciones] con el presidente de la República de Río Grande».</td><td>[[hist]] Gómez, pp. 120-121</td></tr>
+<tr><td>Ene. 1840</td><td>El diario riograndense «O Povo» exalta a Ferré y a Lavalle y dice que Río Grande no debe ser neutral.</td><td>[[doc]] Gómez, p. 121</td></tr>
+<tr><td>1842</td><td>Se habla de una confederación de Uruguay, Corrientes, Entre Ríos y Río Grande, atribuida a Bonpland. Gómez no encuentra nada en los archivos.</td><td>[[dudoso]] Gómez, p. 119</td></tr>
+<tr><td>1851-1852</td><td>Urquiza, por Entre Ríos y Corrientes, se alía con el Brasil imperial y cae Rosas en Caseros.</td><td>[[hist]] Gómez, p. 121</td></tr>
+</table>
+
+<h3>5. Lo que todavía no sabemos</h3>
+<ul>
+<li>Por qué Rivera, aliado a la vez de Corrientes y de los republicanos, no se movió en marzo de 1839. Gómez dice que tampoco activó su pacto con Río Grande; ninguna fuente del proyecto da sus razones. [[dudoso]] <span class="src">Resumen 08 del cuaderno</span></li>
+<li>Cuánto comercio pasó de verdad por los pasos de 1838 antes de la guerra. [[dudoso]] <span class="src">Resumen 05 del cuaderno</span></li>
+<li>Si Berón, en vida, tuvo algún trato directo con los republicanos además de la propuesta de enero de 1838. Las cartas que cita Gómez son todas de fines de 1839 en adelante.</li>
+</ul>
+`;
+
+const FUENTES_HTML = `
+<h2>Fuentes y etiquetas</h2>
+<p class="lead">El mapa reúne {{PERS}} personas, {{OTROS}} países, temas y hechos, {{LINKS}} vínculos y {{EVENTS}} fechas de la línea de tiempo. Cada dato y cada vínculo lleva una etiqueta que dice qué lo respalda.</p>
+
+<h3>Las etiquetas</h3>
+<table class="tbl"><tr><th>Etiqueta</th><th>Qué significa</th><th style="text-align:right">Datos y vínculos</th></tr>{{EVTABLE}}</table>
+
+<h3>Fuentes, de mayor a menor autoridad</h3>
+<ul>
+<li><b>Hernán F. Gómez, «Berón de Astrada. La epopeya de la Libertad y la Constitucionalidad»</b> (Corrientes, 1939). La fuente más rica: transcribe y cita cartas, leyes y notas de los archivos de Corrientes y de la Nación. Las páginas se tomaron del texto escaneado del libro y pueden correrse una.</li>
+<li><b>Federico Palma, «Pago Largo. Noticias biográficas sobre los jefes de la batalla»</b> (Corrientes, 1939). Siete biografías de jefes; documental en parte, muy opinador en lo demás (antirrosista, antiurquicista y hostil a Ferré).</li>
+<li><b>Instituto Histórico de la Legislatura de Corrientes, «Juan Genaro Berón de Astrada. Prócer, héroe y mártir»</b> (2013). Folleto conmemorativo que transcribe documentos largos, casi siempre sin fecha ni archivo.</li>
+<li><b>Resúmenes del cuaderno</b> (11 resúmenes de estudio del 7/12/2026). Se usaron como guía. Cuando un dato sale de ellos y el resumen lo atribuye a Gómez o a Palma sin que se haya cotejado la página, la ficha lo dice («según el resumen…, página sin cotejar»).</li>
+<li><b>Debate del cuaderno «El alzamiento de Corrientes contra Rosas»</b> (audio, 24 minutos, formato debate). Se descargó y se transcribió completo. Casi todo lo que afirma coincide con Gómez, Palma y el folleto, y en esos casos se citó la fuente original. Lo que sale solo del debate lleva la etiqueta [[ia]].</li>
+<li><b>Los dos tomos de «El héroe olvidado»</b>. Son obra narrativa, no prueba histórica: sus escenas y personajes inventados llevan la etiqueta [[tomo]].</li>
+<li><b>Dossier y Brújula creativa del proyecto</b>, para los errores conocidos de los tomos y la cronología.</li>
+</ul>
+
+<h3>Datos dudosos</h3>
+<p>Fuentes en conflicto o datos que no están en las fuentes del proyecto:</p>
+<ul>{{DUDOSOS}}</ul>
+
+<h3>Lo que sale solo del debate</h3>
+<p>Son lecturas o interpretaciones del debate, no hechos nuevos. Ninguna fuente del proyecto las respalda tal cual:</p>
+<ul>{{IA}}</ul>
+
+<h3>Cómo usar el mapa</h3>
+<ul>
+<li>Tocá un nodo o una línea para abrir su ficha. En el celular, la ficha sale abajo.</li>
+<li>Arrastrá el fondo para moverte, usá la rueda o dos dedos para acercar y arrastrá un nodo para acomodarlo.</li>
+<li>Los filtros de la izquierda ocultan bandos, tipos, vínculos o etiquetas de respaldo. Para ver solo lo documentado, apagá «Solo en los tomos» y «Debate del cuaderno, sin verificar».</li>
+<li>Los recorridos encienden una secuencia de nodos con un texto corto. Se avanza con las flechas del teclado.</li>
+</ul>
+`;
+
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const BANDOS = {
+ corr:{l:'Corrientes y antirrosistas', c:'--c-corr'},
+ fed:{l:'Federales rosistas', c:'--c-fed'},
+ fr:{l:'Francia', c:'--c-fr'},
+ br:{l:'Brasil: Imperio y Río Grande', c:'--c-br'},
+ uy:{l:'Banda Oriental', c:'--c-uy'},
+ neu:{l:'Otros, temas y hechos', c:'--c-neu'}
+};
+const KINDS = {persona:'Personas', actor:'Países y potencias', tema:'Temas', hecho:'Hechos'};
+const LT = {
+ al:{l:'Alianza', c:'#3c7a4a', d:''},
+ en:{l:'Enemistad', c:'#a3261d', d:''},
+ sub:{l:'Responde a', c:'#5a5247', d:'5 4', arrow:true},
+ cor:{l:'Correspondencia', c:'#2f5f8f', d:'2 3', arrow:true},
+ con:{l:'Conspiración', c:'#7d3c8c', d:'7 3 2 3'},
+ int:{l:'Comercio o interés', c:'#b8841f', d:'9 4'},
+ par:{l:'Parentesco o compadrazgo', c:'#8b7a5e', d:'1 3'},
+ part:{l:'Participa / tema', c:'#a69c8c', d:''}
+};
+const EV = {
+ doc:{l:'Documento de época', s:'Documento', d:'Carta, decreto, ley o parte de la época, citado en Gómez, Palma o el folleto del Instituto.'},
+ hist:{l:'Historiador', s:'Historiador', d:'Lo afirma un historiador (Gómez, Palma, el Instituto) o una obra de referencia, sin el documento a la vista.'},
+ tomo:{l:'Solo en los tomos', s:'Tomos', d:'Solo lo cuentan los dos tomos de «El héroe olvidado», que son obra narrativa, no prueba histórica.'},
+ ia:{l:'Debate del cuaderno, sin verificar', s:'Debate del cuaderno, sin verificar', d:'Sale solo del debate en audio o de los resúmenes del cuaderno, sin respaldo en una fuente del proyecto.'},
+ dudoso:{l:'Dudoso', s:'Dudoso', d:'Las fuentes no coinciden o el dato no está en las fuentes del proyecto. La ficha explica cuáles chocan.'}
+};
+const badge = (e, short) => `<span class="badge b-${e}" title="${esc(EV[e].d)}">${esc(short?EV[e].s:EV[e].l)}</span>`;
+
+/* ── datos ── */
+const byId = {}; NODES.forEach(n => { byId[n.id] = n; n.deg = 0; });
+const links = LINKS.map((a,i) => ({i, s:a[0], t:a[1], ty:a[2], tx:a[3], ev:a[4], src:a[5], q:a[6]||''}))
+ .filter(l => byId[l.s] && byId[l.t]);
+links.forEach(l => { byId[l.s].deg++; byId[l.t].deg++; });
+const nodeLinks = {}; NODES.forEach(n => nodeLinks[n.id] = []);
+links.forEach(l => { nodeLinks[l.s].push(l); nodeLinks[l.t].push(l); });
+const events = EVENTS.map((e,i) => ({i, d:e[0], tx:e[1], ev:e[2], src:e[3], n:e[4].filter(x => byId[x])}));
+const PAISES = [...new Set(NODES.flatMap(n => n.p))].sort((a,b) => a.localeCompare(b,'es'));
+
+/* ── estado ── */
+const st = {
+ bando:new Set(Object.keys(BANDOS)), kind:new Set(Object.keys(KINDS)), lt:new Set(Object.keys(LT)),
+ ev:new Set(Object.keys(EV)), pais:new Set(),
+ sel:null, selLink:null, selEv:null, tour:null, step:0, hover:null
+};
+
+/* ── layout por fuerzas, determinista ── */
+function rnd(seed){ let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h>>>0) % 10000) / 10000; }; }
+const ANCH = { corr:[430,560], fed:[1290,560], fr:[860,20], br:[120,1080], uy:[110,280], neu:[860,1120] };
+const radius = n => ({persona:8, actor:13, tema:12, hecho:8}[n.k]) + (n.imp-1)*3.2;
+function layout(){
+ NODES.forEach(n => {
+  const r = rnd(n.id);
+  let a = ANCH[n.b];
+  if (n.k==='tema') a = [860,540];
+  if (n.k==='hecho') a = [860,860];
+  n.ax = a[0]; n.ay = a[1];
+  n.x = a[0] + (r()-.5)*260; n.y = a[1] + (r()-.5)*220;
+  n.r = radius(n);
+ });
+ const N = NODES.length, IT = 1100;
+ for (let it=0; it<IT; it++){
+  const al = 1 - it/IT;
+  for (let i=0;i<N;i++){ const a = NODES[i];
+   for (let j=i+1;j<N;j++){ const b = NODES[j];
+    let dx = b.x-a.x, dy = b.y-a.y, d2 = dx*dx+dy*dy; if (d2 < 1) { dx = 1; dy = 0; d2 = 1; }
+    const d = Math.sqrt(d2), f = Math.min(17000/d2, 60) * al;
+    dx/=d; dy/=d; a.x -= dx*f; a.y -= dy*f; b.x += dx*f; b.y += dy*f;
+    const ady = Math.abs(b.y-a.y), adx = Math.abs(b.x-a.x);
+    if (ady < 26 && adx < (a.n.length + b.n.length)*3.1 + 10) { const p = ((a.n.length + b.n.length)*3.1 + 10 - adx) * .08; const s = b.x>=a.x?1:-1; a.x -= s*p; b.x += s*p; const q = (26-ady)*.08, t = b.y>=a.y?1:-1; a.y -= t*q; b.y += t*q; }
+    const min = a.r + b.r + 30;
+    if (d < min) { const p = (min-d)/2; a.x -= dx*p; a.y -= dy*p; b.x += dx*p; b.y += dy*p; }
+   }
+  }
+  links.forEach(l => { const a = byId[l.s], b = byId[l.t];
+   const dx = b.x-a.x, dy = b.y-a.y, d = Math.sqrt(dx*dx+dy*dy)||1;
+   const L = l.ty==='part' ? 190 : 150, k = (l.ty==='part' ? .02 : .045) * al;
+   const f = (d-L)*k; a.x += dx/d*f; a.y += dy/d*f; b.x -= dx/d*f; b.y -= dy/d*f; });
+  NODES.forEach(n => { const g = (n.k==='persona'||n.k==='actor') ? .02 : .012; n.x += (n.ax-n.x)*g*al; n.y += (n.ay-n.y)*g*al; });
+ }
+}
+layout();
+
+/* ── svg del mapa ── */
+const svg = $('#g'), vp = $('#vp'), gL = $('#lk'), gN = $('#nd'), map = $('#map');
+const view = {x:0, y:0, k:1};
+function applyView(){ vp.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`); }
+// marcadores de flecha
+Object.entries(LT).forEach(([k,v]) => { if (!v.arrow) return;
+ const m = document.createElementNS(NS,'marker'); m.setAttribute('id','ar-'+k); m.setAttribute('viewBox','0 0 10 10');
+ m.setAttribute('refX','9'); m.setAttribute('refY','5'); m.setAttribute('markerWidth','7'); m.setAttribute('markerHeight','7'); m.setAttribute('orient','auto-start-reverse');
+ m.innerHTML = `<path d="M0,1 L9,5 L0,9 z" fill="${v.c}"/>`; $('#defs').appendChild(m); });
+// curvatura para pares repetidos
+const pairCount = {};
+links.forEach(l => { const key = [l.s,l.t].sort().join('|'); l.pk = key; l.pi = (pairCount[key] = (pairCount[key]||0)+1) - 1; });
+function linkPath(l){
+ const a = byId[l.s], b = byId[l.t];
+ const dx = b.x-a.x, dy = b.y-a.y, d = Math.sqrt(dx*dx+dy*dy)||1;
+ const n = pairCount[l.pk], off = n>1 ? (l.pi - (n-1)/2) * 26 : 0;
+ const sgn = l.s < l.t ? 1 : -1;
+ const mx = (a.x+b.x)/2 - dy/d*off*sgn, my = (a.y+b.y)/2 + dx/d*off*sgn;
+ // recortar en el borde del nodo destino para la flecha
+ const ex = b.x - (b.x-mx) / (Math.hypot(b.x-mx, b.y-my)||1) * (b.r+4);
+ const ey = b.y - (b.y-my) / (Math.hypot(b.x-mx, b.y-my)||1) * (b.r+4);
+ return `M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+}
+function shapePath(n){
+ const r = n.r;
+ if (n.k==='persona') return null;
+ if (n.k==='actor') { const s = r*0.9; return `M${-s},${-s+4} Q${-s},${-s} ${-s+4},${-s} H${s-4} Q${s},${-s} ${s},${-s+4} V${s-4} Q${s},${s} ${s-4},${s} H${-s+4} Q${-s},${s} ${-s},${s-4} Z`; }
+ if (n.k==='tema') return `M0,${-r*1.2} L${r*1.2},0 L0,${r*1.2} L${-r*1.2},0 Z`;
+ const h = r*1.05; let p = ''; for (let i=0;i<6;i++){ const a = Math.PI/3*i + Math.PI/6; p += (i?'L':'M') + (Math.cos(a)*h).toFixed(1) + ',' + (Math.sin(a)*h).toFixed(1); } return p + 'Z';
+}
+const linkEls = links.map(l => {
+ const g = document.createElementNS(NS,'g');
+ const p = document.createElementNS(NS,'path'); p.setAttribute('class','link t-'+l.ty);
+ p.setAttribute('stroke', LT[l.ty].c); if (LT[l.ty].d) p.setAttribute('stroke-dasharray', LT[l.ty].d);
+ if (LT[l.ty].arrow) p.setAttribute('marker-end', `url(#ar-${l.ty})`);
+ const h = document.createElementNS(NS,'path'); h.setAttribute('class','linkhit');
+ const t = document.createElementNS(NS,'title'); t.textContent = `${byId[l.s].n} — ${LT[l.ty].l} — ${byId[l.t].n}`; h.appendChild(t);
+ h.addEventListener('click', e => { e.stopPropagation(); selectLink(l); });
+ g.appendChild(p); g.appendChild(h); gL.appendChild(g);
+ return {l, g, p, h};
+});
+const nodeEls = NODES.map(n => {
+ const g = document.createElementNS(NS,'g'); g.setAttribute('class', `node k-${n.k}` + (n.imp>=3 ? ' big' : ''));
+ const col = n.k==='tema' ? '#efe4cc' : n.k==='hecho' ? '#e6dccb' : css(BANDOS[n.b].c);
+ let s;
+ if (n.k==='persona') { s = document.createElementNS(NS,'circle'); s.setAttribute('r', n.r); }
+ else { s = document.createElementNS(NS,'path'); s.setAttribute('d', shapePath(n)); }
+ s.setAttribute('class','shape'); s.setAttribute('fill', col);
+ if (n.k==='tema' || n.k==='hecho') { s.style.stroke = css('--ink2'); s.style.strokeWidth = 1.4; }
+ if (n.ev==='tomo') { s.style.strokeDasharray = '3 2'; s.style.stroke = css('--e-tomo'); s.style.strokeWidth = 2; }
+ const t = document.createElementNS(NS,'text'); t.setAttribute('text-anchor','middle'); t.setAttribute('y', (n.k==='tema'? n.r*1.2 : n.r) + 13);
+ t.textContent = n.n;
+ const ti = document.createElementNS(NS,'title'); ti.textContent = n.n;
+ g.appendChild(s); g.appendChild(t); g.appendChild(ti); gN.appendChild(g);
+ g.addEventListener('pointerdown', e => startNodeDrag(e, n));
+ g.addEventListener('mouseenter', () => { st.hover = n.id; paint(); });
+ g.addEventListener('mouseleave', () => { st.hover = null; paint(); });
+ return {n, g};
+});
+function placeAll(){
+ nodeEls.forEach(({n,g}) => g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`));
+ linkEls.forEach(({l,p,h}) => { const d = linkPath(l); p.setAttribute('d', d); h.setAttribute('d', d); });
+}
+placeAll();
+
+/* ── visibilidad y resaltado ── */
+function nodeVisible(n){
+ if (!st.bando.has(n.b) || !st.kind.has(n.k) || !st.ev.has(n.ev)) return false;
+ if (st.pais.size && !n.p.some(p => st.pais.has(p))) return false;
+ return true;
+}
+function linkVisible(l){ return st.lt.has(l.ty) && st.ev.has(l.ev) && nodeVisible(byId[l.s]) && nodeVisible(byId[l.t]); }
+function focusSet(){
+ if (st.tour) return new Set(TOURS.find(t => t.id===st.tour).steps[st.step].n);
+ if (st.selEv!=null) return new Set(events[st.selEv].n);
+ const id = st.hover || st.sel;
+ if (st.selLink && !st.hover) return new Set([st.selLink.s, st.selLink.t]);
+ if (!id) return null;
+ const s = new Set([id]); nodeLinks[id].forEach(l => { if (linkVisible(l)) { s.add(l.s); s.add(l.t); } }); return s;
+}
+function paint(){
+ const F = focusSet(); let vn = 0, vl = 0;
+ const vis = {};
+ nodeEls.forEach(({n,g}) => { const v = nodeVisible(n); vis[n.id] = v; if (v) vn++;
+  g.classList.toggle('hidden', !v);
+  g.classList.toggle('dim', !!F && !F.has(n.id));
+  g.classList.toggle('sel', st.sel===n.id); });
+ linkEls.forEach(({l,g,p}) => { const v = linkVisible(l); if (v) vl++;
+  g.classList.toggle('hidden', !v);
+  let on = false;
+  if (F) { on = st.tour || st.selEv!=null ? (F.has(l.s) && F.has(l.t)) : (st.selLink ? st.selLink===l : (F.has(l.s) && F.has(l.t) && (l.s===(st.hover||st.sel) || l.t===(st.hover||st.sel)))); }
+  p.classList.toggle('hl', on); p.classList.toggle('dim', !!F && !on); });
+ const pers = NODES.filter(n => n.k==='persona' && vis[n.id]).length;
+ $('#counts').textContent = `${pers} personas · ${vn - pers} actores, temas y hechos · ${vl} vínculos a la vista`;
+ paintTimeline();
+}
+
+/* ── zoom y arrastre ── */
+function fit(ids, animate){
+ const list = (ids ? ids.map(i => byId[i]) : NODES).filter(nodeVisible);
+ if (!list.length) return;
+ const W = map.clientWidth, H = map.clientHeight;
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ list.forEach(n => { x0=Math.min(x0,n.x-n.r-60); x1=Math.max(x1,n.x+n.r+60); y0=Math.min(y0,n.y-n.r-30); y1=Math.max(y1,n.y+n.r+40); });
+ const padB = st.tour ? Math.min(220, H*.38) : 0;
+ let k = Math.min(W/(x1-x0), (H-padB)/(y1-y0)); k = Math.max(.25, Math.min(ids ? 1.6 : 1.3, k));
+ const to = {k, x: W/2 - (x0+x1)/2*k, y: (H-padB)/2 - (y0+y1)/2*k};
+ if (!animate) { Object.assign(view,to); applyView(); return; }
+ const from = {...view}, t0 = performance.now();
+ const stepf = now => { const t = Math.min(1,(now-t0)/450), e = t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+  view.k = from.k+(to.k-from.k)*e; view.x = from.x+(to.x-from.x)*e; view.y = from.y+(to.y-from.y)*e; applyView(); if (t<1) requestAnimationFrame(stepf); };
+ requestAnimationFrame(stepf);
+}
+function zoomAt(f, cx, cy){ const k = Math.max(.25, Math.min(3.5, view.k*f)); const r = k/view.k; view.x = cx-(cx-view.x)*r; view.y = cy-(cy-view.y)*r; view.k = k; applyView(); }
+map.addEventListener('wheel', e => { e.preventDefault(); const b = map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*.0015), e.clientX-b.left, e.clientY-b.top); }, {passive:false});
+$('#zin').onclick = () => zoomAt(1.25, map.clientWidth/2, map.clientHeight/2);
+$('#zout').onclick = () => zoomAt(.8, map.clientWidth/2, map.clientHeight/2);
+$('#zfit').onclick = () => fit(null, true);
+const ptrs = new Map(); let pan = null, pinch = null, moved = false;
+map.addEventListener('pointerdown', e => {
+ if (e.target.closest('.zoom,.tourcard')) return;
+ ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+ if (ptrs.size===2) { const [a,b] = [...ptrs.values()]; pinch = {d:Math.hypot(a.x-b.x,a.y-b.y), k:view.k}; pan = null; return; }
+ if (dragN) return;
+ pan = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y}; moved = false; map.classList.add('drag');
+ map.setPointerCapture(e.pointerId);
+});
+map.addEventListener('pointermove', e => {
+ if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+ if (pinch && ptrs.size===2) { const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.x-b.x,a.y-b.y); const bb = map.getBoundingClientRect();
+  zoomAt((pinch.k*d/pinch.d)/view.k, (a.x+b.x)/2-bb.left, (a.y+b.y)/2-bb.top); return; }
+ if (dragN) { const b = map.getBoundingClientRect(); dragN.n.x = (e.clientX-b.left-view.x)/view.k; dragN.n.y = (e.clientY-b.top-view.y)/view.k;
+  if (Math.hypot(e.clientX-dragN.sx, e.clientY-dragN.sy) > 4) dragN.moved = true; placeAll(); return; }
+ if (pan) { const dx = e.clientX-pan.x, dy = e.clientY-pan.y; if (Math.abs(dx)+Math.abs(dy) > 3) moved = true; view.x = pan.vx+dx; view.y = pan.vy+dy; applyView(); }
+});
+const endPtr = e => {
+ ptrs.delete(e.pointerId); if (ptrs.size<2) pinch = null;
+ if (dragN) { const d = dragN; dragN = null; if (!d.moved) selectNode(d.n.id); return; }
+ if (pan) { map.classList.remove('drag'); if (!moved && !e.target.closest('.node,.linkhit')) clearSel(); pan = null; }
+};
+map.addEventListener('pointerup', endPtr); map.addEventListener('pointercancel', endPtr);
+let dragN = null;
+function startNodeDrag(e, n){ e.stopPropagation(); dragN = {n, sx:e.clientX, sy:e.clientY, moved:false}; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.setPointerCapture(e.pointerId); }
+
+/* ── ficha ── */
+const panel = $('#panel');
+function emptyPanel(){
+ panel.innerHTML = `<div class="empty"><h2>Cómo se lee</h2>
+ <p>Cada punto es una persona, un país, un tema o un hecho. El color dice el bando; la forma, qué es. Las líneas son los vínculos y su trazo dice de qué tipo.</p>
+ <p>Tocá un nodo o una línea para abrir su ficha, con la cita y la fuente. Cada dato lleva una etiqueta que dice cuánto respaldo tiene: ${badge('doc',1)} ${badge('hist',1)} ${badge('tomo',1)} ${badge('dudoso',1)} ${badge('ia',1)}</p>
+ <p>Si es la primera vez, empezá por un recorrido: «La red de Berón» presenta a los protagonistas.</p>
+ <div class="blk"><h4>Formas</h4><div class="legend-shapes">
+  <div><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="${css('--c-corr')}"/></svg>Persona</div>
+  <div><svg width="18" height="18"><rect x="2" y="2" width="14" height="14" rx="3" fill="${css('--c-br')}"/></svg>País o potencia</div>
+  <div><svg width="18" height="18"><path d="M9,1 L17,9 L9,17 L1,9Z" fill="#efe4cc" stroke="${css('--ink2')}"/></svg>Tema</div>
+  <div><svg width="18" height="18"><path d="M9,1.5 L15.5,5.2 L15.5,12.8 L9,16.5 L2.5,12.8 L2.5,5.2Z" fill="#e6dccb" stroke="${css('--ink2')}"/></svg>Hecho</div>
+ </div></div>
+ <div class="note">Los nodos con borde punteado dorado son personajes que solo existen en la novela.</div></div>`;
+}
+function openPanel(){ panel.classList.add('open'); }
+function closeBtn(){ return `<button class="close" onclick="document.getElementById('panel').classList.remove('open')">Cerrar ✕</button>`; }
+function factHTML(f){ const [e,t,s,q] = f; const showQ = q && !norm(t).includes(norm(q)); return `<div class="fact">${badge(e)}<p>${esc(t)}</p>${showQ?`<div class="q">«${esc(q)}»</div>`:''}<div class="ref">${esc(s)}</div></div>`; }
+function selectNode(id, opts){
+ st.sel = id; st.selLink = null; st.selEv = null; if (!opts || !opts.keepTour) endTour(true);
+ const n = byId[id];
+ const facts = n.F.filter(f => st.ev.has(f[0])), hid = n.F.length - facts.length;
+ const ls = nodeLinks[id].filter(linkVisible).sort((a,b) => (a.ty==='part') - (b.ty==='part') || a.ty.localeCompare(b.ty));
+ const bcol = css(BANDOS[n.b].c);
+ panel.innerHTML = closeBtn() + `<div class="kicker"><span class="dot" style="background:${bcol}"></span>${esc(BANDOS[n.b].l)} · ${esc(KINDS[n.k].replace(/s$/,'').replace('Paíse','País'))}</div>
+ <h2>${esc(n.n)}</h2>
+ <div class="meta">${n.f?esc(n.f)+'<br>':''}${esc(n.p.join(' · '))}</div>
+ ${n.rol?`<div class="blk"><h4>Rol</h4><div>${esc(n.rol)}</div></div>`:''}
+ ${n.pos && n.pos[1]!=='—'?`<div class="blk"><h4>Posición política</h4><div class="pos">${esc(n.pos[1])}</div><div class="ref">${badge(n.pos[0],1)} ${esc(n.pos[2])}</div></div>`:''}
+ ${n.note?`<div class="note">${esc(n.note)}</div>`:''}
+ <div class="blk"><h4>Lo que dicen las fuentes</h4>${facts.map(factHTML).join('') || '<div class="hiddenfacts">Ningún dato con los filtros de respaldo actuales.</div>'}
+ ${hid?`<div class="hiddenfacts">${hid} dato${hid>1?'s':''} oculto${hid>1?'s':''} por el filtro de respaldo.</div>`:''}</div>
+ <div class="blk"><h4>Vínculos (${ls.length})</h4>${ls.map(l => { const o = l.s===id ? l.t : l.s; const dir = l.s===id ? '' : ' (desde)';
+  return `<div class="lk"><div class="ty"><span class="sw" style="border-color:${LT[l.ty].c};border-top-style:${LT[l.ty].d?'dashed':'solid'}"></span>${esc(LT[l.ty].l)}${dir}</div>
+  <div><button class="to" data-n="${o}">${esc(byId[o].n)}</button> ${badge(l.ev,1)}<p>${esc(l.tx)}</p><div class="ref">${esc(l.src)}</div></div></div>`; }).join('')}</div>`;
+ panel.querySelectorAll('button.to').forEach(b => b.onclick = () => { selectNode(b.dataset.n); centerOn(b.dataset.n); });
+ panel.scrollTop = 0; openPanel(); paint();
+}
+function selectLink(l){
+ st.selLink = l; st.sel = null; st.selEv = null; endTour(true);
+ const a = byId[l.s], b = byId[l.t];
+ panel.innerHTML = closeBtn() + `<div class="kicker"><span class="sw" style="border-color:${LT[l.ty].c}"></span>Vínculo · ${esc(LT[l.ty].l)}</div>
+ <h2>${esc(a.n)} <span style="color:var(--ink3);font-weight:400">→</span> ${esc(b.n)}</h2>
+ <div class="blk">${badge(l.ev)}<p class="pos" style="margin:8px 0 4px">${esc(l.tx)}</p>${l.q && !norm(l.tx).includes(norm(l.q))?`<div class="q">«${esc(l.q)}»</div>`:''}<div class="ref">${esc(l.src)}</div></div>
+ <div class="blk"><h4>Abrir ficha</h4><div class="lk" style="border:0"><div></div><div><button class="to" data-n="${a.id}">${esc(a.n)}</button> · <button class="to" data-n="${b.id}">${esc(b.n)}</button></div></div></div>`;
+ panel.querySelectorAll('button.to').forEach(x => x.onclick = () => { selectNode(x.dataset.n); centerOn(x.dataset.n); });
+ openPanel(); paint();
+}
+function selectEvent(i){
+ st.selEv = i; st.sel = null; st.selLink = null; endTour(true);
+ const e = events[i];
+ panel.innerHTML = closeBtn() + `<div class="kicker">Línea de tiempo · ${esc(fmtDate(e.d))}</div><h2>${esc(e.tx)}</h2>
+ <div class="blk">${badge(e.ev)}<div class="ref">${esc(e.src)}</div></div>
+ <div class="blk"><h4>Quiénes y qué</h4>${e.n.map(id => `<div class="lk"><div class="ty"><span class="dot" style="background:${css(BANDOS[byId[id].b].c)}"></span></div><div><button class="to" data-n="${id}">${esc(byId[id].n)}</button><p>${esc(byId[id].rol||'')}</p></div></div>`).join('')}</div>`;
+ panel.querySelectorAll('button.to').forEach(x => x.onclick = () => { selectNode(x.dataset.n); centerOn(x.dataset.n); });
+ openPanel(); paint(); fit(e.n, true);
+}
+function clearSel(){ if (st.tour) return; st.sel = null; st.selLink = null; st.selEv = null; emptyPanel(); panel.classList.remove('open'); paint(); }
+function centerOn(id){ const n = byId[id]; const W = map.clientWidth, H = map.clientHeight; const k = Math.max(view.k, .9);
+ const to = {k, x:W/2-n.x*k, y:H/2-n.y*k}; const from = {...view}, t0 = performance.now();
+ const f = now => { const t = Math.min(1,(now-t0)/400); view.k=from.k+(to.k-from.k)*t; view.x=from.x+(to.x-from.x)*t; view.y=from.y+(to.y-from.y)*t; applyView(); if (t<1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+
+/* ── filtros ── */
+function chip(container, key, label, setName, dotHTML){
+ const b = document.createElement('button'); b.className = 'chip'; b.setAttribute('aria-pressed', st[setName].has(key) ? 'true' : 'false');
+ b.innerHTML = (dotHTML||'') + esc(label);
+ b.onclick = () => { const s = st[setName]; if (setName==='pais') { s.has(key) ? s.delete(key) : s.add(key); }
+  else { s.has(key) ? s.delete(key) : s.add(key); }
+  b.setAttribute('aria-pressed', setName==='pais' ? (s.has(key)?'true':'false') : (s.has(key)?'true':'false'));
+  refreshPanel(); paint(); };
+ container.appendChild(b); return b;
+}
+function buildFilters(){
+ const fb = $('#f-bando'), fk = $('#f-kind'), fl = $('#f-link'), fe = $('#f-ev'), fp = $('#f-pais');
+ [fb,fk,fl,fe,fp].forEach(x => x.innerHTML = '');
+ Object.entries(BANDOS).forEach(([k,v]) => chip(fb, k, v.l, 'bando', `<span class="dot" style="background:${css(v.c)}"></span>`));
+ Object.entries(KINDS).forEach(([k,v]) => chip(fk, k, v, 'kind'));
+ Object.entries(LT).forEach(([k,v]) => chip(fl, k, v.l, 'lt', `<span class="sw" style="border-color:${v.c};border-top-style:${v.d?'dashed':'solid'}"></span>`));
+ Object.entries(EV).forEach(([k,v]) => chip(fe, k, v.l, 'ev', `<span class="dot" style="background:${css('--e-'+k)}"></span>`));
+ PAISES.forEach(p => { const b = chip(fp, p, p, 'pais'); b.setAttribute('aria-pressed','false'); b.style.opacity = ''; b.style.textDecoration = 'none'; b.addEventListener('click', () => syncPaisChips()); });
+ syncPaisChips();
+}
+function syncPaisChips(){ document.querySelectorAll('#f-pais .chip').forEach(b => { const on = st.pais.has(b.textContent); b.setAttribute('aria-pressed', on?'true':'false'); b.style.opacity = (st.pais.size && !on) ? '.45' : '1'; b.style.textDecoration = 'none'; b.style.background = on ? 'var(--ink)' : ''; b.style.color = on ? 'var(--paper)' : ''; }); }
+$('#reset').onclick = () => { st.bando = new Set(Object.keys(BANDOS)); st.kind = new Set(Object.keys(KINDS)); st.lt = new Set(Object.keys(LT)); st.ev = new Set(Object.keys(EV)); st.pais = new Set(); buildFilters(); refreshPanel(); paint(); fit(null, true); };
+function refreshPanel(){ if (st.sel) selectNode(st.sel, {keepTour:true}); else if (st.selLink) { if (linkVisible(st.selLink)) selectLink(st.selLink); else clearSel(); } }
+
+/* ── buscador ── */
+function setupSearch(inp, box){
+ let act = -1, res = [];
+ const show = () => { const q = norm(inp.value.trim()); if (!q) { box.style.display='none'; return; }
+  res = NODES.filter(n => norm(n.n + ' ' + n.p.join(' ') + ' ' + (n.rol||'')).includes(q))
+   .map(n => ({n, s: norm(n.n).startsWith(q) ? 0 : norm(n.n).includes(q) ? 1 : 2})).sort((a,b) => a.s-b.s || b.n.imp-a.n.imp || a.n.n.localeCompare(b.n.n,'es')).map(x => x.n).slice(0,9);
+  act = res.length ? 0 : -1;
+  box.innerHTML = res.length ? res.map((n,i) => `<button data-i="${i}" class="${i===act?'act':''}"><span class="dot" style="background:${n.k==='tema'||n.k==='hecho'?css('--ink3'):css(BANDOS[n.b].c)}"></span>${esc(n.n)}</button>`).join('') : '<div style="padding:10px 12px;color:var(--ink3)">Sin resultados</div>';
+  box.style.display = 'block';
+  box.querySelectorAll('button').forEach(b => b.onmousedown = ev => { ev.preventDefault(); go(res[+b.dataset.i]); }); };
+ const go = n => { if (!n) return; inp.value = ''; box.style.display = 'none'; inp.blur();
+  if (!nodeVisible(n)) { st.bando.add(n.b); st.kind.add(n.k); st.ev.add(n.ev); st.pais.clear(); buildFilters(); }
+  closeDrawer(); selectNode(n.id); centerOn(n.id); };
+ inp.addEventListener('input', show);
+ inp.addEventListener('keydown', e => { if (e.key==='ArrowDown'||e.key==='ArrowUp') { e.preventDefault(); if (!res.length) return; act = (act + (e.key==='ArrowDown'?1:-1) + res.length) % res.length; box.querySelectorAll('button').forEach((b,i) => b.classList.toggle('act', i===act)); }
+  else if (e.key==='Enter') { go(res[act]); } else if (e.key==='Escape') { box.style.display='none'; } });
+ inp.addEventListener('blur', () => setTimeout(() => box.style.display='none', 120));
+}
+setupSearch($('#q'), $('#sg')); setupSearch($('#q2'), $('#sg2'));
+
+/* ── recorridos ── */
+const tc = $('#tourcard');
+function buildTours(){ $('#tours').innerHTML = TOURS.map(t => `<button class="tourbtn" data-t="${t.id}">${esc(t.t)}<span>${t.steps.length} pasos</span></button>`).join('');
+ document.querySelectorAll('.tourbtn').forEach(b => b.onclick = () => { closeDrawer(); startTour(b.dataset.t); }); }
+function startTour(id){ st.tour = id; st.step = 0; st.sel = null; st.selLink = null; st.selEv = null;
+ const all = new Set(TOURS.find(t => t.id===id).steps.flatMap(s => s.n));
+ let changed = false; all.forEach(i => { const n = byId[i]; if (!nodeVisible(n)) { st.bando.add(n.b); st.kind.add(n.k); st.ev.add(n.ev); changed = true; } });
+ if (st.pais.size) { st.pais.clear(); changed = true; } if (changed) buildFilters();
+ panel.classList.remove('open'); renderTour(); }
+function renderTour(){
+ const t = TOURS.find(x => x.id===st.tour), s = t.steps[st.step], last = st.step===t.steps.length-1;
+ tc.innerHTML = `<div class="tk"><span>Recorrido · paso ${st.step+1} de ${t.steps.length}</span></div><h3>${esc(t.t)}</h3><p>${esc(s.tx)}</p>
+ <div class="tournav"><button id="tprev" ${st.step?'':'disabled'}>Anterior</button><button class="pri" id="tnext">${last?'Terminar':'Siguiente'}</button>
+ <span class="tourdots">${t.steps.map((_,i) => `<i class="${i===st.step?'on':''}"></i>`).join('')}</span><button class="x" id="tend">Salir</button></div>`;
+ tc.classList.add('on');
+ $('#tprev').onclick = () => { st.step--; renderTour(); };
+ $('#tnext').onclick = () => { if (last) endTour(); else { st.step++; renderTour(); } };
+ $('#tend').onclick = () => endTour();
+ paint(); fit(s.n, true);
+}
+function endTour(silent){ if (!st.tour) return; st.tour = null; tc.classList.remove('on'); if (!silent) { emptyPanel(); paint(); fit(null, true); } }
+document.addEventListener('keydown', e => { if (!st.tour || e.target.matches('input')) return;
+ if (e.key==='ArrowRight') { const t = TOURS.find(x => x.id===st.tour); if (st.step < t.steps.length-1) { st.step++; renderTour(); } }
+ if (e.key==='ArrowLeft' && st.step>0) { st.step--; renderTour(); } if (e.key==='Escape') endTour(); });
+
+/* ── línea de tiempo ── */
+const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function fmtDate(d){ const [y,m,dd] = d.split('-'); return m ? `${+dd} ${MES[+m-1]} ${y}` : y; }
+const tl = $('#tl'); let evEls = [];
+function buildTimeline(){
+ const W = Math.max(980, $('#tlscroll').clientWidth), H = 92, x0 = 24, x1 = W-24;
+ const t0 = Date.UTC(1835,9,1), t1 = Date.UTC(1841,0,1);
+ const X = d => { const [y,m,dd] = d.split('-').map(Number); return x0 + (Date.UTC(y,(m||1)-1,dd||1)-t0)/(t1-t0)*(x1-x0); };
+ tl.setAttribute('width', W); tl.setAttribute('height', H); tl.innerHTML = '';
+ const base = 64;
+ let s = `<line x1="${x0}" x2="${x1}" y1="${base}" y2="${base}" stroke="${css('--ink3')}" stroke-width="1"/>`;
+ for (let y=1836;y<=1840;y++){ const x = X(y+'-01-01'); s += `<line x1="${x}" x2="${x}" y1="${base-4}" y2="${base+6}" stroke="${css('--ink3')}"/><text x="${x}" y="${base+20}" text-anchor="middle" font-size="12" font-family="${css('--serif')}" fill="${css('--ink2')}">${y}</text>`; }
+ const pg = X('1839-03-31'); s += `<line x1="${pg}" x2="${pg}" y1="6" y2="${base}" stroke="${css('--punzo')}" stroke-dasharray="2 3"/><text x="${pg+5}" y="14" font-size="11" fill="${css('--punzo')}">Pago Largo</text>`;
+ tl.innerHTML = s;
+ const lanes = [];
+ evEls = events.map(e => { const x = X(e.d); let lane = 0; while (lanes[lane]!=null && x - lanes[lane] < 13) lane++; lanes[lane] = x;
+  const y = base - 12 - lane*12;
+  const g = document.createElementNS(NS,'g'); g.setAttribute('class','ev');
+  g.innerHTML = `<circle cx="${x}" cy="${y}" r="5.5" fill="${css('--e-'+e.ev)}"/><title>${esc(fmtDate(e.d))}: ${esc(e.tx)}</title>`;
+  g.addEventListener('click', () => selectEvent(e.i)); tl.appendChild(g); return {e, g}; });
+ paintTimeline();
+}
+function paintTimeline(){
+ const focus = st.sel || (st.selLink && st.selLink.s);
+ evEls.forEach(({e,g}) => { g.classList.toggle('on', st.selEv===e.i);
+  const rel = focus ? e.n.includes(st.sel || '') || (st.selLink && (e.n.includes(st.selLink.s) && e.n.includes(st.selLink.t))) : true;
+  g.classList.toggle('faint', (!!focus && !rel) || !st.ev.has(e.ev)); });
+}
+
+/* ── cajón en el celular ── */
+const side = $('#side'), dbg = $('#dbg');
+$('#openF').onclick = () => { side.classList.add('open'); dbg.classList.add('on'); };
+function closeDrawer(){ side.classList.remove('open'); dbg.classList.remove('on'); }
+dbg.onclick = closeDrawer;
+
+/* ── pestañas ── */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+ document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x===b ? 'true':'false'));
+ document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id===b.dataset.v));
+ if (b.dataset.v==='v-mapa') { buildTimeline(); fit(null); }
+ window.scrollTo(0,0);
+});
+
+/* ── textos ── */
+$('#brasil').innerHTML = BRASIL_HTML.replace(/\[\[(doc|hist|tomo|ia|dudoso)\]\]/g, (m,e) => badge(e,1));
+const nPers = NODES.filter(n => n.k==='persona').length;
+const evCount = {}; Object.keys(EV).forEach(k => evCount[k] = 0);
+NODES.forEach(n => n.F.forEach(f => evCount[f[0]]++)); links.forEach(l => evCount[l.ev]++);
+$('#fuentes').innerHTML = FUENTES_HTML
+ .replace('{{PERS}}', nPers).replace('{{OTROS}}', NODES.length-nPers).replace('{{LINKS}}', links.length).replace('{{EVENTS}}', events.length)
+ .replace('{{EVTABLE}}', Object.entries(EV).map(([k,v]) => `<tr><td>${badge(k)}</td><td>${esc(v.d)}</td><td style="text-align:right">${evCount[k]}</td></tr>`).join(''))
+ .replace('{{DUDOSOS}}', [...NODES.flatMap(n => n.F.filter(f => f[0]==='dudoso').map(f => ({w:n.n, t:f[1], s:f[2]}))), ...links.filter(l => l.ev==='dudoso').map(l => ({w:byId[l.s].n+' → '+byId[l.t].n, t:l.tx, s:l.src}))]
+   .map(d => `<li><b>${esc(d.w)}.</b> ${esc(d.t)} <span class="src">${esc(d.s)}</span></li>`).join(''))
+ .replace('{{IA}}', [...NODES.flatMap(n => n.F.filter(f => f[0]==='ia').map(f => ({w:n.n, t:f[1]})))]
+   .map(d => `<li><b>${esc(d.w)}.</b> ${esc(d.t)}</li>`).join(''))
+ .replace(/\[\[(doc|hist|tomo|ia|dudoso)\]\]/g, (m,e) => badge(e,1));
+
+/* ── inicio ── */
+buildFilters(); buildTours(); emptyPanel(); buildTimeline(); paint();
+requestAnimationFrame(() => fit(null));
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildTimeline(); if (!st.tour) fit(null); }, 150); });
+})();
+
+</script>
+</body>
+</html>
